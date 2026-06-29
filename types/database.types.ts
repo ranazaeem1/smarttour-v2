@@ -183,6 +183,7 @@ export type Database = {
           group_size: number;
           total_price: number;
           travel_date: string;
+          cnics: string[] | null;
           status: 'pending' | 'confirmed' | 'completed' | 'cancelled';
           payment_status: 'paid' | 'pending' | 'refunded';
           notes: string | null;
@@ -196,6 +197,7 @@ export type Database = {
           group_size: number;
           total_price: number;
           travel_date: string;
+          cnics: string[];
           status?: 'pending' | 'confirmed' | 'completed' | 'cancelled';
           payment_status?: 'paid' | 'pending' | 'refunded';
           notes?: string | null;
@@ -205,6 +207,7 @@ export type Database = {
           status?: 'pending' | 'confirmed' | 'completed' | 'cancelled';
           payment_status?: 'paid' | 'pending' | 'refunded';
           notes?: string | null;
+          cnics?: string[];
         };
       };
       reviews: {

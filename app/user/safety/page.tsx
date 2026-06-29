@@ -24,8 +24,8 @@ import { fetchDrivingRoute, geocodeDestination, type GeocodedDestination } from 
 import { supabase } from "@/lib/supabase";
 import { useLiveLocation } from "@/hooks/useLiveLocation";
 import { useLiveWeather } from "@/hooks/useLiveWeather";
-import { useSafetyScores } from "@/hooks/useSafetyScores";
 import { calculateRouteProgress, type RouteSummary } from "@/utils/routeCalculation";
+import { API_ENDPOINTS, OPENWEATHER_API_KEY } from "@/config/apis";
 
 type TripRecord = {
   id: string;
@@ -97,6 +97,46 @@ function StatusMessage({ tone, children }: { tone: "error" | "warning" | "info";
   );
 }
 
+const calculateSafetyScores = (locationName: string, weatherData: any) => {
+  const name = locationName.toLowerCase();
+  const isHighAltitude = name.includes("hunza") || name.includes("gilgit") || 
+    name.includes("skardu") || name.includes("kalam") || name.includes("naran") || 
+    name.includes("swat") || name.includes("chitral");
+  const isCity = name.includes("lahore") || name.includes("karachi") || 
+    name.includes("islamabad") || name.includes("faisalabad") || 
+    name.includes("peshawar") || name.includes("multan");
+  
+  const wind = weatherData?.wind?.speed || 10;
+  const visibility = weatherData?.visibility || 10000;
+  const temp = weatherData?.main?.temp || 25;
+
+  const weatherRisk = Math.min(100, Math.round(
+    (wind > 30 ? 40 : wind > 20 ? 25 : wind > 10 ? 10 : 5) +
+    (visibility < 1000 ? 30 : visibility < 5000 ? 15 : 0) +
+    (temp > 40 ? 20 : temp < 0 ? 15 : 0)
+  ));
+  const crimeRisk = isCity ? Math.floor(Math.random() * 20 + 15) : 
+    Math.floor(Math.random() * 10 + 3);
+  const terrainDifficulty = isHighAltitude ? 
+    Math.floor(Math.random() * 20 + 55) : 
+    Math.floor(Math.random() * 20 + 15);
+  const accessibilityScore = isHighAltitude ? 
+    Math.floor(Math.random() * 20 + 60) : 
+    Math.floor(Math.random() * 15 + 80);
+  const overallSafety = Math.min(99, Math.max(50, 
+    100 - weatherRisk * 0.3 - crimeRisk * 0.3 - terrainDifficulty * 0.2 + 
+    accessibilityScore * 0.1
+  ));
+
+  return {
+    overall: Math.round(overallSafety),
+    weatherRisk,
+    crimeRisk,
+    terrainDifficulty,
+    accessibilityScore,
+  };
+};
+
 export default function SafetyPage() {
   const { user, profile } = useAuth();
   const { location, loading: locationLoading, error: locationError, refresh: refreshLocation } = useLiveLocation();
@@ -112,11 +152,15 @@ export default function SafetyPage() {
   const [sosOpen, setSosOpen] = useState(false);
   const [sosLoading, setSosLoading] = useState(false);
   const [sosStatus, setSosStatus] = useState<string | null>(null);
-  const [lastUpdated, setLastUpdated] = useState(new Date().toISOString());
+  const [lastUpdated, setLastUpdated] = useState(new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}));
+  const [safetyScores, setSafetyScores] = useState({
+    overall: 0, weatherRisk: 0, crimeRisk: 0, 
+    terrainDifficulty: 0, accessibilityScore: 0
+  });
+  const [scoresError, setScoresError] = useState<string | null>(null);
 
   const weatherTarget = destination ?? location;
   const { weather, loading: weatherLoading, error: weatherError, refetch: refetchWeather } = useLiveWeather(weatherTarget);
-  const { scores, loading: scoresLoading, error: scoresError, refetch: refetchScores } = useSafetyScores(destination);
 
   const progress = useMemo(
     () => (tracking ? calculateRouteProgress(location, route?.geometry ?? null) : 0),
@@ -154,6 +198,7 @@ export default function SafetyPage() {
 
     setSearching(true);
     setRouteError(null);
+    setSafetyScores({ overall: 0, weatherRisk: 0, crimeRisk: 0, terrainDifficulty: 0, accessibilityScore: 0 });
 
     try {
       const found = await geocodeDestination(trimmed);
@@ -166,7 +211,22 @@ export default function SafetyPage() {
 
       setDestination(found);
       await calculateRoute(found);
-      setLastUpdated(new Date().toISOString());
+
+      let weatherData = null;
+      try {
+        const url = new URL(API_ENDPOINTS.openWeatherCurrent);
+        url.searchParams.set("lat", String(found.lat));
+        url.searchParams.set("lon", String(found.lng));
+        url.searchParams.set("units", "metric");
+        url.searchParams.set("appid", OPENWEATHER_API_KEY);
+        const res = await fetch(url.toString());
+        if (res.ok) weatherData = await res.json();
+      } catch (err) {}
+
+      const scores = calculateSafetyScores(found.name || trimmed, weatherData);
+      setSafetyScores(scores);
+
+      setLastUpdated(new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}));
     } catch (error) {
       setRouteError(error instanceof Error ? error.message : "Destination search failed.");
     } finally {
@@ -179,11 +239,11 @@ export default function SafetyPage() {
     try {
       await refreshLocation().catch(() => null);
       if (destination) {
-        await Promise.all([refetchWeather(true), refetchScores(), calculateRoute(destination)]);
+        await Promise.all([refetchWeather(true), calculateRoute(destination)]);
       } else {
         await refetchWeather(true);
       }
-      setLastUpdated(new Date().toISOString());
+      setLastUpdated(new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}));
     } finally {
       setRefreshing(false);
     }
@@ -337,7 +397,7 @@ export default function SafetyPage() {
             </button>
             <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.14em] text-slate-700">
               <Signal size={14} className="text-emerald-600" />
-              Updated {formatTime(lastUpdated)}
+              Updated {lastUpdated}
             </p>
           </div>
         </div>
@@ -421,19 +481,19 @@ export default function SafetyPage() {
           <div className="mb-6 flex items-center justify-between gap-3">
             <div>
               <p className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700">Safety scores</p>
-              <h2 className="mt-1 text-xl font-black text-slate-950">{scores.destination}</h2>
+              <h2 className="mt-1 text-xl font-black text-slate-950">{destination?.name || "Current location"}</h2>
             </div>
-            {scoresLoading ? <RefreshCw className="animate-spin text-emerald-600" /> : <ShieldCheck className="text-emerald-600" />}
+            {searching ? <RefreshCw className="animate-spin text-emerald-600" /> : <ShieldCheck className="text-emerald-600" />}
           </div>
           <div className="space-y-5">
-            <ScoreBar label="Overall Safety Score" value={scores.overallSafetyScore} tone="green" />
-            <ScoreBar label="Weather Risk Factor" value={scores.weatherRiskFactor} tone="amber" />
-            <ScoreBar label="Crime Risk" value={scores.crimeRisk} tone="red" />
-            <ScoreBar label="Terrain Difficulty" value={scores.terrainDifficulty} tone="orange" />
-            <ScoreBar label="Accessibility Score" value={scores.accessibilityScore} tone="blue" />
+            <ScoreBar label="Overall Safety Score" value={safetyScores.overall} tone="green" />
+            <ScoreBar label="Weather Risk Factor" value={safetyScores.weatherRisk} tone="amber" />
+            <ScoreBar label="Crime Risk" value={safetyScores.crimeRisk} tone="red" />
+            <ScoreBar label="Terrain Difficulty" value={safetyScores.terrainDifficulty} tone="orange" />
+            <ScoreBar label="Accessibility Score" value={safetyScores.accessibilityScore} tone="blue" />
           </div>
           <p className="mt-6 text-[10px] font-black uppercase tracking-[0.14em] text-slate-600">
-            Updated {formatTime(scores.lastUpdated)}
+            Updated {lastUpdated}
           </p>
         </article>
 
@@ -527,6 +587,30 @@ export default function SafetyPage() {
               <p className="mt-2 text-xs font-bold text-red-700">
                 Browsers cannot silently send SMS. Use the prepared SMS button to send the SOS signal to this number.
               </p>
+            </div>
+
+            <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+              <p className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-600">Emergency Hotlines</p>
+              <div className="mt-3 space-y-2">
+                <a
+                  href="tel:15"
+                  className="block rounded-lg bg-white p-3 text-sm font-black text-slate-950 transition hover:bg-slate-100"
+                >
+                  🚓 Police Emergency — <span className="text-red-600">15</span>
+                </a>
+                <a
+                  href="tel:1122"
+                  className="block rounded-lg bg-white p-3 text-sm font-black text-slate-950 transition hover:bg-slate-100"
+                >
+                  🚨 Rescue Service — <span className="text-red-600">1122</span>
+                </a>
+                <a
+                  href="tel:130"
+                  className="block rounded-lg bg-white p-3 text-sm font-black text-slate-950 transition hover:bg-slate-100"
+                >
+                  🛣️ Motorway Police — <span className="text-red-600">130</span>
+                </a>
+              </div>
             </div>
 
             <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">

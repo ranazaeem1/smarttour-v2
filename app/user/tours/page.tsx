@@ -7,7 +7,7 @@ import { createBooking, fetchTours, getLocalDateInputValue, isPastTravelDate } f
 import { formatPKR } from "@/lib/data";
 import { onlyDigits } from "@/lib/formValidation";
 import { getTourImage } from "@/lib/tourImages";
-import { AlertCircle, ArrowRight, Calendar, Clock, Compass, FileText, MapPin, Phone, Search, Shield, Star, Users, Wallet, X } from "lucide-react";
+import { AlertCircle, ArrowRight, Calendar, Clock, Compass, FileText, MapPin, Phone, Search, Shield, ShieldCheck, Star, Users, Wallet, X } from "lucide-react";
 
 const CATEGORIES = ["All", "Adventure", "Trekking", "Cultural", "Family", "Sports"];
 const DIFFICULTIES = ["All", "Easy", "Moderate", "Challenging"];
@@ -59,6 +59,7 @@ export default function ToursPage() {
   const [bookingTourId, setBookingTourId] = useState<string | null>(null);
   const [bookingDate, setBookingDate] = useState("");
   const [bookingGroup, setBookingGroup] = useState(2);
+  const [bookingCnics, setBookingCnics] = useState<string[]>(Array(2).fill(""));
   const [bookingPhone, setBookingPhone] = useState("");
   const [bookingNotes, setBookingNotes] = useState("");
   const [bookingLoading, setBookingLoading] = useState(false);
@@ -102,10 +103,21 @@ export default function ToursPage() {
     [allTours, search, category, difficulty, sortBy]
   );
 
+  const normalizeCnic = (value: string) => onlyDigits(value, 13);
+
+  const resizeBookingCnics = (count: number) => {
+    setBookingCnics(prev => {
+      const next = prev.slice(0, count);
+      while (next.length < count) next.push("");
+      return next;
+    });
+  };
+
   const handleOpenBooking = (tourId: string) => {
     setBookingTourId(tourId);
     setBookingDate("");
     setBookingGroup(2);
+    setBookingCnics(Array(2).fill(""));
     setBookingPhone(onlyDigits(profile?.phone || ""));
     setBookingNotes("");
     setBookingError(null);
@@ -133,6 +145,14 @@ export default function ToursPage() {
       setBookingError("Please enter a valid phone number.");
       return;
     }
+    if (bookingCnics.length !== bookingGroup || bookingCnics.some(c => !/^[0-9]{13}$/.test(c))) {
+      setBookingError("Please enter a valid 13-digit CNIC for each traveler.");
+      return;
+    }
+    if (new Set(bookingCnics).size !== bookingCnics.length) {
+      setBookingError("Each CNIC must be unique for this booking.");
+      return;
+    }
 
     const tour = filtered.find(item => item.id === bookingTourId);
     if (!tour) return;
@@ -152,6 +172,7 @@ export default function ToursPage() {
         total_price: tour.price * bookingGroup,
         travel_date: bookingDate,
         notes: bookingNotes || undefined,
+        cnics: bookingCnics,
       });
 
       if (result) {
@@ -316,12 +337,53 @@ export default function ToursPage() {
               <div className="space-y-2">
                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><Users size={13} className="text-emerald-500" /> Group Size</label>
                 <div className="flex items-center gap-4 bg-slate-50 p-3 rounded-2xl border border-slate-100">
-                  <button type="button" onClick={() => setBookingGroup(group => Math.max(1, group - 1))} className="w-12 h-12 rounded-2xl bg-white text-slate-900 font-black text-xl border border-slate-200">-</button>
+                  <button type="button" onClick={() => {
+                    const nextGroup = Math.max(1, bookingGroup - 1);
+                    setBookingGroup(nextGroup);
+                    resizeBookingCnics(nextGroup);
+                  }} className="w-12 h-12 rounded-2xl bg-white text-slate-900 font-black text-xl border border-slate-200">-</button>
                   <div className="flex-1 text-center">
                     <span className="text-3xl font-black text-slate-950">{bookingGroup}</span>
                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">People</p>
                   </div>
-                  <button type="button" onClick={() => setBookingGroup(group => Math.min(getGroup(bookingTour), group + 1))} className="w-12 h-12 rounded-2xl bg-white text-slate-900 font-black text-xl border border-slate-200">+</button>
+                  <button type="button" onClick={() => {
+                    const nextGroup = Math.min(getGroup(bookingTour), bookingGroup + 1);
+                    setBookingGroup(nextGroup);
+                    resizeBookingCnics(nextGroup);
+                  }} className="w-12 h-12 rounded-2xl bg-white text-slate-900 font-black text-xl border border-slate-200">+</button>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><ShieldCheck size={13} className="text-emerald-500" /> Passenger CNICs</p>
+                  <span className="text-[10px] text-slate-400">{bookingGroup} required</span>
+                </div>
+                <div className="grid grid-cols-1 gap-3">
+                  {bookingCnics.map((cnic, index) => {
+                    const isValid = /^[0-9]{13}$/.test(cnic);
+                    const isDuplicateLocal = cnic !== "" && bookingCnics.filter((c, i) => i !== index && c === cnic).length > 0;
+                    return (
+                      <div key={index} className="space-y-2">
+                        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Person {index + 1} CNIC</label>
+                        <input
+                          className={`input !rounded-2xl !bg-white font-black ${cnic && (!isValid || isDuplicateLocal) ? "border-rose-500 text-rose-600" : ""}`}
+                          placeholder="4210123456789"
+                          type="text"
+                          inputMode="numeric"
+                          maxLength={13}
+                          value={cnic}
+                          onChange={e => setBookingCnics(prev => {
+                            const next = [...prev];
+                            next[index] = normalizeCnic(e.target.value);
+                            return next;
+                          })}
+                        />
+                        {cnic && !isValid && <p className="text-[10px] text-rose-500 font-bold">Enter exactly 13 digits.</p>}
+                        {isDuplicateLocal && <p className="text-[10px] text-rose-500 font-bold">This CNIC is duplicated.</p>}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -346,7 +408,7 @@ export default function ToursPage() {
 
               <div className="flex gap-3 pt-2">
                 <button className="btn btn-secondary flex-1 !py-4 !rounded-2xl font-black uppercase tracking-widest" disabled={bookingLoading} onClick={handleCloseBooking}>Dismiss</button>
-                <button className="btn btn-emerald flex-1 !py-4 !rounded-2xl font-black uppercase tracking-widest" disabled={bookingLoading || !bookingDate || !bookingPhone} onClick={handleConfirmBooking}>
+                <button className="btn btn-emerald flex-1 !py-4 !rounded-2xl font-black uppercase tracking-widest" disabled={bookingLoading || !bookingDate || !bookingPhone || !bookingCnics.every(c => /^[0-9]{13}$/.test(c))} onClick={handleConfirmBooking}>
                   {bookingLoading ? "Booking..." : "Confirm"}
                 </button>
               </div>

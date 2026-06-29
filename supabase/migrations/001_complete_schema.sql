@@ -85,6 +85,7 @@ CREATE TABLE IF NOT EXISTS bookings (
   company_id       UUID NOT NULL REFERENCES companies(id),
   group_size       INT NOT NULL DEFAULT 1,
   total_price      DECIMAL(10,2),
+  cnics            TEXT[],
   travel_date      DATE NOT NULL DEFAULT CURRENT_DATE,
   notes            TEXT,
   status           TEXT NOT NULL DEFAULT 'pending'

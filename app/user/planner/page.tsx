@@ -1,10 +1,12 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { DESTINATIONS, BUDGET_BREAKDOWN, SAFETY_ZONES, formatPKR } from "@/lib/data";
-import { getLocalDateInputValue, isPastTravelDate } from "@/lib/db";
+import { getLocalDateInputValue, isPastTravelDate, createBooking } from "@/lib/db";
+import { onlyDigits } from "@/lib/formValidation";
+import { BookingSuccessModal } from "@/components/BookingSuccessModal";
 import { getTourImage } from "@/lib/tourImages";
 import { 
   Star,
@@ -43,6 +45,7 @@ type SemanticMatchedTour = {
   difficulty?: string;
   safety_score?: number;
   similarity?: number;
+  company_id?: string;
   companies?: { name?: string } | null;
 };
 
@@ -101,6 +104,81 @@ function PlannerContent() {
   const [searchingTours, setSearchingTours] = useState(false);
   const [showRecommendation, setShowRecommendation] = useState(false);
   const [semanticError, setSemanticError] = useState<string | null>(null);
+
+  // Booking (Quick-book from planner) state
+  const [bookingTourId, setBookingTourId] = useState<string | null>(null);
+  const [bookingDate, setBookingDate] = useState("");
+  const [bookingGroup, setBookingGroup] = useState<number>(Number(group) || 2);
+  const [bookingCnics, setBookingCnics] = useState<string[]>(Array(2).fill(""));
+  const [bookingPhone, setBookingPhone] = useState("");
+  const [bookingNotes, setBookingNotes] = useState("");
+  const [bookingLoading, setBookingLoading] = useState(false);
+  const [bookingError, setBookingError] = useState<string | null>(null);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [bookedTourTitle, setBookedTourTitle] = useState("");
+
+  const normalizeCnic = (value: string) => onlyDigits(value, 13);
+  const resizeBookingCnics = (count: number) => setBookingCnics(prev => {
+    const next = prev.slice(0, count);
+    while (next.length < count) next.push("");
+    return next;
+  });
+
+  const handleOpenBooking = (tourId: string, tourTitle?: string) => {
+    setBookingTourId(tourId);
+    setBookingDate(startDate || "");
+    setBookingGroup(Number(group) || 2);
+    setBookingCnics(Array(Number(group) || 2).fill(""));
+    setBookingPhone(onlyDigits("") );
+    setBookingNotes("");
+    setBookingError(null);
+    if (tourTitle) setBookedTourTitle(tourTitle);
+  };
+
+  const handleCloseBooking = () => {
+    setBookingTourId(null);
+    setBookingError(null);
+  };
+
+  const isPhoneValid = (phone: string) => /^[0-9]{9,15}$/.test(phone.trim());
+
+  const handleConfirmBooking = async () => {
+    if (!bookingTourId) return;
+    if (!bookingDate) { setBookingError("Please select a date."); return; }
+    if (isPastTravelDate(bookingDate)) { setBookingError("Please select today or a future date."); return; }
+    if (!isPhoneValid(bookingPhone)) { setBookingError("Enter a valid phone number."); return; }
+    if (bookingCnics.length !== bookingGroup || bookingCnics.some(c => !/^[0-9]{13}$/.test(c))) { setBookingError("Please enter a valid 13-digit CNIC for each traveler."); return; }
+    if (new Set(bookingCnics).size !== bookingCnics.length) { setBookingError("Each CNIC must be unique."); return; }
+
+    const tour = matchingTours?.find(t => t.id === bookingTourId) || null;
+    if (!tour) { setBookingError("Selected tour not found."); return; }
+    if (!tour.company_id) { setBookingError("Tour operator missing."); return; }
+
+    setBookingLoading(true);
+    try {
+      const result = await createBooking({
+        tour_id: bookingTourId,
+        user_id: (typeof window !== 'undefined' && (window as any).__profile__?.id) || '',
+        company_id: tour.company_id,
+        group_size: bookingGroup,
+        total_price: tour.price * bookingGroup,
+        travel_date: bookingDate,
+        notes: bookingNotes || undefined,
+        cnics: bookingCnics,
+      } as any);
+
+      if (result) {
+        setShowSuccess(true);
+        setBookingTourId(null);
+      } else {
+        setBookingError("Booking failed. Try again.");
+      }
+    } catch (err) {
+      setBookingError(err instanceof Error ? err.message : "Booking failed.");
+    } finally {
+      setBookingLoading(false);
+    }
+  };
 
   const dynamicItinerary = generatedItinerary?.day_by_day || [];
   const minDeploymentDate = getLocalDateInputValue();
@@ -262,7 +340,10 @@ function PlannerContent() {
                         </div>
                         <div className="flex justify-between items-center mt-4">
                           <span className="text-xl font-black text-emerald-500 tracking-tighter">{formatPKR(tour.price)}</span>
-                          <Link href={`/user/tours/${tour.id}`} className="btn btn-emerald !py-2 !px-5 !rounded-xl !text-[10px]">View Expedition</Link>
+                          <div className="flex items-center gap-2">
+                            <Link href={`/user/tours/${tour.id}`} className="btn btn-emerald !py-2 !px-5 !rounded-xl !text-[10px]">View Expedition</Link>
+                            <button type="button" onClick={() => handleOpenBooking(tour.id, tour.title)} className="btn btn-secondary !py-2 !px-4 !rounded-xl !text-[10px]">Quick Book</button>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -689,6 +770,90 @@ function PlannerContent() {
           </div>
         </section>
       )}
+
+      {bookingTourId && (
+        <div className="fixed inset-0 z-[600] flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-black/40" onClick={handleCloseBooking} />
+          <div className="bg-white rounded-2xl p-6 w-full max-w-md z-10">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-lg font-black">Quick Book — {bookedTourTitle || 'Expedition'}</h3>
+              <button onClick={handleCloseBooking} className="text-slate-500">Close</button>
+            </div>
+            <div className="space-y-3">
+              <label className="text-[11px] font-black text-slate-500 uppercase">Travel Date</label>
+              <input type="date" min={minDeploymentDate} value={bookingDate} onChange={e=>setBookingDate(e.target.value)} className="input" />
+              <label className="text-[11px] font-black text-slate-500 uppercase">Group Size</label>
+              <input type="number" min={1} max={50} value={bookingGroup} onChange={e=>{ const n=Number(e.target.value)||1; setBookingGroup(n); resizeBookingCnics(n); }} className="input" />
+              <label className="text-[11px] font-black text-slate-500 uppercase">Contact Phone</label>
+              <input type="tel" inputMode="numeric" value={bookingPhone} onChange={e=>setBookingPhone(onlyDigits(e.target.value))} className="input" placeholder="e.g. 03XXXXXXXXX" />
+              <label className="text-[11px] font-black text-slate-500 uppercase">CNICs</label>
+              <div className="grid grid-cols-1 gap-2">
+                {bookingCnics.map((c,i)=> (
+                  <input key={i} inputMode="numeric" maxLength={13} placeholder={`CNIC ${i+1}`} value={c} onChange={e=> setBookingCnics(prev=>{const arr=[...prev]; arr[i]=normalizeCnic(e.target.value); return arr; })} className="input" />
+                ))}
+              </div>
+              {bookingError && <div className="mt-2 text-rose-600 text-sm font-black uppercase">{bookingError}</div>}
+              <div className="flex gap-2 mt-4">
+                <button onClick={handleCloseBooking} className="btn btn-secondary flex-1">Cancel</button>
+                <button onClick={handleConfirmBooking} disabled={bookingLoading} className="btn btn-emerald flex-1">{bookingLoading ? 'Booking...' : 'Confirm Booking'}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showSuccess && <BookingSuccessModal onClose={() => setShowSuccess(false)} tourTitle={bookedTourTitle} />}
+
+
+      {/* Booking Modal */}
+      {bookingTourId && (
+        <div className="fixed inset-0 z-[600] flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-black/40" onClick={handleCloseBooking} />
+          <div className="bg-white rounded-3xl p-6 z-10 w-full max-w-md">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-lg font-black">Quick Book {bookedTourTitle || ''}</h3>
+              <button onClick={handleCloseBooking} className="text-slate-500 hover:text-slate-900">Close</button>
+            </div>
+            <div className="space-y-3">
+              <div>
+                <label className="text-[11px] font-black text-slate-500 uppercase tracking-widest">Travel Date</label>
+                <input type="date" min={minDeploymentDate} value={bookingDate} onChange={e => setBookingDate(e.target.value)} className="input w-full" />
+              </div>
+              <div>
+                <label className="text-[11px] font-black text-slate-500 uppercase tracking-widest">Group Size</label>
+                <input type="number" min={1} value={bookingGroup} onChange={e => { const v = Number(e.target.value) || 1; setBookingGroup(v); resizeBookingCnics(v); }} className="input w-full" />
+              </div>
+              <div>
+                <label className="text-[11px] font-black text-slate-500 uppercase tracking-widest">Phone</label>
+                <input inputMode="numeric" value={bookingPhone} onChange={e => setBookingPhone(onlyDigits(e.target.value, 15))} className="input w-full" />
+              </div>
+              <div>
+                <label className="text-[11px] font-black text-slate-500 uppercase tracking-widest">CNICs (13 digits each)</label>
+                <div className="space-y-2 mt-2">
+                  {bookingCnics.map((c, i) => (
+                    <input key={i} inputMode="numeric" maxLength={13} value={c} onChange={e => { const v = normalizeCnic(e.target.value); setBookingCnics(prev => { const next = [...prev]; next[i] = v; return next; }); }} placeholder={`Traveler ${i + 1} CNIC`} className="input w-full" />
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label className="text-[11px] font-black text-slate-500 uppercase tracking-widest">Notes (optional)</label>
+                <textarea value={bookingNotes} onChange={e => setBookingNotes(e.target.value)} className="input w-full h-24" />
+              </div>
+
+              {bookingError && <p className="text-rose-600 font-black text-sm">{bookingError}</p>}
+
+              <div className="flex gap-2 mt-4">
+                <button onClick={handleConfirmBooking} disabled={bookingLoading} className="btn btn-emerald flex-1">{bookingLoading ? 'Booking...' : 'Confirm Booking'}</button>
+                <button onClick={handleCloseBooking} className="btn btn-secondary">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Booking success */}
+      {showSuccess && <BookingSuccessModal onClose={() => setShowSuccess(false)} tourTitle={bookedTourTitle} />}
+
     </div>
   );
 }

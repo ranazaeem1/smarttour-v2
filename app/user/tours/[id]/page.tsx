@@ -6,8 +6,9 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import { createBooking, fetchTourById, getLocalDateInputValue, isPastTravelDate } from "@/lib/db";
 import { formatPKR } from "@/lib/data";
+import { onlyDigits } from "@/lib/formValidation";
 import { getTourImage } from "@/lib/tourImages";
-import { AlertCircle, ArrowLeft, Calendar, CheckCircle2, Clock, Info, MapPin, Mountain, ShieldCheck, Sparkles, Star, Users, Wallet } from "lucide-react";
+import { AlertCircle, ArrowLeft, Calendar, CheckCircle2, Clock, Info, MapPin, Mountain, Phone, ShieldCheck, Sparkles, Star, Users, Wallet } from "lucide-react";
 
 function StatCard({ label, value, icon: Icon, tone }: { label: string; value: React.ReactNode; icon: any; tone: string }) {
   return (
@@ -29,6 +30,8 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
   const [loading, setLoading] = useState(true);
   const [bookingDate, setBookingDate] = useState("");
   const [bookingGroup, setBookingGroup] = useState(2);
+  const [bookingPhone, setBookingPhone] = useState("");
+  const [bookingCnics, setBookingCnics] = useState<string[]>(Array(2).fill(""));
   const [bookingNotes, setBookingNotes] = useState("");
   const [bookingLoading, setBookingLoading] = useState(false);
 
@@ -77,6 +80,16 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
   const getReviews = (item: any) => item.review_count || item.reviews || 0;
   const getCompany = (item: any) => item.companies?.name || item.company || "Tour Company";
   const minBookingDate = getLocalDateInputValue();
+  const isPhoneValid = (value: string) => /^[0-9]{9,15}$/.test(value);
+
+  const normalizeCnic = (value: string) => onlyDigits(value, 13);
+  const resizeBookingCnics = (nextGroup: number) => {
+    setBookingCnics((current) => {
+      if (current.length === nextGroup) return current;
+      if (current.length < nextGroup) return [...current, ...Array(nextGroup - current.length).fill("")];
+      return current.slice(0, nextGroup);
+    });
+  };
 
   const handleBooking = async () => {
     if (!profile) {
@@ -95,6 +108,18 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
       alert("Tour operator is missing. Please contact support.");
       return;
     }
+    if (!isPhoneValid(bookingPhone)) {
+      alert("Please enter a valid phone number.");
+      return;
+    }
+    if (bookingCnics.length !== bookingGroup || bookingCnics.some(c => !/^[0-9]{13}$/.test(c))) {
+      alert("Please enter a valid 13-digit CNIC for each traveler.");
+      return;
+    }
+    if (new Set(bookingCnics).size !== bookingCnics.length) {
+      alert("Each CNIC must be unique.");
+      return;
+    }
 
     setBookingLoading(true);
     try {
@@ -106,6 +131,7 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
         total_price: tour.price * bookingGroup,
         travel_date: bookingDate,
         notes: bookingNotes || undefined,
+        cnics: bookingCnics,
       });
       if (result) router.push("/user/bookings?success=true");
       else alert("Booking failed. Please retry.");
@@ -198,8 +224,38 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><Users size={13} /> Group Size</label>
-                <input className="input !rounded-2xl !bg-white font-black" type="number" min={1} max={getGroup(tour)} value={bookingGroup} onChange={event => setBookingGroup(Number(event.target.value))} />
+                <input className="input !rounded-2xl !bg-white font-black" type="number" min={1} max={getGroup(tour)} value={bookingGroup} onChange={event => { const v = Number(event.target.value); setBookingGroup(v); resizeBookingCnics(v); }} />
               </div>
+
+              <div className="space-y-2">
+                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><ShieldCheck size={13} /> CNICs (13 digits each)</label>
+                <div className="space-y-2">
+                  {bookingCnics.map((cnic, idx) => (
+                    <input
+                      key={idx}
+                      inputMode="numeric"
+                      maxLength={13}
+                      value={cnic}
+                      onChange={event => {
+                        const v = normalizeCnic(event.target.value);
+                        setBookingCnics(prev => {
+                          const next = [...prev];
+                          next[idx] = v;
+                          return next;
+                        });
+                      }}
+                      placeholder={`Traveler ${idx + 1} CNIC`}
+                      className="input !rounded-2xl !bg-white font-black"
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><Phone size={13} /> Contact Phone</label>
+                <input className="input !rounded-2xl !bg-white font-black" inputMode="numeric" value={bookingPhone} onChange={event => setBookingPhone(onlyDigits(event.target.value, 15))} placeholder="03XXXXXXXXX" />
+              </div>
+
               <div className="space-y-2">
                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><Info size={13} /> Notes</label>
                 <textarea className="input !rounded-2xl !bg-white font-black min-h-[100px]" placeholder="Special requests..." value={bookingNotes} onChange={event => setBookingNotes(event.target.value)} />

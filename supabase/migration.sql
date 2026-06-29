@@ -170,6 +170,7 @@ create table if not exists public.bookings (
   company_id      uuid references public.companies(id),
   group_size      integer not null default 1,
   total_price     integer not null,
+  cnics           text[],
   travel_date     date not null,
   status          text not null default 'pending' check (status in ('pending','confirmed','completed','cancelled')),
   payment_status  text not null default 'pending' check (payment_status in ('paid','pending','refunded')),

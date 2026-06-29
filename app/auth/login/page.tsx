@@ -22,7 +22,10 @@ function AuthForm() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", emergencyPhone: "", password: "" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+
+  const isEmailValid = (value: string) => new RegExp(`^${emailPattern}$`, "i").test(value);
 
   const getFriendlyAuthError = (err: unknown) => {
     const message = err instanceof Error ? err.message : "An error occurred. Please try again.";
@@ -48,8 +51,14 @@ function AuthForm() {
     setLoading(true);
     setError(null);
     setSuccess(null);
+    setEmailError(null);
 
     try {
+      if (!isEmailValid(form.email)) {
+        setEmailError("Invalid email address.");
+        throw new Error("Invalid email address.");
+      }
+
       if (mode === "register") {
         const determinedRole = form.email.toLowerCase() === "zaeemrajpoot2234@gmail.com" 
           ? "admin" 
@@ -71,25 +80,30 @@ function AuthForm() {
         if (signUpError) throw signUpError;
 
         if (data.user) {
-          try {
-            await upsertProfile({
-              id: data.user.id,
-              email: form.email,
-              full_name: form.name,
-              phone: form.phone,
-              emergency_phone: form.emergencyPhone,
-              role: determinedRole,
-            });
+          if (data.session) {
+            try {
+              const { error: profileError } = await upsertProfile({
+                id: data.user.id,
+                email: form.email,
+                full_name: form.name,
+                phone: form.phone,
+                emergency_phone: form.emergencyPhone,
+                role: determinedRole,
+              });
 
-            if (data.session) {
+              if (profileError) {
+                throw profileError;
+              }
+
               if (determinedRole === "admin") router.push("/admin/dashboard");
               else if (determinedRole === "company") router.push("/company/dashboard");
               else router.push("/user/dashboard");
-            } else {
-              setSuccess(`Account created as ${determinedRole}. Check your email to confirm, then sign in.`);
+            } catch (err) {
+              console.error('Error saving profile:', err);
+              setError(getFriendlyAuthError(err));
             }
-          } catch (err) {
-            console.error('Error saving profile:', err);
+          } else {
+            setSuccess(`Account created as ${determinedRole}. Check your email to confirm, then sign in.`);
           }
         }
       } else {
@@ -160,7 +174,7 @@ function AuthForm() {
                   ? "auth-tab-active"
                   : "auth-tab-inactive"
               }`}
-              onClick={() => { setMode("login"); setError(null); setSuccess(null); }}
+              onClick={() => { setMode("login"); setError(null); setSuccess(null); setEmailError(null); }}
             >
               Login
             </button>
@@ -172,7 +186,7 @@ function AuthForm() {
                   ? "auth-tab-active"
                   : "auth-tab-inactive"
               }`}
-              onClick={() => { setMode("register"); setError(null); setSuccess(null); }}
+              onClick={() => { setMode("register"); setError(null); setSuccess(null); setEmailError(null); }}
             >
               Register
             </button>
@@ -222,15 +236,24 @@ function AuthForm() {
               </label>
               <input
                 suppressHydrationWarning
-                className={inputClass}
+                className={`${inputClass} ${emailError ? "border-rose-500 text-rose-600" : ""}`}
                 type="email"
                 inputMode="email"
                 pattern={emailPattern}
                 placeholder="you@example.com"
                 required
                 value={form.email}
-                onChange={e => setForm(p => ({ ...p, email: normalizeEmail(e.target.value) }))}
+                onChange={e => {
+                  const emailValue = normalizeEmail(e.target.value);
+                  setForm(p => ({ ...p, email: emailValue }));
+                  setEmailError(emailValue && !isEmailValid(emailValue) ? "Invalid email address." : null);
+                }}
+                onBlur={e => {
+                  const emailValue = normalizeEmail(e.target.value);
+                  setEmailError(emailValue && !isEmailValid(emailValue) ? "Invalid email address." : null);
+                }}
               />
+              {emailError && <p className="text-[10px] text-rose-500 font-bold">{emailError}</p>}
             </div>
             {mode === "register" && (
               <div className="space-y-2">
@@ -322,7 +345,7 @@ function AuthForm() {
             <button
               suppressHydrationWarning
               type="button"
-              onClick={() => { setMode(mode === "login" ? "register" : "login"); setError(null); setSuccess(null); }}
+              onClick={() => { setMode(mode === "login" ? "register" : "login"); setError(null); setSuccess(null); setEmailError(null); }}
               className="auth-link text-[11px] font-black uppercase tracking-widest hover:text-white/80 transition-colors underline decoration-white/40 underline-offset-4"
             >
               {mode === "login" ? "Register" : "Login"}

@@ -79,19 +79,23 @@ export async function upsertProfile({
   emergency_phone?: string;
   role?: string;
 }) {
-  const { error } = await (supabase.from('profiles') as any)
+  const { data, error } = await (supabase.from('profiles') as any)
     .upsert({
       id,
       email,
-      full_name: full_name || '',
-      phone: phone || '',
-      emergency_phone: emergency_phone || '',
+      full_name: full_name || null,
+      phone: phone || null,
+      emergency_phone: emergency_phone || null,
       role: role || 'user',
       updated_at: new Date().toISOString(),
-    }, { onConflict: 'id' });
+    }, { onConflict: 'id', returning: 'representation' });
 
-  if (error) console.error('upsertProfile error:', error);
-  return { error };
+  if (error) {
+    console.error('upsertProfile error:', error);
+    return { data: null, error };
+  }
+
+  return { data, error: null };
 }
 
 
@@ -300,9 +304,16 @@ export async function createBooking(booking: {
   total_price: number;
   travel_date: string;
   notes?: string;
+  cnics: string[];
 }) {
   if (isPastTravelDate(booking.travel_date)) {
     throw new Error('Past dates are not available for booking.');
+  }
+  if (!booking.cnics || booking.cnics.length !== booking.group_size || booking.cnics.some(c => !/^[0-9]{13}$/.test(c))) {
+    throw new Error('Please provide valid 13-digit CNICs for all travelers.');
+  }
+  if (new Set(booking.cnics).size !== booking.cnics.length) {
+    throw new Error('Each CNIC must be unique within a single booking.');
   }
 
   const { data, error } = await (supabase.from('bookings') as any)
