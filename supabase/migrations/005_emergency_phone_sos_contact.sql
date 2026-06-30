@@ -38,7 +38,7 @@ begin
     coalesce(new.raw_user_meta_data->>'full_name', ''),
     coalesce(new.raw_user_meta_data->>'phone', ''),
     coalesce(new.raw_user_meta_data->>'emergency_phone', ''),
-    coalesce(new.raw_user_meta_data->>'role', 'user')
+    'user'
   )
   on conflict (id) do update
   set

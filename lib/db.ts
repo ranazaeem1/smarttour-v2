@@ -79,16 +79,21 @@ export async function upsertProfile({
   emergency_phone?: string;
   role?: string;
 }) {
+  const payload: Record<string, unknown> = {
+    id,
+    email,
+    full_name: full_name || null,
+    phone: phone || null,
+    emergency_phone: emergency_phone || null,
+    updated_at: new Date().toISOString(),
+  };
+
+  if (role) {
+    payload.role = role;
+  }
+
   const { data, error } = await (supabase.from('profiles') as any)
-    .upsert({
-      id,
-      email,
-      full_name: full_name || null,
-      phone: phone || null,
-      emergency_phone: emergency_phone || null,
-      role: role || 'user',
-      updated_at: new Date().toISOString(),
-    }, { onConflict: 'id', returning: 'representation' });
+    .upsert(payload, { onConflict: 'id', returning: 'representation' });
 
   if (error) {
     console.error('upsertProfile error:', error);
