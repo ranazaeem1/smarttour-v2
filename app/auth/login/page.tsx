@@ -60,17 +60,12 @@ function AuthForm() {
       }
 
       if (mode === "register") {
-        const determinedRole = form.email.toLowerCase() === "zaeemrajpoot2234@gmail.com" 
-          ? "admin" 
-          : (roleParam === "company" ? "company" : "user");
-
         const { data, error: signUpError } = await supabase.auth.signUp({
           email: form.email,
           password: form.password,
           options: {
             data: {
               full_name: form.name,
-              role: determinedRole,
               phone: form.phone,
               emergency_phone: form.emergencyPhone,
             },
@@ -88,22 +83,20 @@ function AuthForm() {
                 full_name: form.name,
                 phone: form.phone,
                 emergency_phone: form.emergencyPhone,
-                role: determinedRole,
               });
 
               if (profileError) {
                 throw profileError;
               }
 
-              if (determinedRole === "admin") router.push("/admin/dashboard");
-              else if (determinedRole === "company") router.push("/company/dashboard");
+              if (roleParam === "company") router.push("/user/register-company");
               else router.push("/user/dashboard");
             } catch (err) {
-              console.error('Error saving profile:', err);
+              console.error("Error saving profile:", err);
               setError(getFriendlyAuthError(err));
             }
           } else {
-            setSuccess(`Account created as ${determinedRole}. Check your email to confirm, then sign in.`);
+            setSuccess("Account created. Check your email to confirm, then sign in.");
           }
         }
       } else {
@@ -121,7 +114,7 @@ function AuthForm() {
             .eq("id", data.user.id)
             .maybeSingle();
 
-          const userRole = (profile as any)?.role || data.user.user_metadata?.role || "user";
+          const userRole = (profile as any)?.role || "user";
 
           if (userRole === "admin") router.push("/admin/dashboard");
           else if (userRole === "company") router.push("/company/dashboard");

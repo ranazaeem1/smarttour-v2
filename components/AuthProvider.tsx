@@ -96,7 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           full_name: authUser.user_metadata?.full_name || "Traveler",
           phone: authUser.user_metadata?.phone || null,
           emergency_phone: authUser.user_metadata?.emergency_phone || null,
-          role: authUser.user_metadata?.role || "user",
+          role: "user",
           avatar_url: null,
           total_budget: 100000,
           verified: false
