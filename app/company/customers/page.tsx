@@ -5,6 +5,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { fetchBookings, fetchCompanyByOwner } from "@/lib/db";
 import { formatPKR } from "@/lib/data";
 import { Calendar, CheckCircle2, History, Mail, MessageSquare, Phone, Search, Users, Wallet } from "lucide-react";
+import CopyableField from "@/components/shared/CopyableField";
 
 interface CustomerData {
   name: string;
@@ -23,18 +24,22 @@ function StatCard({ label, value, icon: Icon, tone }: { label: string; value: Re
         <Icon size={20} />
       </div>
       <span className={`absolute top-5 right-5 h-2 w-2 rounded-full ${tone.includes("emerald") ? "bg-emerald-500" : tone.includes("amber") ? "bg-amber-500" : "bg-slate-900"}`} />
-      <p className="mt-7 text-3xl font-black text-slate-950">{value}</p>
-      <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">{label}</p>
+      <p className="mt-7 text-3xl font-semibold text-slate-950">{value}</p>
+      <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500">{label}</p>
     </div>
   );
 }
 
-function DetailTile({ icon: Icon, label, value }: { icon: any; label: string; value: React.ReactNode }) {
+function DetailTile({ icon: Icon, label, value, copyable }: { icon: any; label: string; value: React.ReactNode; copyable?: boolean }) {
   return (
     <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4 min-w-0">
       <Icon size={15} className="text-emerald-500 mb-3" />
-      <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">{label}</p>
-      <p className="mt-1 text-sm font-black text-slate-800 truncate">{value}</p>
+      <p className="text-[9px] font-medium uppercase tracking-widest text-slate-400">{label}</p>
+      {copyable && typeof value === "string" ? (
+        <CopyableField value={value} className="mt-1 text-sm font-semibold text-slate-800" />
+      ) : (
+        <p className="mt-1 text-sm font-semibold text-slate-800 truncate" title={typeof value === "string" ? value : undefined}>{value}</p>
+      )}
     </div>
   );
 }
@@ -93,7 +98,7 @@ export default function CompanyCustomersPage() {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] space-y-4">
         <div className="loading-spinner h-12 w-12" />
-        <p className="text-slate-500 font-black uppercase tracking-widest text-[10px]">Loading customers...</p>
+        <p className="text-slate-500 font-medium uppercase tracking-widest text-[10px]">Loading customers...</p>
       </div>
     );
   }
@@ -104,14 +109,14 @@ export default function CompanyCustomersPage() {
         <div>
           <div className="flex items-center gap-2 text-emerald-500 mb-2">
             <Users size={14} />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Customer Registry</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Customer Registry</span>
           </div>
-          <h1 className="text-2xl font-black text-slate-950">Customers</h1>
+          <h1 className="text-2xl font-bold text-slate-950">Customers</h1>
         </div>
 
         <div className="relative w-full xl:w-96">
           <Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input className="input !pl-12 !py-4 !rounded-2xl !bg-white font-black" placeholder="Search customer, email, phone..." value={search} onChange={e => setSearch(e.target.value)} />
+          <input className="input !pl-12 !py-4 !rounded-2xl !bg-white font-semibold" placeholder="Search customer, email, phone..." value={search} onChange={e => setSearch(e.target.value)} />
         </div>
       </div>
 
@@ -126,8 +131,8 @@ export default function CompanyCustomersPage() {
         {filtered.length === 0 ? (
           <div className="py-24 text-center">
             <Users size={42} className="mx-auto text-slate-300 mb-4" />
-            <h2 className="text-xl font-black text-slate-950">No customers found</h2>
-            <p className="mt-2 text-xs font-bold uppercase tracking-widest text-slate-400">Customer records appear after bookings.</p>
+            <h2 className="text-xl font-bold text-slate-950">No customers found</h2>
+            <p className="mt-2 text-xs font-medium uppercase tracking-widest text-slate-400">Customer records appear after bookings.</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -135,18 +140,18 @@ export default function CompanyCustomersPage() {
               <article key={`${customer.email}-${index}`} className="rounded-3xl border border-slate-200 bg-white p-5 md:p-6 hover:shadow-xl transition-all">
                 <div className="flex flex-col xl:flex-row xl:items-center gap-5">
                   <div className="flex items-center gap-4 min-w-0 xl:w-72">
-                    <div className="h-12 w-12 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center font-black text-slate-950">
+                    <div className="h-12 w-12 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center font-semibold text-slate-950">
                       {customer.name.charAt(0)}
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-base font-black text-slate-950 truncate">{customer.name}</h3>
-                      <p className="mt-1 text-[10px] font-black uppercase tracking-widest text-emerald-500">{customer.status}</p>
+                      <h3 className="text-base font-bold text-slate-950 truncate" title={customer.name}>{customer.name}</h3>
+                      <p className="mt-1 text-[10px] font-semibold uppercase tracking-widest text-emerald-500">{customer.status}</p>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 flex-1">
-                    <DetailTile icon={Mail} label="Email" value={customer.email} />
-                    <DetailTile icon={Phone} label="Phone" value={customer.phone} />
+                    <DetailTile icon={Mail} label="Email" value={customer.email} copyable />
+                    <DetailTile icon={Phone} label="Phone" value={customer.phone} copyable />
                     <DetailTile icon={CheckCircle2} label="Tours" value={`${customer.tours} booked`} />
                     <DetailTile icon={Wallet} label="Spent" value={formatPKR(customer.spent)} />
                     <DetailTile icon={Calendar} label="Last Booking" value={new Date(customer.lastBooking).toLocaleDateString()} />

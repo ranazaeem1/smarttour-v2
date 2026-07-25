@@ -51,8 +51,8 @@ function scoreColor(kind: "green" | "amber" | "red" | "orange" | "blue") {
 function InfoBox({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-      <p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-600">{label}</p>
-      <p className="mt-2 font-mono text-lg font-black text-slate-950">{value}</p>
+      <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-slate-600">{label}</p>
+      <p className="mt-2 font-mono text-lg font-semibold text-slate-950">{value}</p>
     </div>
   );
 }
@@ -69,8 +69,8 @@ function ScoreBar({
   return (
     <div>
       <div className="mb-2 flex items-end justify-between gap-3">
-        <span className="text-sm font-black text-slate-950">{label}</span>
-        <span className="font-mono text-sm font-black text-slate-900">{value}%</span>
+        <span className="text-sm font-semibold text-slate-950">{label}</span>
+        <span className="font-mono text-sm font-semibold text-slate-900">{value}%</span>
       </div>
       <div className="h-3 overflow-hidden rounded-md bg-slate-100">
         <div
@@ -90,7 +90,7 @@ function StatusMessage({ tone, children }: { tone: "error" | "warning" | "info";
   };
 
   return (
-    <div className={`flex items-start gap-3 rounded-2xl border px-4 py-3 text-sm font-bold ${classes[tone]}`}>
+    <div className={`flex items-start gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold ${classes[tone]}`}>
       <AlertTriangle size={16} className="mt-0.5 shrink-0" />
       <p>{children}</p>
     </div>
@@ -370,8 +370,8 @@ export default function SafetyPage() {
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <h1 className="text-3xl font-black tracking-tight text-slate-950 md:text-5xl">Safety & Risk Map</h1>
-            <p className="mt-3 max-w-3xl text-base font-bold leading-relaxed text-slate-700">
+            <h1 className="text-3xl font-bold tracking-tight text-slate-950 md:text-5xl">Safety & Risk Map</h1>
+            <p className="mt-3 max-w-3xl text-base font-semibold leading-relaxed text-slate-700">
               Real-time weather, scores, and risk alerts for your destination - updated from live API data.
             </p>
           </div>
@@ -381,7 +381,7 @@ export default function SafetyPage() {
               type="button"
               onClick={handleSOS}
               disabled={sosLoading}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-red-500 px-5 text-xs font-black uppercase tracking-[0.16em] text-white shadow-lg shadow-red-500/20 transition hover:bg-red-600 disabled:opacity-60"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-red-500 px-5 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-lg shadow-red-500/20 transition hover:bg-red-600 disabled:opacity-60"
             >
               <ShieldAlert size={16} className={sosLoading ? "animate-pulse" : ""} />
               {sosLoading ? "Locating" : "SOS alert"}
@@ -390,12 +390,12 @@ export default function SafetyPage() {
               type="button"
               onClick={handleRefresh}
               disabled={refreshing}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 text-xs font-black uppercase tracking-[0.16em] text-white shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-600 disabled:opacity-60"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-600 disabled:opacity-60"
             >
               <RefreshCw size={16} className={refreshing ? "animate-spin" : ""} />
               {refreshing ? "Refreshing" : "Refresh now"}
             </button>
-            <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.14em] text-slate-700">
+            <p className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.14em] text-slate-700">
               <Signal size={14} className="text-emerald-600" />
               Updated {lastUpdated}
             </p>
@@ -411,12 +411,12 @@ export default function SafetyPage() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search any destination in Pakistan or worldwide..."
-            className="min-h-12 rounded-2xl border border-slate-200 bg-white px-5 text-sm font-bold text-slate-950 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+            className="min-h-12 rounded-2xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-950 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
           />
           <button
             type="submit"
             disabled={searching}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-6 text-xs font-black uppercase tracking-[0.16em] text-white transition hover:bg-emerald-600 disabled:opacity-60"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-6 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-emerald-600 disabled:opacity-60"
           >
             <Search size={16} />
             {searching ? "Searching" : "Search"}
@@ -433,10 +433,10 @@ export default function SafetyPage() {
       <section>
         <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700">Selected destination</p>
-            <h2 className="mt-1 text-2xl font-black text-slate-950">{destinationLabel}</h2>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-700">Selected destination</p>
+            <h2 className="mt-1 text-2xl font-bold text-slate-950">{destinationLabel}</h2>
           </div>
-          <p className="text-sm font-bold text-slate-700">
+          <p className="text-sm font-semibold text-slate-700">
             {locationLoading ? "Locating you..." : location ? `Accuracy ${location.accuracy ?? 0} m` : "Location pending"}
           </p>
         </div>
@@ -447,21 +447,21 @@ export default function SafetyPage() {
         <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="mb-6 flex items-center justify-between gap-3">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700">Weather</p>
-              <h2 className="mt-1 text-xl font-black text-slate-950">{destination?.name || "Current location"}</h2>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-700">Weather</p>
+              <h2 className="mt-1 text-xl font-bold text-slate-950">{destination?.name || "Current location"}</h2>
             </div>
             <CloudSun className="text-emerald-600" size={28} />
           </div>
 
           {weatherLoading && !weather ? (
-            <div className="h-40 rounded-2xl bg-slate-50 p-6 text-sm font-black text-slate-700">Loading weather...</div>
+            <div className="h-40 rounded-2xl bg-slate-50 p-6 text-sm font-semibold text-slate-700">Loading weather...</div>
           ) : weather ? (
             <>
               <div className="flex items-end gap-3">
-                <p className="font-mono text-6xl font-black text-slate-950">{weather.temperature}C</p>
-                <p className="mb-2 text-sm font-black capitalize text-slate-700">{weather.condition}</p>
+                <p className="font-mono text-5xl font-semibold text-slate-950">{weather.temperature}C</p>
+                <p className="mb-2 text-sm font-semibold capitalize text-slate-700">{weather.condition}</p>
               </div>
-              <p className="mt-2 flex items-center gap-2 text-sm font-bold text-slate-700">
+              <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-slate-700">
                 <Thermometer size={16} className="text-emerald-600" />
                 Feels like {weather.feelsLike}C
               </p>
@@ -480,8 +480,8 @@ export default function SafetyPage() {
         <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="mb-6 flex items-center justify-between gap-3">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700">Safety scores</p>
-              <h2 className="mt-1 text-xl font-black text-slate-950">{destination?.name || "Current location"}</h2>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-700">Safety scores</p>
+              <h2 className="mt-1 text-xl font-bold text-slate-950">{destination?.name || "Current location"}</h2>
             </div>
             {searching ? <RefreshCw className="animate-spin text-emerald-600" /> : <ShieldCheck className="text-emerald-600" />}
           </div>
@@ -492,7 +492,7 @@ export default function SafetyPage() {
             <ScoreBar label="Terrain Difficulty" value={safetyScores.terrainDifficulty} tone="orange" />
             <ScoreBar label="Accessibility Score" value={safetyScores.accessibilityScore} tone="blue" />
           </div>
-          <p className="mt-6 text-[10px] font-black uppercase tracking-[0.14em] text-slate-600">
+          <p className="mt-6 text-[10px] font-medium uppercase tracking-[0.14em] text-slate-600">
             Updated {lastUpdated}
           </p>
         </article>
@@ -500,8 +500,8 @@ export default function SafetyPage() {
         <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="mb-6 flex items-center justify-between gap-3">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700">Route information</p>
-              <h2 className="mt-1 text-xl font-black text-slate-950">Live route</h2>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-700">Route information</p>
+              <h2 className="mt-1 text-xl font-bold text-slate-950">Live route</h2>
             </div>
             <Route className="text-emerald-600" size={28} />
           </div>
@@ -513,11 +513,11 @@ export default function SafetyPage() {
 
           <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4">
             <div className="mb-3 flex items-center justify-between">
-              <span className="flex items-center gap-2 text-sm font-black text-slate-950">
+              <span className="flex items-center gap-2 text-sm font-semibold text-slate-950">
                 <Gauge size={16} className="text-emerald-600" />
                 Journey progress
               </span>
-              <span className="font-mono text-sm font-black text-slate-950">{progress}%</span>
+              <span className="font-mono text-sm font-semibold text-slate-950">{progress}%</span>
             </div>
             <div className="h-3 overflow-hidden rounded-md bg-white">
               <div className="h-full rounded-md bg-emerald-500 transition-all duration-700" style={{ width: `${progress}%` }} />
@@ -528,13 +528,13 @@ export default function SafetyPage() {
             type="button"
             onClick={startTracking}
             disabled={!destination || !route || !location || savingTrip || tracking}
-            className="mt-6 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 text-xs font-black uppercase tracking-[0.16em] text-white transition hover:bg-emerald-600 disabled:cursor-not-allowed disabled:bg-slate-300"
+            className="mt-6 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-emerald-600 disabled:cursor-not-allowed disabled:bg-slate-300"
           >
             {tracking ? <Activity size={16} /> : <LocateFixed size={16} />}
             {tracking ? "Tracking active" : savingTrip ? "Saving trip" : "Start live tracking"}
           </button>
 
-          <div className="mt-5 space-y-2 text-sm font-bold text-slate-700">
+          <div className="mt-5 space-y-2 text-sm font-semibold text-slate-700">
             <p className="flex items-center gap-2">
               <Navigation size={15} className="text-emerald-600" />
               Origin: {location ? `${location.lat.toFixed(4)}, ${location.lng.toFixed(4)}` : "Waiting for GPS"}
@@ -555,11 +555,11 @@ export default function SafetyPage() {
                 <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-600">
                   <ShieldAlert size={24} />
                 </div>
-                <h2 className="text-2xl font-black text-slate-950">SOS Alert Ready</h2>
+                <h2 className="text-2xl font-bold text-slate-950">SOS Alert Ready</h2>
                 <p className="mt-2 text-sm font-semibold leading-relaxed text-slate-700">
                   Your current location has been captured for emergency sharing.
                 </p>
-                {sosStatus && <p className="mt-3 text-sm font-black text-red-600">{sosStatus}</p>}
+                {sosStatus && <p className="mt-3 text-sm font-semibold text-red-600">{sosStatus}</p>}
               </div>
               <button
                 type="button"
@@ -572,41 +572,41 @@ export default function SafetyPage() {
             </div>
 
             <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              <p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-600">Current coordinates</p>
-              <p className="mt-2 font-mono text-lg font-black text-slate-950">
+              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-slate-600">Current coordinates</p>
+              <p className="mt-2 font-mono text-lg font-semibold text-slate-950">
                 {location ? `${location.lat.toFixed(6)}, ${location.lng.toFixed(6)}` : "Location unavailable"}
               </p>
-              {locationError && <p className="mt-2 text-xs font-bold text-amber-700">{locationError}</p>}
+              {locationError && <p className="mt-2 text-xs font-semibold text-amber-700">{locationError}</p>}
             </div>
 
             <div className="mt-4 rounded-2xl border border-red-200 bg-red-50 p-4">
-              <p className="text-[10px] font-black uppercase tracking-[0.16em] text-red-600">Emergency contact</p>
-              <p className="mt-2 font-mono text-lg font-black text-slate-950">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-red-600">Emergency contact</p>
+              <p className="mt-2 font-mono text-lg font-semibold text-slate-950">
                 {profile?.emergency_phone || profile?.phone || "Not set"}
               </p>
-              <p className="mt-2 text-xs font-bold text-red-700">
+              <p className="mt-2 text-xs font-semibold text-red-700">
                 Browsers cannot silently send SMS. Use the prepared SMS button to send the SOS signal to this number.
               </p>
             </div>
 
             <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
-              <p className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-600">Emergency Hotlines</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-600">Emergency Hotlines</p>
               <div className="mt-3 space-y-2">
                 <a
                   href="tel:15"
-                  className="block rounded-lg bg-white p-3 text-sm font-black text-slate-950 transition hover:bg-slate-100"
+                  className="block rounded-lg bg-white p-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-100"
                 >
                   🚓 Police Emergency — <span className="text-red-600">15</span>
                 </a>
                 <a
                   href="tel:1122"
-                  className="block rounded-lg bg-white p-3 text-sm font-black text-slate-950 transition hover:bg-slate-100"
+                  className="block rounded-lg bg-white p-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-100"
                 >
                   🚨 Rescue Service — <span className="text-red-600">1122</span>
                 </a>
                 <a
                   href="tel:130"
-                  className="block rounded-lg bg-white p-3 text-sm font-black text-slate-950 transition hover:bg-slate-100"
+                  className="block rounded-lg bg-white p-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-100"
                 >
                   🛣️ Motorway Police — <span className="text-red-600">130</span>
                 </a>
@@ -618,13 +618,13 @@ export default function SafetyPage() {
                 <>
                   <a
                     href={`sms:${profile.emergency_phone || profile.phone}?body=${encodeURIComponent(location ? `SmartTour SOS: I need help. My location is ${location.lat.toFixed(6)}, ${location.lng.toFixed(6)}.` : "SmartTour SOS: I need help. My location is unavailable.")}`}
-                    className="inline-flex min-h-12 items-center justify-center rounded-2xl bg-red-500 px-5 text-xs font-black uppercase tracking-[0.16em] text-white transition hover:bg-red-600"
+                    className="inline-flex min-h-12 items-center justify-center rounded-2xl bg-red-500 px-5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-red-600"
                   >
                     Send SOS Signal
                   </a>
                   <a
                     href={`tel:${profile.emergency_phone || profile.phone}`}
-                    className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-red-200 bg-white px-5 text-xs font-black uppercase tracking-[0.16em] text-red-600 transition hover:bg-red-50"
+                    className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-red-200 bg-white px-5 text-xs font-semibold uppercase tracking-[0.16em] text-red-600 transition hover:bg-red-50"
                   >
                     Call Contact
                   </a>
@@ -633,7 +633,7 @@ export default function SafetyPage() {
               <button
                 type="button"
                 onClick={() => setSosOpen(false)}
-                className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 px-5 text-xs font-black uppercase tracking-[0.16em] text-slate-700 transition hover:bg-slate-100 sm:col-span-2"
+                className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 px-5 text-xs font-medium uppercase tracking-[0.16em] text-slate-700 transition hover:bg-slate-100 sm:col-span-2"
               >
                 Dismiss SOS panel
               </button>

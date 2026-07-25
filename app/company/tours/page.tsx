@@ -56,8 +56,8 @@ function InfoTile({ icon: Icon, label, value }: { icon: any; label: string; valu
   return (
     <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4 min-w-0">
       <Icon size={15} className="text-emerald-500 mb-3" />
-      <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">{label}</p>
-      <p className="mt-1 text-sm font-black text-slate-800 truncate">{value}</p>
+      <p className="text-[9px] font-medium uppercase tracking-widest text-slate-400">{label}</p>
+      <p className="mt-1 text-sm font-semibold text-slate-800 truncate" title={typeof value === "string" ? value : undefined}>{value}</p>
     </div>
   );
 }

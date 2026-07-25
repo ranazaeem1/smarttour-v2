@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { fetchAllUsers } from "@/lib/db";
 import { Building2, Calendar, CheckCircle2, Mail, Phone, Search, Shield, UserCheck, Users, UserX } from "lucide-react";
+import CopyableField from "@/components/shared/CopyableField";
 
 interface UserProfile {
   id: string;
@@ -81,15 +82,15 @@ export default function AdminUsersPage() {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Users size={16} className="text-emerald-500" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Identity Registry</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Identity Registry</span>
           </div>
-          <h1 className="text-2xl font-black tracking-tight m-0">Users Management</h1>
+          <h1 className="text-2xl font-bold tracking-tight m-0">Users Management</h1>
         </div>
 
         <div className="relative group w-full lg:max-w-md">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition-colors" size={16} />
           <input
-            className="input !pl-12 !py-4 !rounded-2xl !bg-white font-black"
+            className="input !pl-12 !py-4 !rounded-2xl !bg-white font-semibold"
             placeholder="Search by name or email..."
             value={search}
             onChange={e => setSearch(e.target.value)}
@@ -106,8 +107,8 @@ export default function AdminUsersPage() {
               </div>
               <div className="h-2 w-2 rounded-full" style={{ backgroundColor: s.color }} />
             </div>
-            <div className="text-3xl font-black mb-1 text-slate-950">{s.value}</div>
-            <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">{s.label}</div>
+            <div className="text-3xl font-semibold mb-1 text-slate-950">{s.value}</div>
+            <div className="text-[10px] font-medium uppercase tracking-widest text-slate-500">{s.label}</div>
           </div>
         ))}
       </div>
@@ -117,7 +118,7 @@ export default function AdminUsersPage() {
           {filters.map(f => (
             <button
               key={f}
-              className={`flex-1 lg:flex-none px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${
+              className={`flex-1 lg:flex-none px-5 py-2.5 rounded-xl text-[10px] font-semibold uppercase tracking-widest transition-all ${
                 filter === f ? "bg-slate-950 text-white shadow-lg" : "text-slate-500 hover:text-slate-950"
               }`}
               onClick={() => setFilter(f)}
@@ -127,10 +128,10 @@ export default function AdminUsersPage() {
           ))}
         </div>
 
-        <div className="space-y-5">
+        <div className="space-y-6">
           {filtered.length === 0 ? (
             <div className="py-20 text-center">
-              <p className="text-slate-500 font-bold">No users found.</p>
+              <p className="text-slate-500 font-normal">No users found.</p>
             </div>
           ) : (
             filtered.map(user => {
@@ -138,59 +139,61 @@ export default function AdminUsersPage() {
               const suspended = user.status === "suspended";
 
               return (
-                <article key={user.id} className="rounded-3xl border border-slate-200 bg-white p-6 md:p-7 hover:shadow-xl transition-all">
-                  <div className="flex flex-col xl:flex-row xl:items-center gap-7">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-4">
-                        <div className="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 font-black">
-                          {(user.full_name || user.email).charAt(0).toUpperCase()}
-                        </div>
-                        <div className="min-w-0">
-                          <h2 className="text-xl font-black text-slate-950 truncate m-0">{name}</h2>
-                          <p className="mt-1 text-[10px] font-black uppercase tracking-widest text-slate-400">#{user.id.slice(0, 8)}</p>
-                        </div>
+              <article key={user.id} className="rounded-3xl border border-slate-200 bg-white p-6 hover:shadow-xl transition-all">
+                <div className="flex flex-col xl:flex-row xl:items-start gap-8">
+                  <div className="flex-[0.8] min-w-0 xl:max-w-xs shrink-0">
+                    <div className="flex items-center gap-4">
+                      <div className="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 font-semibold shrink-0">
+                        {(user.full_name || user.email).charAt(0).toUpperCase()}
                       </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 flex-[2] w-full">
-                      <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
-                        <Mail size={16} className="text-emerald-500 mb-2" />
-                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Email</p>
-                        <p className="text-sm font-bold text-slate-700 truncate">{user.email}</p>
+                      <div className="min-w-0">
+                        <h2 className="text-xl font-bold text-slate-950 truncate m-0" title={name}>{name}</h2>
+                        <p className="mt-1 text-[10px] font-normal uppercase tracking-widest text-slate-400">#{user.id.slice(0, 8)}</p>
                       </div>
-                      <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
-                        <Phone size={16} className="text-emerald-500 mb-2" />
-                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Phone</p>
-                        <p className="text-sm font-bold text-slate-700 truncate">{user.phone || "-"}</p>
-                      </div>
-                      <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
-                        <Shield size={16} className="text-emerald-500 mb-2" />
-                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Role</p>
-                        <span className={`badge ${roleClass(user.role)} !rounded-full !px-3 !py-1 !text-[9px]`}>{user.role}</span>
-                      </div>
-                      <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
-                        <Calendar size={16} className="text-emerald-500 mb-2" />
-                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Joined</p>
-                        <p className="text-sm font-bold text-slate-700">{user.created_at ? new Date(user.created_at).toLocaleDateString("en-PK") : "-"}</p>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col sm:flex-row xl:flex-col items-center xl:items-end gap-3 w-full xl:w-auto">
-                      <span className={`badge ${suspended ? "badge-rose" : "badge-emerald"} !rounded-full !px-4 !py-1.5 !text-[9px]`}>
-                        {suspended ? "Suspended" : "Active"}
-                      </span>
-                      <button
-                        className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl px-5 text-[10px] font-black uppercase tracking-widest transition-all active:scale-95 ${
-                          suspended ? "bg-emerald-500 text-white hover:bg-emerald-600" : "bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-500 hover:text-white"
-                        }`}
-                        onClick={() => handleToggleStatus(user.id)}
-                      >
-                        {suspended ? <CheckCircle2 size={15} /> : <UserX size={15} />}
-                        {suspended ? "Restore" : "Suspend"}
-                      </button>
                     </div>
                   </div>
-                </article>
+
+                  <div className="flex-[2] min-w-0 w-full">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                      <div className="rounded-2xl bg-[#F5F6F8] border border-slate-200 p-4 min-w-0">
+                        <Mail size={16} className="text-emerald-500 mb-2" />
+                        <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500">Email</p>
+                        <CopyableField value={user.email} className="text-sm font-semibold text-slate-700" />
+                      </div>
+                      <div className="rounded-2xl bg-[#F5F6F8] border border-slate-200 p-4 min-w-0">
+                        <Phone size={16} className="text-emerald-500 mb-2" />
+                        <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500">Phone</p>
+                        <CopyableField value={user.phone || "-"} className="text-sm font-semibold text-slate-700" />
+                      </div>
+                      <div className="rounded-2xl bg-[#F5F6F8] border border-slate-200 p-4 min-w-0 flex flex-col items-start">
+                        <Shield size={16} className="text-emerald-500 mb-2" />
+                        <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500 mb-0.5">Role</p>
+                        <span className={`badge ${roleClass(user.role)} !rounded-full !px-3 !py-0.5 !text-[10px] mt-1`}>{user.role}</span>
+                      </div>
+                      <div className="rounded-2xl bg-[#F5F6F8] border border-slate-200 p-4 min-w-0">
+                        <Calendar size={16} className="text-emerald-500 mb-2" />
+                        <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500">Joined</p>
+                        <p className="text-sm font-semibold text-slate-700">{user.created_at ? new Date(user.created_at).toLocaleDateString("en-PK") : "-"}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row xl:flex-col items-start xl:items-end gap-3 shrink-0 xl:min-w-[140px]">
+                    <span className={`badge ${suspended ? "badge-rose" : "badge-emerald"} !rounded-full !px-4 !py-1.5 !text-[9px] whitespace-nowrap`}>
+                      {suspended ? "Suspended" : "Active"}
+                    </span>
+                    <button
+                      className={`w-full sm:w-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl px-5 text-[10px] font-semibold uppercase tracking-widest transition-all active:scale-95 ${
+                        suspended ? "bg-emerald-500 text-white hover:bg-emerald-600" : "bg-rose-500 text-white hover:bg-rose-600"
+                      }`}
+                      onClick={() => handleToggleStatus(user.id)}
+                    >
+                      {suspended ? <CheckCircle2 size={15} /> : <UserX size={15} />}
+                      {suspended ? "Restore" : "Suspend"}
+                    </button>
+                  </div>
+                </div>
+              </article>
               );
             })
           )}

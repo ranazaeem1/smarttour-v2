@@ -18,7 +18,7 @@ export default function RegisterCompanyPage() {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] space-y-4">
         <div className="loading-spinner h-12 w-12" />
-        <p className="text-slate-500 font-black uppercase tracking-widest text-[10px]">Loading company registration...</p>
+        <p className="text-slate-500 font-medium uppercase tracking-widest text-[10px]">Loading company registration...</p>
       </div>
     );
   }
@@ -27,8 +27,8 @@ export default function RegisterCompanyPage() {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] text-center space-y-5">
         <Building2 size={42} className="text-slate-300" />
-        <h1 className="text-2xl font-black text-slate-950">Login Required</h1>
-        <p className="text-sm font-bold text-slate-500">Please log in before registering a company.</p>
+        <h1 className="text-2xl font-bold text-slate-950">Login Required</h1>
+        <p className="text-sm font-normal text-slate-500">Please log in before registering a company.</p>
         <button className="btn btn-emerald !rounded-2xl !px-7 !py-4" onClick={() => router.push("/auth/login")}>Go to Login</button>
       </div>
     );
@@ -102,15 +102,15 @@ export default function RegisterCompanyPage() {
   return (
     <div className="animate-fade space-y-8 pb-20 max-w-4xl mx-auto">
       <div>
-        <button onClick={() => router.back()} className="group flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 hover:text-emerald-500 transition-colors mb-4">
+        <button onClick={() => router.back()} className="group flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500 hover:text-emerald-500 transition-colors mb-4">
           <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
           Back
         </button>
         <div className="flex items-center gap-2 text-emerald-500 mb-2">
           <Building2 size={14} />
-          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Licensed Operator Application</span>
+          <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Licensed Operator Application</span>
         </div>
-        <h1 className="text-2xl md:text-3xl font-black text-slate-950">Register Your Company</h1>
+        <h1 className="text-2xl md:text-3xl font-bold text-slate-950">Register Your Company</h1>
       </div>
 
       <section className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
@@ -119,16 +119,16 @@ export default function RegisterCompanyPage() {
             {error && (
               <div className="flex items-start gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-rose-600">
                 <AlertTriangle size={18} className="mt-0.5 shrink-0" />
-                <p className="text-sm font-bold">{error}</p>
+                <p className="text-sm font-semibold">{error}</p>
               </div>
             )}
 
             <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Company Name *</label>
+              <label className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Company Name *</label>
               <div className="relative">
                 <Building2 size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-500" />
                 <input
-                  className="input !pl-12 !rounded-2xl !bg-white font-black"
+                  className="input !pl-12 !rounded-2xl !bg-white font-semibold"
                   placeholder="e.g. Karakoram Adventures"
                   required
                   pattern={textOnlyPattern}
@@ -140,11 +140,11 @@ export default function RegisterCompanyPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">NTN / License Number *</label>
+              <label className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">NTN / License Number *</label>
               <div className="relative">
                 <Hash size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-500" />
                 <input
-                  className="input !pl-12 !rounded-2xl !bg-white font-black"
+                  className="input !pl-12 !rounded-2xl !bg-white font-semibold"
                   type="text"
                   inputMode="numeric"
                   pattern="[0-9]{7}"
@@ -155,15 +155,15 @@ export default function RegisterCompanyPage() {
                   onChange={event => setForm(prev => ({ ...prev, ntnNumber: onlyDigits(event.target.value).slice(0, 7) }))}
                 />
               </div>
-              <p className="text-xs font-bold text-slate-500">Required 7-digit licensed company NTN number.</p>
+              <p className="text-xs font-normal text-slate-500">Required 7-digit licensed company NTN number.</p>
             </div>
 
             <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Company Contact Phone *</label>
+              <label className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Company Contact Phone *</label>
               <div className="relative">
                 <Phone size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-500" />
                 <input
-                  className="input !pl-12 !rounded-2xl !bg-white font-black"
+                  className="input !pl-12 !rounded-2xl !bg-white font-semibold"
                   type="tel"
                   inputMode="numeric"
                   pattern="[0-9]{9,15}"
@@ -173,25 +173,25 @@ export default function RegisterCompanyPage() {
                   onChange={event => setForm(prev => ({ ...prev, phone: onlyDigits(event.target.value) }))}
                 />
               </div>
-              <p className="text-xs font-bold text-slate-500">Required for the company application. If left blank, we will use your profile phone: {profile.phone || "Not provided"}</p>
+              <p className="text-xs font-normal text-slate-500">Required for the company application. If left blank, we will use your profile phone: {profile.phone || "Not provided"}</p>
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex items-start gap-3">
               <Mail size={17} className="text-emerald-500 mt-0.5" />
               <div>
-                <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Application Email</p>
-                <p className="text-sm font-black text-slate-800">{profile.email}</p>
+                <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400">Application Email</p>
+                <p className="text-sm font-semibold text-slate-800">{profile.email}</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Applicant Name</p>
-                <p className="text-sm font-black text-slate-800">{profile.full_name || profile.email.split("@")[0]}</p>
+                <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400">Applicant Name</p>
+                <p className="text-sm font-semibold text-slate-800">{profile.full_name || profile.email.split("@")[0]}</p>
               </div>
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Applicant Phone</p>
-                <p className="text-sm font-black text-slate-800">{profile.phone || form.phone || "Not provided"}</p>
+                <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400">Applicant Phone</p>
+                <p className="text-sm font-semibold text-slate-800">{profile.phone || form.phone || "Not provided"}</p>
               </div>
             </div>
 
@@ -200,20 +200,20 @@ export default function RegisterCompanyPage() {
                 Cancel
               </button>
               <button type="submit" className="btn btn-emerald flex-[2] !rounded-2xl !py-4 flex items-center justify-center gap-2" disabled={loading}>
-                {loading ? <span className="loading-spinner w-5 h-5 border-white" /> : <><span className="text-xs font-black uppercase tracking-widest">Submit Licensed Company</span><ArrowRight size={16} /></>}
+                {loading ? <span className="loading-spinner w-5 h-5 border-white" /> : <><span className="text-xs font-semibold uppercase tracking-widest">Submit Licensed Company</span><ArrowRight size={16} /></>}
               </button>
             </div>
           </form>
 
           <aside className="rounded-3xl border border-emerald-200 bg-emerald-50 p-6 h-fit">
             <ShieldCheck size={28} className="text-emerald-600 mb-4" />
-            <h2 className="text-xl font-black text-slate-950">Licensed Companies Only</h2>
-            <p className="mt-3 text-sm font-bold leading-relaxed text-slate-600">
+            <h2 className="text-xl font-bold text-slate-950">Licensed Companies Only</h2>
+            <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-600">
               NTN number is required so SmartTour can keep only registered and licensed tour operators on the platform.
             </p>
             <div className="mt-6 flex items-center gap-2 text-emerald-700">
               <CheckCircle2 size={16} />
-              <span className="text-[10px] font-black uppercase tracking-widest">Admin approval required</span>
+              <span className="text-[10px] font-semibold uppercase tracking-widest">Admin approval required</span>
             </div>
           </aside>
         </div>

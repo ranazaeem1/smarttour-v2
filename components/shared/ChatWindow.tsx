@@ -163,19 +163,19 @@ export function ChatWindow({
             )}
             
             <div className="relative">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center text-base font-black text-white shadow-lg shadow-emerald-500/20">
+              <div className="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center text-base font-semibold text-white shadow-lg shadow-emerald-500/20">
                 {currentRole === 'user' ? <Building2 size={18} /> : <User size={18} />}
               </div>
               <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-slate-950 rounded-full animate-pulse" />
             </div>
             
             <div className="min-w-0">
-              <p className="uppercase tracking-widest text-[9px] opacity-40 text-white font-black mb-0.5">Active Signal</p>
+              <p className="uppercase tracking-widest text-[9px] opacity-40 text-white font-semibold mb-0.5">Active Signal</p>
               <div className="flex items-center gap-2">
-                <span className="text-sm font-black text-white truncate">{otherPartyName}</span>
+                <span className="text-sm font-semibold text-white truncate" title={otherPartyName}>{otherPartyName}</span>
                 <div className="flex items-center gap-1 px-1.5 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20">
                    <ShieldCheck size={8} className="text-emerald-500" />
-                   <span className="text-[8px] font-black text-emerald-500 uppercase tracking-widest">Secure</span>
+                   <span className="text-[8px] font-semibold text-emerald-500 uppercase tracking-widest">Secure</span>
                 </div>
               </div>
             </div>
@@ -204,14 +204,14 @@ export function ChatWindow({
           {loading ? (
             <div className="flex flex-col items-center justify-center h-full gap-3 opacity-50 relative z-10">
               <div className="loading-spinner h-8 w-8 !border-white/10 !border-t-emerald-500" />
-              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white">Syncing Relay...</span>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-white">Syncing Relay...</span>
             </div>
           ) : messages.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full relative z-10">
                <div className="w-16 h-16 bg-white/5 rounded-[24px] flex items-center justify-center mb-4 border border-white/5 shadow-inner">
                 <Activity size={28} className="text-emerald-500 opacity-50" />
               </div>
-              <h3 className="text-base font-black text-white mb-1 uppercase tracking-widest text-center">No messages yet</h3>
+              <h3 className="text-base font-bold text-white mb-1 uppercase tracking-widest text-center">No messages yet</h3>
               <p className="text-slate-500 text-xs font-medium uppercase tracking-[0.2em] text-center">Send a message to start the conversation.</p>
             </div>
           ) : (
@@ -225,7 +225,7 @@ export function ChatWindow({
                     {showTime && (
                       <div className="flex items-center justify-center gap-4">
                         <div className="h-px flex-1 bg-white/5" />
-                        <span className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] bg-slate-900 px-3 py-1 rounded-lg border border-white/5">
+                        <span className="text-[9px] font-medium text-slate-600 uppercase tracking-[0.2em] bg-slate-900 px-3 py-1 rounded-lg border border-white/5">
                           {new Date(msg.created_at).toLocaleDateString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                         </span>
                         <div className="h-px flex-1 bg-white/5" />
@@ -243,7 +243,7 @@ export function ChatWindow({
                         </div>
                         
                         <div className={`flex items-center gap-2 px-1 ${isMine ? 'flex-row-reverse' : ''}`}>
-                          <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest opacity-60">
+                          <span className="text-[9px] font-medium text-slate-500 uppercase tracking-widest opacity-60">
                             {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </span>
                           {isMine && (

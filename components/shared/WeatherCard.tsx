@@ -90,17 +90,17 @@ export function WeatherCard({
             />
           </div>
           <div>
-            <p className="text-[10px] font-black uppercase tracking-widest text-emerald-600 mb-1">
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-emerald-600 mb-1">
               Live weather · {intel.destination.name}
             </p>
             <div className="flex items-baseline gap-3 flex-wrap">
-              <h2 className="text-[36px] font-black text-[var(--foreground)] leading-none tracking-tighter">
+              <h2 className="text-[36px] font-bold text-[var(--foreground)] leading-none tracking-tight">
                 {weather.temp}°C
               </h2>
-              <span className="text-sm font-bold text-[var(--muted-foreground)]">
+              <span className="text-sm font-semibold text-[var(--muted-foreground)]">
                 feels {weather.feelsLike}°C
               </span>
-              <span className="text-[16px] font-bold text-emerald-600 capitalize">{weather.description}</span>
+              <span className="text-[16px] font-semibold text-emerald-600 capitalize">{weather.description}</span>
             </div>
             <p className="text-[10px] text-[var(--muted-foreground)] mt-2 font-medium">
               Updated {updatedLabel} · {intel.dataSourceLabel}
@@ -118,7 +118,7 @@ export function WeatherCard({
 
       {intel.forecast.length > 0 && (
         <div className="mt-8 pt-6 border-t border-[var(--border)] relative z-10">
-          <p className="text-[10px] font-black uppercase tracking-widest text-[var(--muted-foreground)] mb-4 flex items-center gap-2">
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-[var(--muted-foreground)] mb-4 flex items-center gap-2">
             <Cloud size={12} /> Next hours (forecast)
           </p>
           <div className="flex gap-3 overflow-x-auto pb-1">
@@ -127,12 +127,12 @@ export function WeatherCard({
                 key={slot.time}
                 className="shrink-0 px-4 py-3 rounded-xl bg-[var(--muted)] border border-[var(--border)] min-w-[120px]"
               >
-                <p className="text-[10px] font-bold text-[var(--muted-foreground)]">
+                <p className="text-[10px] font-semibold text-[var(--muted-foreground)]">
                   {new Date(slot.time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                 </p>
-                <p className="text-lg font-black text-[var(--foreground)]">{slot.temp}°</p>
+                <p className="text-lg font-semibold text-[var(--foreground)]">{slot.temp}°</p>
                 <p className="text-[10px] capitalize text-[var(--muted-foreground)]">{slot.description}</p>
-                <p className="text-[10px] font-bold text-amber-600 mt-1">{slot.pop}% rain chance</p>
+                <p className="text-[10px] font-semibold text-amber-600 mt-1">{slot.pop}% rain chance</p>
               </div>
             ))}
           </div>
@@ -153,10 +153,10 @@ function Metric({
 }) {
   return (
     <div>
-      <p className="text-[10px] font-black uppercase tracking-widest text-[var(--muted-foreground)] flex items-center gap-1 mb-1">
+      <p className="text-[10px] font-semibold uppercase tracking-widest text-[var(--muted-foreground)] flex items-center gap-1 mb-1">
         {icon} {label}
       </p>
-      <p className="text-lg font-black text-[var(--foreground)]">{value}</p>
+      <p className="text-lg font-semibold text-[var(--foreground)]">{value}</p>
     </div>
   );
 }

@@ -122,7 +122,7 @@ function splitInlineMarkdown(text: string) {
           <a
             key={`${token}-${match.index}`}
             href={linkMatch[2]}
-            className="font-black text-emerald-600 underline-offset-4 hover:underline"
+            className="font-semibold text-emerald-600 underline-offset-4 hover:underline"
           >
             {linkMatch[1]}
           </a>
@@ -398,8 +398,8 @@ export default function SmartTourChatbot() {
               <Bot size={24} />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-[15px] font-black text-slate-950">SmartTour Assistant</p>
-              <p className="truncate text-[11px] font-semibold text-slate-500">
+              <p className="truncate text-[15px] font-semibold text-slate-950" title="SmartTour Assistant">SmartTour Assistant</p>
+              <p className="truncate text-[11px] font-semibold text-slate-500" title={location ? "Live location ready" : locationError ? "Location unavailable" : "24/7 travel assistant"}>
                 {location ? "Live location ready" : locationError ? "Location unavailable" : "24/7 travel assistant"}
               </p>
             </div>
@@ -444,7 +444,7 @@ export default function SmartTourChatbot() {
               type="button"
               onClick={() => void sendMessage(action.prompt)}
               disabled={loading}
-              className={`flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-[10px] font-black uppercase tracking-[0.12em] shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${
+              className={`flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${
                 action.danger
                   ? "border-red-200 bg-red-50 text-red-600 hover:bg-red-100"
                   : "border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
@@ -495,7 +495,7 @@ export default function SmartTourChatbot() {
             <button
               type="button"
               onClick={() => void sendMessage(retryPrompt)}
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-2 text-[11px] font-black uppercase tracking-[0.12em] text-slate-700 transition hover:bg-slate-50"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-slate-700 transition hover:bg-slate-50"
             >
               <LifeBuoy size={14} />
               Retry last message

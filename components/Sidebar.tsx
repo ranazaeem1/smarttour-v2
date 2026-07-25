@@ -39,11 +39,11 @@ export default function Sidebar({ items, role, collapsed, setCollapsed }: Sideba
           <img src="/logo.svg" alt="Smart Tour logo" className="h-11 w-11 shrink-0 rounded-full object-contain" />
           {!collapsed && (
             <div className="flex flex-col animate-fade">
-              <span className="text-[14px] font-black whitespace-nowrap tracking-tighter leading-tight">
+              <span className="text-[14px] font-medium whitespace-nowrap tracking-tight leading-tight">
                 <span className="text-black">SMART</span>
                 <span className="text-emerald-500">TOUR</span>
               </span>
-              <span className="text-[8px] font-black text-slate-500 uppercase tracking-[0.2em] mt-0.5">
+              <span className="text-[8px] font-medium text-slate-500 uppercase tracking-[0.2em] mt-0.5">
                 Enterprise Hub
               </span>
             </div>
@@ -54,7 +54,7 @@ export default function Sidebar({ items, role, collapsed, setCollapsed }: Sideba
       {/* Navigation Menu */}
       <nav className="flex-1 px-3 space-y-1 overflow-y-auto custom-scrollbar pb-10">
         {!collapsed && (
-          <div className="px-4 py-3 text-[9px] font-black text-slate-600 uppercase tracking-widest opacity-50">
+          <div className="px-4 py-3 text-[9px] font-medium text-slate-600 uppercase tracking-widest opacity-50">
             Main Menu
           </div>
         )}
@@ -73,7 +73,7 @@ export default function Sidebar({ items, role, collapsed, setCollapsed }: Sideba
                 {item.icon}
               </span>
               {!collapsed && (
-                <span className="whitespace-nowrap font-bold text-[13px] tracking-tight animate-fade">
+                <span className="whitespace-nowrap font-medium text-[13px] tracking-tight animate-fade">
                   {item.label}
                 </span>
               )}
@@ -87,17 +87,17 @@ export default function Sidebar({ items, role, collapsed, setCollapsed }: Sideba
         {!collapsed && profile && (
           <div className="p-4 bg-white/5 rounded-[24px] border border-white/5 animate-fade mb-2">
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-white font-black border border-white/10 shadow-lg">
+              <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-white font-semibold border border-white/10 shadow-lg">
                 {profile.full_name?.[0]?.toUpperCase() || "U"}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-black text-white truncate leading-none">{profile.full_name}</p>
-                <p className="text-[10px] font-bold text-slate-500 uppercase tracking-tighter mt-1">{profile.phone || role}</p>
+                <p className="text-xs font-semibold text-white truncate leading-none" title={profile.full_name || undefined}>{profile.full_name}</p>
+                <p className="text-[10px] font-medium text-slate-500 uppercase tracking-tight mt-1" title={profile.phone || role}>{profile.phone || role}</p>
               </div>
             </div>
             <div className="flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 rounded-lg">
               <ShieldCheck size={12} className="text-emerald-500" />
-              <span className="text-[9px] font-black text-emerald-500 uppercase tracking-widest">Verified</span>
+              <span className="text-[9px] font-medium text-emerald-500 uppercase tracking-widest">Verified</span>
             </div>
           </div>
         )}
@@ -105,10 +105,10 @@ export default function Sidebar({ items, role, collapsed, setCollapsed }: Sideba
         <div className="flex flex-col gap-2">
           <button
             onClick={() => signOut()}
-            className={`flex items-center gap-3 p-3 min-h-[44px] rounded-2xl text-rose-400 hover:bg-rose-500/10 transition-all duration-300 group ${collapsed ? 'justify-center' : 'px-4'}`}
+            className={`flex items-center gap-3 p-3 min-h-[44px] rounded-2xl text-rose-400 hover:bg-rose-500 hover:text-white transition-all duration-300 group ${collapsed ? 'justify-center' : 'px-4'}`}
           >
             <LogOut size={20} className="group-hover:-translate-x-1 transition-transform" />
-            {!collapsed && <span className="font-bold text-[13px] animate-fade">Logout</span>}
+            {!collapsed && <span className="font-semibold text-[13px] animate-fade">Logout</span>}
           </button>
 
           <button

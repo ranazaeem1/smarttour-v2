@@ -79,7 +79,7 @@ export default function LandingNav() {
       <div className={`landing-nav-shell ${navOnDark ? "nav-on-dark" : "nav-on-light"} rounded-[32px] px-8 sm:px-10 h-20 sm:h-24 flex justify-between items-center shadow-2xl`}>
         <Link href="/" className="landing-nav-brand flex items-center gap-2 cursor-pointer group">
           <img src="/logo.svg" alt="Smart Tour logo" className="w-11 h-11 rounded-full object-contain group-hover:scale-105 transition-transform" />
-          <span className="text-xl font-black tracking-tighter uppercase italic">
+          <span className="text-xl font-semibold tracking-tight uppercase">
             <span className="landing-brand-primary">Smart</span><span className="landing-brand-accent">Tour</span>
           </span>
         </Link>
@@ -89,7 +89,7 @@ export default function LandingNav() {
             <Link
               key={item.label}
               href={item.href}
-              className="landing-nav-link text-[10px] font-black hover:text-emerald-500 uppercase tracking-[0.2em] transition-all"
+              className="landing-nav-link text-[10px] font-medium hover:text-emerald-500 uppercase tracking-[0.2em] transition-all"
             >
               {item.label}
             </Link>
@@ -100,7 +100,7 @@ export default function LandingNav() {
           <button
             suppressHydrationWarning
             onClick={() => handleNavigation("/auth/login")}
-            className="landing-nav-link hidden sm:block text-[10px] font-black hover:text-emerald-500 uppercase tracking-[0.2em] transition-all"
+            className="landing-nav-link hidden sm:block text-[10px] font-medium hover:text-emerald-500 uppercase tracking-[0.2em] transition-all"
           >
             Login
           </button>

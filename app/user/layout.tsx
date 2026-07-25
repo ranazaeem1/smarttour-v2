@@ -43,7 +43,7 @@ export default function UserLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <RequireAuth role="user">
-      <div className="min-h-screen bg-[var(--background)] flex font-sans overflow-x-hidden transition-colors duration-300">
+      <div className="min-h-screen bg-slate-50 flex font-sans overflow-x-hidden transition-colors duration-300 user-layout-wrapper" style={{ backgroundColor: '#f8fafc' }}>
         {/* Mobile Sidebar Overlay */}
         {isMobileOpen && (
           <div 

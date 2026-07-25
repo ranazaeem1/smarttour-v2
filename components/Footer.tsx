@@ -34,28 +34,28 @@ export default function Footer() {
           <div className="flex flex-col gap-6">
             <Link href="/" className="flex items-center gap-3 group">
               <img src="/logo.svg" alt="Smart Tour logo" className="w-12 h-12 rounded-full object-contain group-hover:scale-105 transition-transform" />
-              <span className="site-footer-brand font-black text-xl tracking-tight uppercase"><span className="site-footer-brand-smart">Smart</span><span className="text-emerald-500">Tour</span></span>
+              <span className="site-footer-brand font-semibold text-sm uppercase"><span className="site-footer-brand-smart">Smart</span><span className="text-emerald-500">Tour</span></span>
             </Link>
-            <p className="site-footer-copy text-slate-400 text-sm leading-relaxed max-w-xs font-medium">
+            <p className="site-footer-copy text-slate-400 text-sm font-normal leading-relaxed max-w-xs">
               Your trusted partner in travel planning and booking. Discover the extraordinary with AI-powered intelligence.
             </p>
           </div>
 
           {/* Company */}
           <div>
-            <h3 className="site-footer-heading text-[11px] font-black text-white uppercase tracking-[0.16em] mb-8">Company</h3>
+            <h3 className="site-footer-heading text-base md:text-lg font-bold text-white uppercase tracking-wide mb-8">Company</h3>
             <ul className="space-y-4">
-              <li><button suppressHydrationWarning onClick={() => handleNavigation('#about')} className="site-footer-link text-slate-400 hover:text-emerald-400 transition-colors text-sm font-semibold">About Us</button></li>
+              <li><button suppressHydrationWarning onClick={() => handleNavigation('#about')} className="site-footer-link text-slate-400 hover:text-emerald-400 transition-colors text-sm font-normal leading-relaxed">About Us</button></li>
             </ul>
           </div>
 
           {/* Legal */}
           <div>
-            <h3 className="site-footer-heading text-[11px] font-black text-white uppercase tracking-[0.16em] mb-8">Legal</h3>
+            <h3 className="site-footer-heading text-base md:text-lg font-bold text-white uppercase tracking-wide mb-8">Legal</h3>
             <ul className="space-y-4">
-              <li><Link href="/privacy" className="site-footer-link text-slate-400 hover:text-emerald-400 transition-colors text-sm font-semibold">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="site-footer-link text-slate-400 hover:text-emerald-400 transition-colors text-sm font-semibold">Terms of Service</Link></li>
-              <li><Link href="/contact" className="site-footer-link text-slate-400 hover:text-emerald-400 transition-colors text-sm font-semibold">Contact</Link></li>
+              <li><Link href="/privacy" className="site-footer-link text-slate-400 hover:text-emerald-400 transition-colors text-sm font-normal leading-relaxed">Privacy Policy</Link></li>
+              <li><Link href="/terms" className="site-footer-link text-slate-400 hover:text-emerald-400 transition-colors text-sm font-normal leading-relaxed">Terms of Service</Link></li>
+              <li><Link href="/contact" className="site-footer-link text-slate-400 hover:text-emerald-400 transition-colors text-sm font-normal leading-relaxed">Contact</Link></li>
             </ul>
           </div>
 
@@ -63,7 +63,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-white/5 pt-10 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="site-footer-meta text-slate-500 text-xs font-semibold">
+          <p className="site-footer-meta text-slate-500 text-xs font-normal">
             &copy; {currentYear} SmartTour. All rights reserved.
           </p>
         </div>

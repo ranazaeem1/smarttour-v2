@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase";
 import { AlertCircle, Bell, Camera, Eye, EyeOff, Globe, Lock, Mail, MapPin, Phone, Save, Settings, ShieldCheck, User } from "lucide-react";
 
 function FieldLabel({ children }: { children: React.ReactNode }) {
-  return <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">{children}</label>;
+  return <label className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">{children}</label>;
 }
 
 export default function SettingsPage() {
@@ -58,7 +58,7 @@ export default function SettingsPage() {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] space-y-4 animate-fade">
         <div className="loading-spinner h-12 w-12" />
-        <p className="text-slate-500 font-black uppercase tracking-widest text-[10px]">Loading settings...</p>
+        <p className="text-slate-500 font-medium uppercase tracking-widest text-[10px]">Loading settings...</p>
       </div>
     );
   }
@@ -76,14 +76,14 @@ export default function SettingsPage() {
         <div>
           <div className="flex items-center gap-2 text-emerald-500 mb-2">
             <Settings size={14} />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Profile Configuration</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Profile Configuration</span>
           </div>
-          <h1 className="text-2xl font-black text-slate-950">Settings</h1>
+          <h1 className="text-2xl font-bold text-slate-950">Settings</h1>
         </div>
 
         <button onClick={handleSave} disabled={isSaving} className="btn btn-emerald !rounded-2xl !py-4 !px-6 flex items-center justify-center gap-2">
           {isSaving ? <div className="loading-spinner w-5 h-5 border-white" /> : <Save size={18} />}
-          <span className="text-xs font-black uppercase tracking-widest">{isSaving ? "Saving..." : "Save Changes"}</span>
+          <span className="text-xs font-semibold uppercase tracking-widest">{isSaving ? "Saving..." : "Save Changes"}</span>
         </button>
       </div>
 
@@ -91,7 +91,7 @@ export default function SettingsPage() {
         <aside className="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm h-fit">
           <div className="space-y-2">
             {tabs.map(tab => (
-              <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`w-full flex items-center gap-3 px-4 py-4 rounded-2xl transition-all font-black text-[10px] uppercase tracking-widest ${activeTab === tab.id ? "bg-slate-950 text-white shadow-lg" : "text-slate-500 hover:bg-slate-50 hover:text-slate-950"}`}>
+              <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`w-full flex items-center gap-3 px-4 py-4 rounded-2xl transition-all font-semibold text-[10px] uppercase tracking-widest ${activeTab === tab.id ? "bg-slate-950 text-white shadow-lg" : "text-slate-500 hover:bg-slate-50 hover:text-slate-950"}`}>
                 <span className={activeTab === tab.id ? "text-emerald-400" : "text-emerald-500"}>{tab.icon}</span>
                 {tab.label}
               </button>
@@ -103,14 +103,14 @@ export default function SettingsPage() {
           {activeTab === "profile" && (
             <div className="space-y-6 animate-fade">
               {saveMessage && (
-                <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm font-bold text-emerald-700">
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm font-semibold text-emerald-700">
                   {saveMessage}
                 </div>
               )}
 
               <div className="flex flex-col md:flex-row md:items-center gap-6 pb-6 border-b border-slate-100">
                 <div className="relative">
-                  <div className="w-24 h-24 rounded-3xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-950 text-3xl font-black">
+                  <div className="w-24 h-24 rounded-3xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-950 text-3xl font-semibold">
                     {fullName ? fullName[0].toUpperCase() : "U"}
                   </div>
                   <button className="absolute -bottom-2 -right-2 w-11 h-11 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl flex items-center justify-center shadow-lg transition-all border-4 border-white" aria-label="Change photo">
@@ -118,44 +118,44 @@ export default function SettingsPage() {
                   </button>
                 </div>
                 <div>
-                  <h2 className="text-2xl font-black text-slate-950">{fullName || "Unnamed Member"}</h2>
-                  <p className="text-xs font-black uppercase tracking-widest text-slate-400 mt-1">{profile?.email}</p>
-                  <span className="inline-flex mt-3 px-3 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest bg-emerald-50 text-emerald-600 border border-emerald-200">Verified</span>
+                  <h2 className="text-2xl font-bold text-slate-950">{fullName || "Unnamed Member"}</h2>
+                  <p className="text-xs font-medium uppercase tracking-widest text-slate-400 mt-1">{profile?.email}</p>
+                  <span className="inline-flex mt-3 px-3 py-1.5 rounded-xl text-[9px] font-semibold uppercase tracking-widest bg-emerald-50 text-emerald-600 border border-emerald-200">Verified</span>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="space-y-2">
                   <FieldLabel>Full Name</FieldLabel>
-                  <input value={fullName} onChange={e => setFullName(stripNumbers(e.target.value))} className="input !rounded-2xl !bg-white font-black" placeholder="Enter full name" pattern={textOnlyPattern} title="Use letters only." />
+                  <input value={fullName} onChange={e => setFullName(stripNumbers(e.target.value))} className="input !rounded-2xl !bg-white font-semibold" placeholder="Enter full name" pattern={textOnlyPattern} title="Use letters only." />
                 </div>
                 <div className="space-y-2">
                   <FieldLabel>Email</FieldLabel>
                   <div className="relative">
                     <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-500" />
-                    <input value={profile?.email || ""} disabled className="input !pl-12 !rounded-2xl !bg-slate-50 font-black opacity-70" />
+                    <input value={profile?.email || ""} disabled className="input !pl-12 !rounded-2xl !bg-slate-50 font-semibold opacity-70" />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <FieldLabel>Phone</FieldLabel>
                   <div className="relative">
                     <Phone size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-500" />
-                    <input value={phone} onChange={e => setPhone(onlyDigits(e.target.value))} className="input !pl-12 !rounded-2xl !bg-white font-black" inputMode="numeric" pattern="[0-9]{9,15}" maxLength={15} placeholder="03XXXXXXXXX" />
+                    <input value={phone} onChange={e => setPhone(onlyDigits(e.target.value))} className="input !pl-12 !rounded-2xl !bg-white font-semibold" inputMode="numeric" pattern="[0-9]{9,15}" maxLength={15} placeholder="03XXXXXXXXX" />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <FieldLabel>Emergency Phone</FieldLabel>
                   <div className="relative">
                     <ShieldCheck size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-red-500" />
-                    <input value={emergencyPhone} onChange={e => setEmergencyPhone(onlyDigits(e.target.value))} className="input !pl-12 !rounded-2xl !bg-white font-black" inputMode="numeric" pattern="[0-9]{9,15}" maxLength={15} placeholder="SOS contact number" />
+                    <input value={emergencyPhone} onChange={e => setEmergencyPhone(onlyDigits(e.target.value))} className="input !pl-12 !rounded-2xl !bg-white font-semibold" inputMode="numeric" pattern="[0-9]{9,15}" maxLength={15} placeholder="SOS contact number" />
                   </div>
-                  <p className="text-xs font-bold text-slate-500">SOS signal uses this number for emergency contact sharing.</p>
+                  <p className="text-xs font-normal text-slate-500">SOS signal uses this number for emergency contact sharing.</p>
                 </div>
                 <div className="space-y-2">
                   <FieldLabel>Location</FieldLabel>
                   <div className="relative">
                     <MapPin size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-500" />
-                    <input className="input !pl-12 !rounded-2xl !bg-white font-black" placeholder="e.g. Islamabad, PK" />
+                    <input className="input !pl-12 !rounded-2xl !bg-white font-semibold" placeholder="e.g. Islamabad, PK" />
                   </div>
                 </div>
               </div>
@@ -165,14 +165,14 @@ export default function SettingsPage() {
           {activeTab === "security" && (
             <div className="space-y-6 animate-fade max-w-2xl">
               <div className="pb-5 border-b border-slate-100">
-                <h2 className="text-xl font-black text-slate-950">Security</h2>
-                <p className="text-xs font-bold text-slate-500 mt-1">Password and account protection</p>
+                <h2 className="text-xl font-bold text-slate-950">Security</h2>
+                <p className="text-xs font-normal text-slate-500 mt-1">Password and account protection</p>
               </div>
               <div className="space-y-2">
                 <FieldLabel>Current Password</FieldLabel>
                 <div className="relative">
                   <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-500" />
-                  <input type={showPassword ? "text" : "password"} className="input !pl-12 !pr-12 !rounded-2xl !bg-white font-black" placeholder="Password" />
+                  <input type={showPassword ? "text" : "password"} className="input !pl-12 !pr-12 !rounded-2xl !bg-white font-semibold" placeholder="Password" />
                   <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-500" aria-label="Toggle password visibility">
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
@@ -180,15 +180,15 @@ export default function SettingsPage() {
               </div>
               <div className="space-y-2">
                 <FieldLabel>New Password</FieldLabel>
-                <input type="password" className="input !rounded-2xl !bg-white font-black" placeholder="New password" />
+                <input type="password" className="input !rounded-2xl !bg-white font-semibold" placeholder="New password" />
               </div>
               <div className="flex items-start gap-3 p-4 bg-amber-50 border border-amber-200 rounded-2xl text-amber-700">
                 <AlertCircle size={18} className="mt-0.5" />
-                <p className="text-xs font-bold leading-relaxed">Use a strong password with letters, numbers, and symbols.</p>
+                <p className="text-xs font-semibold leading-relaxed">Use a strong password with letters, numbers, and symbols.</p>
               </div>
               <button className="btn btn-secondary !py-4 !px-7 !rounded-2xl flex items-center gap-2">
                 <ShieldCheck size={18} />
-                <span className="text-xs font-black uppercase tracking-widest">Update Security</span>
+                <span className="text-xs font-semibold uppercase tracking-widest">Update Security</span>
               </button>
             </div>
           )}
@@ -196,8 +196,8 @@ export default function SettingsPage() {
           {activeTab === "notifications" && (
             <div className="space-y-4 animate-fade">
               <div className="pb-5 border-b border-slate-100">
-                <h2 className="text-xl font-black text-slate-950">Notifications</h2>
-                <p className="text-xs font-bold text-slate-500 mt-1">Trip alerts, safety messages, and booking updates</p>
+                <h2 className="text-xl font-bold text-slate-950">Notifications</h2>
+                <p className="text-xs font-normal text-slate-500 mt-1">Trip alerts, safety messages, and booking updates</p>
               </div>
               {[
                 { id: "email", label: "Email alerts", desc: "Booking confirmations and account updates", value: notifications.email },
@@ -206,8 +206,8 @@ export default function SettingsPage() {
               ].map(item => (
                 <div key={item.id} className="flex items-center justify-between gap-5 p-5 rounded-2xl border border-slate-200 bg-white hover:shadow-lg transition-all">
                   <div>
-                    <h3 className="text-sm font-black text-slate-950">{item.label}</h3>
-                    <p className="text-xs font-bold text-slate-500 mt-1">{item.desc}</p>
+                    <h3 className="text-sm font-bold text-slate-950">{item.label}</h3>
+                    <p className="text-xs font-normal text-slate-500 mt-1">{item.desc}</p>
                   </div>
                   <label className="switch">
                     <input type="checkbox" checked={item.value} onChange={() => setNotifications(prev => ({ ...prev, [item.id]: !prev[item.id as keyof typeof notifications] }))} />
@@ -221,13 +221,13 @@ export default function SettingsPage() {
           {activeTab === "preferences" && (
             <div className="space-y-6 animate-fade">
               <div className="pb-5 border-b border-slate-100">
-                <h2 className="text-xl font-black text-slate-950">Preferences</h2>
-                <p className="text-xs font-bold text-slate-500 mt-1">Language and interface preferences</p>
+                <h2 className="text-xl font-bold text-slate-950">Preferences</h2>
+                <p className="text-xs font-normal text-slate-500 mt-1">Language and interface preferences</p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="space-y-2">
                   <FieldLabel>Language</FieldLabel>
-                  <select value={language} onChange={e => setLanguage(e.target.value)} className="input !rounded-2xl !bg-white font-black">
+                  <select value={language} onChange={e => setLanguage(e.target.value)} className="input !rounded-2xl !bg-white font-semibold">
                     <option>English (US)</option>
                     <option>English (UK)</option>
                     <option>Urdu</option>
@@ -237,8 +237,8 @@ export default function SettingsPage() {
                 <div className="space-y-2">
                   <FieldLabel>Theme</FieldLabel>
                   <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-700">
-                    <p className="text-sm font-black">Light panel theme active</p>
-                    <p className="text-xs font-bold mt-1">Matched with admin and company panel UI.</p>
+                    <p className="text-sm font-semibold">Light panel theme active</p>
+                    <p className="text-xs font-semibold mt-1">Matched with admin and company panel UI.</p>
                   </div>
                 </div>
               </div>

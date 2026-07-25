@@ -220,7 +220,7 @@ export default function Home() {
           {/* LOGO */}
           <Link href="/" className="landing-nav-brand flex items-center gap-2 cursor-pointer group">
             <img src="/logo.svg" alt="Smart Tour logo" className="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-contain group-hover:scale-105 transition-transform" />
-            <span className="text-base sm:text-xl font-black tracking-tighter uppercase italic">
+            <span className="text-sm md:text-base font-semibold tracking-tight uppercase">
               <span className="landing-brand-primary">Smart</span><span className="landing-brand-accent">Tour</span>
             </span>
           </Link>
@@ -235,7 +235,7 @@ export default function Home() {
               <a 
                 key={item.label} 
                 href={item.href} 
-                className="landing-nav-link text-[10px] font-black hover:text-emerald-500 uppercase tracking-[0.2em] transition-all"
+                className="landing-nav-link text-sm font-semibold hover:text-emerald-500 uppercase tracking-wide transition-all"
               >
                 {item.label}
               </a>
@@ -247,14 +247,14 @@ export default function Home() {
             <button 
               suppressHydrationWarning
               onClick={() => handleNavigation('/auth/login')}
-              className="landing-nav-link hidden sm:block text-[10px] font-black hover:text-emerald-500 uppercase tracking-[0.2em] transition-all"
+              className="landing-nav-link hidden sm:block text-sm font-semibold hover:text-emerald-500 uppercase tracking-wide transition-all"
             >
               Login
             </button>
             <button 
               suppressHydrationWarning
               onClick={() => handleNavigation('/auth/login')}
-              className="hidden min-[380px]:inline-flex px-5 sm:px-8 py-3 sm:py-3.5 btn-neon text-[9px] sm:text-[10px] rounded-2xl"
+              className="hidden min-[380px]:inline-flex px-5 sm:px-8 py-3 sm:py-3.5 btn-neon text-sm font-semibold tracking-wide uppercase rounded-2xl"
             >
               Get Started
             </button>
@@ -281,7 +281,7 @@ export default function Home() {
               <a
                 key={item.label}
                 href={item.href}
-                className="block rounded-2xl px-4 py-3 text-[10px] font-black text-zinc-300 hover:bg-white/10 hover:text-emerald-500 uppercase tracking-[0.2em]"
+                className="block rounded-2xl px-4 py-3 text-sm font-semibold text-zinc-300 hover:bg-white/10 hover:text-emerald-500 uppercase tracking-wide"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {item.label}
@@ -290,7 +290,7 @@ export default function Home() {
             <button
               suppressHydrationWarning
               onClick={() => handleNavigation('/auth/login')}
-              className="w-full py-4 bg-emerald-500 text-white text-[10px] font-black rounded-2xl uppercase tracking-[0.2em]"
+              className="w-full py-4 bg-emerald-500 text-white text-sm font-semibold rounded-2xl uppercase tracking-wide"
             >
               Get Started
             </button>
@@ -315,22 +315,22 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/40" />
           <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 text-center">
             <div className="hero-title-wrap relative mb-6 animate-fade-up">
-              <h1 className="hero-title text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[0.9] tracking-tighter italic m-0">
+              <h1 className="hero-title text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.15] tracking-[-0.02em] uppercase m-0">
                 <span className="hero-title-line hero-title-line-left" style={{ color: "#FFFFFF" }}>WANDERLUST</span>
                 <span className="hero-title-line hero-title-line-right" style={{ color: "#10B981" }}>AWAITS</span>
               </h1>
             </div>
-            <p className="hero-subtitle text-lg sm:text-xl mb-12 max-w-2xl mx-auto font-medium animate-fade-up delay-100">
+            <p className="hero-subtitle text-sm md:text-base mb-12 max-w-2xl mx-auto font-normal leading-relaxed tracking-normal animate-fade-up delay-100">
               Let's start your journey with us, your dream will come true
             </p>
             <div className="bg-white border border-slate-200 rounded-[28px] sm:rounded-3xl p-2 grid grid-cols-1 sm:grid-cols-[1fr_0.75fr_1fr_auto] items-stretch gap-2 sm:gap-0 w-full max-w-3xl mx-auto mb-8 animate-fade-up delay-200 shadow-2xl shadow-black/20">
-              <input suppressHydrationWarning type="text" inputMode="text" pattern="[A-Za-z\s]*" placeholder="Where to?" value={heroSearch.location} onChange={(event) => setHeroLocation(event.target.value)} className="min-w-0 bg-white text-slate-950 placeholder:text-slate-500 px-6 py-4 sm:py-3 outline-none text-sm font-bold rounded-2xl sm:rounded-l-full sm:rounded-r-none" aria-label="Destination location" />
-              <input suppressHydrationWarning type="text" inputMode="numeric" pattern="[0-9]*" placeholder="PKR" value={heroSearch.price} onChange={(event) => setHeroPrice(event.target.value)} className="min-w-0 bg-white text-slate-950 placeholder:text-slate-500 px-6 py-4 sm:py-3 outline-none text-sm font-bold border-t sm:border-t-0 sm:border-l border-slate-200 rounded-2xl sm:rounded-none" aria-label="Budget in PKR" />
-              <input suppressHydrationWarning type="date" min={minSearchDate} value={heroSearch.date} onChange={(event) => setHeroDate(event.target.value)} className="min-w-0 bg-white text-slate-950 placeholder:text-slate-500 px-6 py-4 sm:py-3 outline-none text-sm font-bold border-t sm:border-t-0 sm:border-l border-slate-200 rounded-2xl sm:rounded-none" aria-label="Travel date" />
-              <button suppressHydrationWarning onClick={handleHeroExplore} className="btn btn-emerald w-full sm:w-auto min-h-[52px] px-8 rounded-2xl whitespace-nowrap shadow-xl shadow-emerald-500/30 text-xs active:scale-95">EXPLORE NOW</button>
+              <input suppressHydrationWarning type="text" inputMode="text" pattern="[A-Za-z\s]*" placeholder="Where to?" value={heroSearch.location} onChange={(event) => setHeroLocation(event.target.value)} className="min-w-0 bg-white text-slate-950 placeholder:text-slate-500 px-6 py-4 sm:py-3 outline-none text-sm font-normal rounded-2xl sm:rounded-l-full sm:rounded-r-none" aria-label="Destination location" />
+              <input suppressHydrationWarning type="text" inputMode="numeric" pattern="[0-9]*" placeholder="PKR" value={heroSearch.price} onChange={(event) => setHeroPrice(event.target.value)} className="min-w-0 bg-white text-slate-950 placeholder:text-slate-500 px-6 py-4 sm:py-3 outline-none text-sm font-normal border-t sm:border-t-0 sm:border-l border-slate-200 rounded-2xl sm:rounded-none" aria-label="Budget in PKR" />
+              <input suppressHydrationWarning type="date" min={minSearchDate} value={heroSearch.date} onChange={(event) => setHeroDate(event.target.value)} className="min-w-0 bg-white text-slate-950 placeholder:text-slate-500 px-6 py-4 sm:py-3 outline-none text-sm font-normal border-t sm:border-t-0 sm:border-l border-slate-200 rounded-2xl sm:rounded-none" aria-label="Travel date" />
+              <button suppressHydrationWarning onClick={handleHeroExplore} className="btn btn-emerald w-full sm:w-auto min-h-[52px] px-8 rounded-2xl whitespace-nowrap shadow-xl shadow-emerald-500/30 text-sm font-semibold tracking-wide uppercase active:scale-95">EXPLORE NOW</button>
             </div>
             {heroSearchError && (
-              <p className="mt-3 text-center text-xs font-black uppercase tracking-widest text-rose-200">
+              <p className="mt-3 text-center text-sm font-semibold text-rose-200 uppercase tracking-wide">
                 {heroSearchError}
               </p>
             )}
@@ -348,8 +348,8 @@ export default function Home() {
           
           <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
             <div className="mb-12 sm:mb-16 lg:mb-24 text-center max-w-3xl mx-auto">
-              <h2 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter text-white mb-5 sm:mb-8 uppercase italic leading-none">Featured <br /><span className="text-emerald-500">Experiences</span></h2>
-              <p className="text-base sm:text-xl text-zinc-400 font-medium leading-relaxed">Discover the untouched beauty of northern Pakistan with our premium, AI-verified tours.</p>
+              <h2 className="text-xl md:text-2xl lg:text-3xl font-bold tracking-[-0.01em] text-white mb-5 sm:mb-8 uppercase leading-[1.2]">Featured <br /><span className="text-emerald-500">Experiences</span></h2>
+              <p className="text-sm md:text-base text-zinc-400 font-normal leading-relaxed tracking-normal">Discover the untouched beauty of northern Pakistan with our premium, AI-verified tours.</p>
             </div>
 
             {loading ? (
@@ -359,10 +359,10 @@ export default function Home() {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 lg:gap-10">
                 {tours.map((tour) => (
-                  <div key={tour.id} className="group relative bg-[#050505] rounded-[28px] sm:rounded-[40px] overflow-hidden border border-white/5 hover:border-emerald-500/30 transition-all duration-700 shadow-2xl" onClick={() => handleNavigation('/auth/login')}>
+                  <div key={tour.id} className="group relative bg-[#050505] rounded-[28px] sm:rounded-[40px] overflow-hidden border border-white/5 hover:border-emerald-500/30 transition-all duration-700 shadow-2xl flex flex-col h-full" onClick={() => handleNavigation('/auth/login')}>
                     
                     {/* Image Header with Hero Text */}
-                    <div className="relative h-[230px] sm:h-[300px] lg:h-[320px] overflow-hidden">
+                    <div className="relative h-[230px] sm:h-[300px] lg:h-[320px] shrink-0 overflow-hidden">
                       <img 
                         src={tour.image_url || "https://images.unsplash.com/photo-1525596662741-e94ff9f26de1?w=800&h=600&fit=crop"} 
                         alt={tour.title} 
@@ -371,34 +371,34 @@ export default function Home() {
                       
                       {/* Category Badge */}
                       <div className="absolute top-6 right-6">
-                        <span className="bg-[#10B981] text-white px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-[0.2em] shadow-[0_0_20px_rgba(16,185,129,0.5)]">
+                        <span className="bg-[#10B981] text-white px-6 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider shadow-[0_0_20px_rgba(16,185,129,0.5)]">
                           {tour.category || 'Adventure'}
                         </span>
                       </div>
                     </div>
 
                     {/* Content Section */}
-                    <div className="p-5 sm:p-8 lg:p-10 space-y-7 sm:space-y-10">
-                      <div>
-                        <h3 className="text-2xl font-black text-white uppercase italic tracking-tighter mb-4">{tour.title}</h3>
-                        <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-                          <div className="flex items-center gap-2">
-                            <CloudSun size={14} className="text-emerald-500" />
-                            <span className="text-zinc-500 text-[10px] font-black uppercase tracking-widest">{tour.duration} Days</span>
+                    <div className="p-5 sm:p-8 lg:p-10 flex flex-col flex-grow text-left">
+                      <div className="mb-7 sm:mb-10">
+                        <h3 className="text-base md:text-lg lg:text-xl font-semibold text-white uppercase mb-4 text-left leading-[1.3] tracking-normal">{tour.title}</h3>
+                        <div className="flex flex-wrap items-center justify-start gap-4 sm:gap-6">
+                          <div className="flex items-center justify-start gap-2">
+                            <CloudSun size={14} className="text-emerald-500 shrink-0" />
+                            <span className="text-zinc-500 text-xs font-medium uppercase tracking-wide leading-[1.5] whitespace-nowrap">{tour.duration} Days</span>
                           </div>
-                          <div className="flex items-center gap-2">
-                            <MapPin size={14} className="text-emerald-500" />
-                            <span className="text-zinc-500 text-[10px] font-black uppercase tracking-widest">{tour.destination}</span>
+                          <div className="flex items-center justify-start gap-2">
+                            <MapPin size={14} className="text-emerald-500 shrink-0" />
+                            <span className="text-zinc-500 text-xs font-medium uppercase tracking-wide leading-[1.5] whitespace-nowrap">{tour.destination}</span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="flex flex-col min-[420px]:flex-row min-[420px]:justify-between min-[420px]:items-end gap-5">
-                        <div className="space-y-2">
-                          <p className="text-[10px] font-black text-zinc-600 uppercase tracking-[0.3em]">Investment</p>
-                          <p className="text-3xl font-black text-emerald-500 tracking-tighter">PKR {tour.price.toLocaleString()}</p>
+                      <div className="flex flex-col min-[420px]:flex-row min-[420px]:justify-between min-[420px]:items-center gap-5 mt-auto w-full">
+                        <div className="flex flex-col text-left justify-center">
+                          <p className="text-xs font-medium text-zinc-600 uppercase tracking-wider mb-2 leading-[1.5]">Investment</p>
+                          <p className="text-base md:text-lg lg:text-xl font-semibold text-emerald-500 whitespace-nowrap leading-[1.2]">PKR {tour.price.toLocaleString()}</p>
                         </div>
-                        <button suppressHydrationWarning className="inline-flex w-full min-[420px]:w-auto items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 text-[10px] font-black uppercase tracking-[0.16em] text-white shadow-lg shadow-emerald-500/20 transition-all hover:bg-emerald-600 active:scale-95">
+                        <button suppressHydrationWarning className="inline-flex w-full min-[420px]:w-auto items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 text-sm font-semibold uppercase tracking-wide text-white shadow-lg shadow-emerald-500/20 transition-all hover:bg-emerald-600 active:scale-95 shrink-0">
                           View Tour
                           <ArrowRight size={15} />
                         </button>
@@ -423,8 +423,8 @@ export default function Home() {
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
               <div>
-                <h2 className="planner-dark-title text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter leading-[0.95] sm:leading-[0.9] mb-6 sm:mb-10 uppercase italic">Smarter <br /><span className="text-emerald-500">Adventures</span></h2>
-                <p className="planner-dark-copy text-base sm:text-lg font-medium leading-relaxed mb-8 sm:mb-12 max-w-lg">Every feature is designed to make your northern Pakistan adventure safer, smarter, and unforgettable using state-of-the-art AI.</p>
+                <h2 className="planner-dark-title text-xl md:text-2xl lg:text-3xl font-bold tracking-[-0.01em] leading-[1.2] mb-6 sm:mb-10 uppercase">Smarter <br /><span className="text-emerald-500">Adventures</span></h2>
+                <p className="planner-dark-copy text-sm md:text-base font-normal leading-relaxed tracking-normal mb-8 sm:mb-12 max-w-lg">Every feature is designed to make your northern Pakistan adventure safer, smarter, and unforgettable using state-of-the-art AI.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
                   {[
                     { icon:<Brain className="text-emerald-500"/>, title:"AI Itinerary", desc:"Personalized plans based on your budget & time." },
@@ -434,8 +434,8 @@ export default function Home() {
                   ].map((item, i) => (
                     <div key={i} className="group">
                       <div className="planner-dark-icon w-12 h-12 bg-white/5 border border-white/5 rounded-2xl flex items-center justify-center mb-4 group-hover:border-emerald-500/30 transition-all">{item.icon}</div>
-                      <h4 className="planner-dark-card-title font-black mb-2">{item.title}</h4>
-                      <p className="planner-dark-card-copy text-sm leading-snug">{item.desc}</p>
+                      <h4 className="planner-dark-card-title text-sm lg:text-base font-semibold leading-[1.4] mb-2">{item.title}</h4>
+                      <p className="planner-dark-card-copy text-sm md:text-base font-normal leading-[1.6]">{item.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -456,8 +456,8 @@ export default function Home() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-20 items-center">
               <div>
-                <h2 className="text-4xl sm:text-5xl font-black text-slate-900 mb-8 uppercase italic tracking-tighter">About <span className="text-emerald-600">SmartTour</span></h2>
-                <p className="text-lg text-slate-600 mb-10 leading-relaxed font-medium">
+                <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-slate-900 mb-8 uppercase tracking-[-0.01em] leading-[1.2]">About <span className="text-emerald-600">SmartTour</span></h2>
+                <p className="text-sm md:text-base text-slate-600 mb-10 font-normal leading-[1.6] tracking-normal">
                   Smart Tour is Pakistan&apos;s first AI-powered travel platform dedicated to the northern regions.
                   Founded by a team of travel enthusiasts and tech innovators, we believe that everyone
                   deserves a safe, personalized, and unforgettable adventure.
@@ -473,8 +473,8 @@ export default function Home() {
                         <div className="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 group-hover:scale-110 transition-transform"><Check size={18} /></div>
                       </div>
                       <div>
-                        <h3 className="font-black text-slate-900 text-lg">{item.title}</h3>
-                        <p className="text-slate-500 text-sm font-medium leading-snug">{item.desc}</p>
+                        <h4 className="text-sm lg:text-base font-semibold text-slate-900 leading-[1.4]">{item.title}</h4>
+                        <p className="text-sm md:text-base text-slate-500 font-normal leading-[1.6]">{item.desc}</p>
                       </div>
                     </div>
                   ))}
@@ -499,20 +499,20 @@ export default function Home() {
         <section data-nav-theme="dark" className="landing-cta py-16 sm:py-24 lg:py-32 bg-gradient-to-r from-emerald-500 to-emerald-600 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 blur-[120px] rounded-full translate-x-1/2 -translate-y-1/2" />
           <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
-            <h2 className="text-4xl sm:text-6xl font-black !text-white mb-8 tracking-tighter uppercase italic">Ready to Explore?</h2>
-            <p className="text-base sm:text-xl text-white/90 mb-8 sm:mb-12 font-medium">Start planning your next adventure with SmartTour intelligence.</p>
+            <h2 className="text-xl md:text-2xl lg:text-3xl font-bold !text-white mb-8 tracking-[-0.01em] leading-[1.2] uppercase">Ready to Explore?</h2>
+            <p className="text-sm md:text-base text-white/90 mb-8 sm:mb-12 font-normal leading-[1.6]">Start planning your next adventure with SmartTour intelligence.</p>
             <div className="flex flex-col sm:flex-row gap-5 justify-center">
               <button 
                 suppressHydrationWarning
                 onClick={() => handleNavigation('/auth/login')} 
-                className="w-full sm:w-auto px-6 sm:px-14 py-5 rounded-[24px] bg-white !text-emerald-600 font-black uppercase tracking-widest text-xs shadow-xl shadow-emerald-950/10 transition-all hover:bg-emerald-700 hover:!text-white active:scale-95"
+                className="w-full sm:w-auto px-6 sm:px-14 py-5 rounded-[24px] bg-white !text-emerald-600 shadow-xl shadow-emerald-950/10 transition-all hover:bg-emerald-700 hover:!text-white active:scale-95 text-sm font-semibold tracking-wide uppercase"
               >
                 Start Your Expedition
               </button>
               <button 
                 suppressHydrationWarning
                 onClick={() => scrollToSection('tours')}
-                className="w-full sm:w-auto px-10 py-4 border-2 border-white text-white font-black rounded-2xl hover:bg-white/10 transition-all uppercase tracking-widest text-xs active:scale-95"
+                className="w-full sm:w-auto px-10 py-4 border-2 border-white text-white rounded-2xl hover:bg-white/10 transition-all active:scale-95 text-sm font-semibold tracking-wide uppercase"
               >
                 Browse Tours
               </button>

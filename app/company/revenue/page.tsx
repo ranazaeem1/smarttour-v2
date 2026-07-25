@@ -13,8 +13,8 @@ function StatCard({ label, value, icon: Icon, tone }: { label: string; value: Re
         <Icon size={20} />
       </div>
       <span className={`absolute top-5 right-5 h-2 w-2 rounded-full ${tone.includes("emerald") ? "bg-emerald-500" : tone.includes("amber") ? "bg-amber-500" : tone.includes("rose") ? "bg-rose-500" : "bg-slate-900"}`} />
-      <p className="mt-7 text-3xl font-black text-slate-950">{value}</p>
-      <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">{label}</p>
+      <p className="mt-7 text-3xl font-semibold text-slate-950">{value}</p>
+      <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500">{label}</p>
     </div>
   );
 }
@@ -50,7 +50,7 @@ export default function CompanyRevenuePage() {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] space-y-4">
         <div className="loading-spinner h-12 w-12" />
-        <p className="text-slate-500 font-black uppercase tracking-widest text-[10px]">Loading revenue...</p>
+        <p className="text-slate-500 font-medium uppercase tracking-widest text-[10px]">Loading revenue...</p>
       </div>
     );
   }
@@ -61,14 +61,14 @@ export default function CompanyRevenuePage() {
         <div>
           <div className="flex items-center gap-2 text-emerald-500 mb-2">
             <Wallet size={14} />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Financial Oversight</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Financial Oversight</span>
           </div>
-          <h1 className="text-2xl font-black text-slate-950">Revenue</h1>
+          <h1 className="text-2xl font-bold text-slate-950">Revenue</h1>
         </div>
 
         <button onClick={() => window.print()} className="btn btn-secondary !rounded-2xl !py-4 !px-6 flex items-center justify-center gap-2">
           <Download size={18} />
-          <span className="text-xs font-black uppercase tracking-widest">Export</span>
+          <span className="text-xs font-semibold uppercase tracking-widest">Export</span>
         </button>
       </div>
 
@@ -84,11 +84,11 @@ export default function CompanyRevenuePage() {
           <div>
             <div className="flex items-center gap-2">
               <BarChart3 size={18} className="text-slate-900" />
-              <h2 className="text-xl font-black text-slate-950">Monthly Revenue</h2>
+              <h2 className="text-xl font-bold text-slate-950">Monthly Revenue</h2>
             </div>
-            <p className="mt-1 text-xs font-bold text-slate-500">Gross booking value by month</p>
+            <p className="mt-1 text-xs font-normal text-slate-500">Gross booking value by month</p>
           </div>
-          <span className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-center text-emerald-600 text-[10px] font-black uppercase tracking-widest">
+          <span className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-center text-emerald-600 text-[10px] font-semibold uppercase tracking-widest">
             Total<br />
             <span className="text-sm">{formatPKR(totalRevenue)}</span>
           </span>
@@ -111,11 +111,11 @@ export default function CompanyRevenuePage() {
       <section className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
         <div className="flex items-center gap-2 mb-5">
           <Calendar size={18} className="text-slate-900" />
-          <h2 className="text-xl font-black text-slate-950">Monthly Breakdown</h2>
+          <h2 className="text-xl font-bold text-slate-950">Monthly Breakdown</h2>
         </div>
 
         {activeMonths.length === 0 ? (
-          <div className="py-20 text-center text-xs font-black uppercase tracking-widest text-slate-400">No paid booking data yet.</div>
+          <div className="py-20 text-center text-xs font-medium uppercase tracking-widest text-slate-400">No paid booking data yet.</div>
         ) : (
           <div className="space-y-3">
             {activeMonths.map((month, index) => {
@@ -125,22 +125,22 @@ export default function CompanyRevenuePage() {
                 <div key={month.month} className="rounded-3xl border border-slate-200 bg-white p-5 hover:shadow-xl transition-all">
                   <div className="grid grid-cols-2 md:grid-cols-5 gap-4 items-center">
                     <div>
-                      <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Month</p>
-                      <p className="mt-1 text-sm font-black text-slate-950">{month.month} {new Date().getFullYear()}</p>
+                      <p className="text-[9px] font-medium uppercase tracking-widest text-slate-400">Month</p>
+                      <p className="mt-1 text-sm font-semibold text-slate-950">{month.month} {new Date().getFullYear()}</p>
                     </div>
                     <div>
-                      <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Bookings</p>
-                      <p className="mt-1 text-sm font-black text-slate-950">{month.bookings}</p>
+                      <p className="text-[9px] font-medium uppercase tracking-widest text-slate-400">Bookings</p>
+                      <p className="mt-1 text-sm font-semibold text-slate-950">{month.bookings}</p>
                     </div>
                     <div>
-                      <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Revenue</p>
-                      <p className="mt-1 text-sm font-black text-emerald-600">{formatPKR(month.revenue)}</p>
+                      <p className="text-[9px] font-medium uppercase tracking-widest text-slate-400">Revenue</p>
+                      <p className="mt-1 text-sm font-semibold text-emerald-600">{formatPKR(month.revenue)}</p>
                     </div>
                     <div>
-                      <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Avg Ticket</p>
-                      <p className="mt-1 text-sm font-black text-slate-950">{month.bookings ? formatPKR(Math.round(month.revenue / month.bookings)) : "PKR 0"}</p>
+                      <p className="text-[9px] font-medium uppercase tracking-widest text-slate-400">Avg Ticket</p>
+                      <p className="mt-1 text-sm font-semibold text-slate-950">{month.bookings ? formatPKR(Math.round(month.revenue / month.bookings)) : "PKR 0"}</p>
                     </div>
-                    <div className={`flex items-center gap-1 md:justify-end text-sm font-black ${growth >= 0 ? "text-emerald-600" : "text-rose-500"}`}>
+                    <div className={`flex items-center gap-1 md:justify-end text-sm font-semibold ${growth >= 0 ? "text-emerald-600" : "text-rose-500"}`}>
                       {growth >= 0 ? <ArrowUpRight size={16} /> : <ArrowDownRight size={16} />}
                       {Math.abs(growth)}%
                     </div>

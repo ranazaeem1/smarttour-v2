@@ -28,7 +28,6 @@ const ADMIN_NAV = [
   { icon: <Star size={20} />, label: "Reviews", href: "/admin/reviews" },
   { icon: <ShieldAlert size={20} />, label: "Safety Management", href: "/admin/safety" },
   { icon: <BarChart3 size={20} />, label: "Analytics", href: "/admin/analytics" },
-  { icon: <Settings size={20} />, label: "Settings", href: "/admin/settings" },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -37,7 +36,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <RequireAuth role="admin">
-      <div className="flex min-h-screen bg-[var(--background)]">
+      <div className="flex min-h-screen bg-slate-50 admin-layout-wrapper" style={{ backgroundColor: '#f8fafc' }}>
         {/* Desktop Sidebar */}
         <div className="hidden lg:block sticky top-0 h-screen z-50">
           <Sidebar 

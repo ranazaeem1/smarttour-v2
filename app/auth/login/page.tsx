@@ -144,7 +144,7 @@ function AuthForm() {
         <div className="text-center mb-10">
           <Link href="/" className="auth-brand inline-flex items-center gap-3 group">
             <img src="/logo.svg" alt="Smart Tour logo" className="w-14 h-14 rounded-full object-contain group-hover:scale-105 transition-transform" />
-            <span className="text-3xl font-black uppercase italic tracking-tighter">
+            <span className="text-3xl font-semibold uppercase tracking-tight">
               <span className="auth-brand-smart">Smart</span>
               <span className="auth-brand-tour">Tour</span>
             </span>
@@ -153,7 +153,7 @@ function AuthForm() {
 
         <div className="auth-glass-card rounded-[32px] p-10 md:p-12">
           <div className="text-center mb-8">
-            <span className="text-2xl font-black uppercase italic tracking-tighter">
+            <span className="text-2xl font-semibold uppercase tracking-tight">
               <span className="auth-panel-smart">Smart</span>
               <span className="auth-panel-tour">Tour</span>
             </span>
@@ -162,7 +162,7 @@ function AuthForm() {
             <button
               suppressHydrationWarning
               type="button"
-              className={`flex-1 py-3 px-6 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all ${
+              className={`flex-1 py-3 px-6 rounded-xl text-[11px] font-semibold uppercase tracking-widest transition-all ${
                 mode === "login"
                   ? "auth-tab-active"
                   : "auth-tab-inactive"
@@ -174,7 +174,7 @@ function AuthForm() {
             <button
               suppressHydrationWarning
               type="button"
-              className={`flex-1 py-3 px-6 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all ${
+              className={`flex-1 py-3 px-6 rounded-xl text-[11px] font-semibold uppercase tracking-widest transition-all ${
                 mode === "register"
                   ? "auth-tab-active"
                   : "auth-tab-inactive"
@@ -185,7 +185,7 @@ function AuthForm() {
             </button>
           </div>
 
-          <h2 className="auth-title text-3xl font-black mb-2 tracking-tighter uppercase italic">
+          <h2 className="auth-title text-3xl font-bold mb-2 tracking-tight uppercase">
             {mode === "login" ? "Welcome Back" : "Create Account"}
           </h2>
           <p className="auth-muted text-sm font-medium mb-10 leading-relaxed">
@@ -208,7 +208,7 @@ function AuthForm() {
           <form onSubmit={handleSubmit} className="space-y-6">
             {mode === "register" && (
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest ml-4">
+                <label className="text-[10px] font-semibold uppercase tracking-widest ml-4">
                   Full Name
                 </label>
                 <input
@@ -224,7 +224,7 @@ function AuthForm() {
               </div>
             )}
             <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-widest ml-4">
+              <label className="text-[10px] font-semibold uppercase tracking-widest ml-4">
                 Email Address
               </label>
               <input
@@ -246,11 +246,11 @@ function AuthForm() {
                   setEmailError(emailValue && !isEmailValid(emailValue) ? "Invalid email address." : null);
                 }}
               />
-              {emailError && <p className="text-[10px] text-rose-500 font-bold">{emailError}</p>}
+              {emailError && <p className="text-[10px] text-rose-500 font-semibold">{emailError}</p>}
             </div>
             {mode === "register" && (
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest ml-4">
+                <label className="text-[10px] font-semibold uppercase tracking-widest ml-4">
                   Phone Number
                 </label>
                 <input
@@ -268,7 +268,7 @@ function AuthForm() {
             )}
             {mode === "register" && (
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest ml-4">
+                <label className="text-[10px] font-semibold uppercase tracking-widest ml-4">
                   Emergency Phone Number
                 </label>
                 <input
@@ -283,11 +283,11 @@ function AuthForm() {
                   value={form.emergencyPhone}
                   onChange={e => setForm(p => ({ ...p, emergencyPhone: onlyDigits(e.target.value) }))}
                 />
-                <p className="auth-muted text-xs font-bold ml-4">SOS alerts will use this number for emergency signal sharing.</p>
+                <p className="auth-muted text-xs font-semibold ml-4">SOS alerts will use this number for emergency signal sharing.</p>
               </div>
             )}
             <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-widest ml-4">
+              <label className="text-[10px] font-semibold uppercase tracking-widest ml-4">
                 Password
               </label>
               <input
@@ -308,7 +308,7 @@ function AuthForm() {
                   suppressHydrationWarning
                   type="button"
                   onClick={() => router.push("/auth/forgot-password")}
-                  className="text-[11px] font-black uppercase tracking-widest hover:text-white/80 transition-colors"
+                  className="text-[11px] font-semibold uppercase tracking-widest hover:text-white/80 transition-colors"
                 >
                   Forgot Password?
                 </button>
@@ -332,14 +332,14 @@ function AuthForm() {
           </form>
 
           <div className="mt-10 text-center">
-            <span className="auth-footer-muted text-[11px] font-black uppercase tracking-widest">
+            <span className="auth-footer-muted text-[11px] font-semibold uppercase tracking-widest">
               {mode === "login" ? "Don't have an account? " : "Already have an account? "}
             </span>
             <button
               suppressHydrationWarning
               type="button"
               onClick={() => { setMode(mode === "login" ? "register" : "login"); setError(null); setSuccess(null); setEmailError(null); }}
-              className="auth-link text-[11px] font-black uppercase tracking-widest hover:text-white/80 transition-colors underline decoration-white/40 underline-offset-4"
+              className="auth-link text-[11px] font-semibold uppercase tracking-widest hover:text-white/80 transition-colors underline decoration-white/40 underline-offset-4"
             >
               {mode === "login" ? "Register" : "Login"}
             </button>

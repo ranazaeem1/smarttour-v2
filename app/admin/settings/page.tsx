@@ -31,14 +31,14 @@ export default function AdminSettingsPage() {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Settings size={16} className="text-emerald-500" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Control Center</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Control Center</span>
           </div>
-          <h1 className="text-2xl font-black tracking-tight m-0">Platform Settings</h1>
+          <h1 className="text-2xl font-bold tracking-tight m-0">Platform Settings</h1>
         </div>
 
         <div className="relative group w-full lg:max-w-md">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition-colors" size={16} />
-          <input className="input !pl-12 !py-4 !rounded-2xl !bg-white font-black" placeholder="Search settings..." readOnly />
+          <input className="input !pl-12 !py-4 !rounded-2xl !bg-white font-semibold" placeholder="Search settings..." readOnly />
         </div>
       </div>
 
@@ -51,8 +51,8 @@ export default function AdminSettingsPage() {
               </div>
               <div className="h-2 w-2 rounded-full" style={{ backgroundColor: stat.color }} />
             </div>
-            <div className="text-3xl font-black mb-1 text-slate-950">{stat.value}</div>
-            <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">{stat.label}</div>
+            <div className="text-3xl font-semibold mb-1 text-slate-950">{stat.value}</div>
+            <div className="text-[10px] font-medium uppercase tracking-widest text-slate-500">{stat.label}</div>
           </div>
         ))}
       </div>
@@ -61,7 +61,7 @@ export default function AdminSettingsPage() {
         <section className="xl:col-span-3 bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
           <div className="flex items-center gap-2 mb-6">
             <Mountain size={16} className="text-emerald-500" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Platform Configuration</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Platform Configuration</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -101,7 +101,7 @@ export default function AdminSettingsPage() {
             />
           </div>
 
-          <button className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 text-[10px] font-black uppercase tracking-widest text-white transition-all hover:bg-emerald-600 active:scale-95">
+          <button className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 text-[10px] font-semibold uppercase tracking-widest text-white transition-all hover:bg-emerald-600 active:scale-95">
             <Save size={15} />
             Save Settings
           </button>
@@ -110,14 +110,14 @@ export default function AdminSettingsPage() {
         <section className="xl:col-span-2 bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
           <div className="flex items-center gap-2 mb-6">
             <BarChart3 size={16} className="text-emerald-500" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Platform Status</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Platform Status</span>
           </div>
 
           <div className="space-y-3">
             {stats.map(row => (
               <div key={row.label} className="rounded-2xl bg-slate-50 border border-slate-100 p-4 flex items-center justify-between gap-4">
-                <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">{row.label}</span>
-                <span className="text-sm font-black text-slate-950 text-right">{row.value}</span>
+                <span className="text-[10px] font-medium uppercase tracking-widest text-slate-400">{row.label}</span>
+                <span className="text-sm font-semibold text-slate-950 text-right">{row.value}</span>
               </div>
             ))}
           </div>
@@ -151,9 +151,9 @@ function SettingInput({ icon, label, ...props }: SettingInputProps) {
     <label className="rounded-3xl border border-slate-200 bg-white p-5 hover:shadow-xl transition-all block">
       <div className="flex items-center gap-2 mb-3 text-emerald-500">
         {icon}
-        <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">{label}</span>
+        <span className="text-[10px] font-medium uppercase tracking-widest text-slate-400">{label}</span>
       </div>
-      <input className="input !rounded-2xl !bg-slate-50 !border-slate-100 !font-black" {...props} />
+      <input className="input !rounded-2xl !bg-slate-50 !border-slate-100 !font-semibold" {...props} />
     </label>
   );
 }
@@ -163,9 +163,9 @@ function SettingsPanel({ icon, eyebrow, title, children }: { icon: React.ReactNo
     <section className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
       <div className="flex items-center gap-2 mb-1">
         <div className="text-emerald-500">{icon}</div>
-        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">{eyebrow}</span>
+        <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">{eyebrow}</span>
       </div>
-      <h2 className="text-2xl font-black tracking-tight m-0 text-slate-950 mb-6">{title}</h2>
+      <h2 className="text-2xl font-bold tracking-tight m-0 text-slate-950 mb-6">{title}</h2>
       <div className="space-y-4">{children}</div>
     </section>
   );
@@ -179,8 +179,8 @@ function ToggleRow({ label, defaultChecked }: { label: string; defaultChecked?: 
           <ShieldCheck size={18} />
         </div>
         <div className="min-w-0">
-          <p className="text-base font-black text-slate-950 truncate m-0">{label}</p>
-          <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mt-1">Policy toggle</p>
+          <p className="text-base font-semibold text-slate-950 truncate m-0" title={label}>{label}</p>
+          <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400 mt-1">Policy toggle</p>
         </div>
       </div>
       <label className="switch shrink-0">

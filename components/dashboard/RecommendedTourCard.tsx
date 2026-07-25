@@ -34,13 +34,13 @@ export function RecommendedTourCard({ tour }: RecommendedTourCardProps) {
         </div>
       </div>
       <div className="p-8">
-        <h3 className="text-lg font-black text-[var(--foreground)] mb-2 leading-tight">{tour.title}</h3>
-        <div className="flex items-center gap-4 text-[var(--muted-foreground)] text-[11px] font-bold uppercase tracking-widest mb-6">
+        <h3 className="text-lg font-bold text-[var(--foreground)] mb-2 leading-tight">{tour.title}</h3>
+        <div className="flex items-center gap-4 text-[var(--muted-foreground)] text-[11px] font-semibold uppercase tracking-widest mb-6">
           <span className="flex items-center gap-1"><Clock size={14} className="text-emerald-500" aria-hidden="true" /> {tour.duration} Days</span>
           <span className="flex items-center gap-1"><MapPin size={14} className="text-emerald-500" aria-hidden="true" /> {tour.destination}</span>
         </div>
         <div className="flex items-center justify-between pt-6 border-t border-[var(--border)]">
-          <p className="text-lg font-black text-emerald-500">{formatPKR(tour.price)}</p>
+          <p className="text-lg font-semibold text-emerald-500">{formatPKR(tour.price)}</p>
           <Link 
             href={`/user/tours/${tour.id}`} 
             className="w-11 h-11 bg-slate-900 dark:bg-slate-800 text-white rounded-xl hover:bg-emerald-500 transition-all active:scale-90 flex items-center justify-center shadow-lg"

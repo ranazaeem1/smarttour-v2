@@ -25,11 +25,11 @@ export function TourCatalog({ tours }: TourCatalogProps) {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Mountain size={16} className="text-emerald-500" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Tour Catalog</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Tour Catalog</span>
           </div>
-          <h2 className="text-2xl font-black tracking-tight m-0 text-slate-950">Expedition Catalog</h2>
+          <h2 className="text-2xl font-bold tracking-tight m-0 text-slate-950">Expedition Catalog</h2>
         </div>
-        <Link href="/company/tours" className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-[10px] font-black uppercase tracking-widest text-slate-600 hover:bg-slate-950 hover:text-white transition-all">
+        <Link href="/company/tours" className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-[10px] font-medium uppercase tracking-widest text-slate-600 hover:bg-slate-950 hover:text-white transition-all">
           Manage Catalog
         </Link>
       </div>
@@ -37,15 +37,15 @@ export function TourCatalog({ tours }: TourCatalogProps) {
       <div className="space-y-5">
         {tours.length === 0 ? (
           <div className="py-16 text-center">
-            <p className="text-slate-500 font-bold">No tour packages yet.</p>
+            <p className="text-slate-500 font-normal">No tour packages yet.</p>
           </div>
         ) : (
           tours.slice(0, 5).map(tour => (
             <article key={tour.id} className="rounded-3xl border border-slate-200 bg-white p-6 md:p-7 hover:shadow-xl transition-all">
               <div className="grid grid-cols-1 xl:grid-cols-[1.2fr_2fr_auto] gap-6 xl:items-center">
                 <div className="min-w-0">
-                  <h3 className="text-xl font-black text-slate-950 truncate m-0">{tour.title}</h3>
-                  <p className="mt-1 text-[10px] font-black uppercase tracking-widest text-slate-400">{tour.duration} days</p>
+                  <h3 className="text-xl font-bold text-slate-950 truncate m-0" title={tour.title}>{tour.title}</h3>
+                  <p className="mt-1 text-[10px] font-medium uppercase tracking-widest text-slate-400">{tour.duration} days</p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <InfoTile icon={<MapPin size={16} />} label="Destination" value={tour.destination} />
@@ -73,8 +73,8 @@ function InfoTile({ icon, label, value }: { icon: React.ReactNode; label: string
   return (
     <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4 min-w-0">
       <div className="text-emerald-500 mb-2">{icon}</div>
-      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">{label}</p>
-      <p className="text-sm font-bold text-slate-700 truncate">{value}</p>
+      <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400">{label}</p>
+      <p className="text-sm font-semibold text-slate-700 truncate" title={value}>{value}</p>
     </div>
   );
 }

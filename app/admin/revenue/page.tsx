@@ -60,17 +60,17 @@ export default function AdminRevenuePage() {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Wallet size={16} className="text-emerald-500" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Revenue Ledger</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Revenue Ledger</span>
           </div>
-          <h1 className="text-2xl font-black tracking-tight m-0">Financial Analytics</h1>
+          <h1 className="text-2xl font-bold tracking-tight m-0">Financial Analytics</h1>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
           <div className="relative group w-full lg:w-80">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition-colors" size={16} />
-            <input className="input !pl-12 !py-4 !rounded-2xl !bg-white font-black" placeholder="Search revenue..." readOnly />
+            <input className="input !pl-12 !py-4 !rounded-2xl !bg-white font-semibold" placeholder="Search revenue..." readOnly />
           </div>
-          <button className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-[10px] font-black uppercase tracking-widest text-slate-600 hover:bg-slate-950 hover:text-white transition-all inline-flex items-center justify-center gap-2">
+          <button className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-[10px] font-semibold uppercase tracking-widest text-slate-600 hover:bg-slate-950 hover:text-white transition-all inline-flex items-center justify-center gap-2">
             <Download size={16} />
             Export
           </button>
@@ -86,8 +86,8 @@ export default function AdminRevenuePage() {
               </div>
               <div className="h-2 w-2 rounded-full" style={{ backgroundColor: stat.color }} />
             </div>
-            <div className="text-3xl font-black mb-1 text-slate-950">{stat.value}</div>
-            <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">{stat.label}</div>
+            <div className="text-3xl font-semibold mb-1 text-slate-950">{stat.value}</div>
+            <div className="text-[10px] font-medium uppercase tracking-widest text-slate-500">{stat.label}</div>
           </div>
         ))}
       </div>
@@ -97,9 +97,9 @@ export default function AdminRevenuePage() {
           <div>
             <div className="flex items-center gap-2 mb-1">
               <BarChart3 size={16} className="text-emerald-500" />
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Platform Growth</span>
+              <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Platform Growth</span>
             </div>
-            <h2 className="text-2xl font-black tracking-tight m-0 text-slate-950">{new Date().getFullYear()} Revenue Trend</h2>
+            <h2 className="text-2xl font-bold tracking-tight m-0 text-slate-950">{new Date().getFullYear()} Revenue Trend</h2>
           </div>
           <span className="badge badge-emerald !rounded-full !px-4 !py-1.5 !text-[9px]">Live Updates</span>
         </div>
@@ -107,8 +107,8 @@ export default function AdminRevenuePage() {
         {revenueData.every(month => month.revenue === 0) ? (
           <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 py-16 text-center">
             <Wallet size={28} className="mx-auto mb-3 text-slate-400" />
-            <p className="font-black text-slate-950">No revenue data yet</p>
-            <p className="text-sm font-bold text-slate-500 mt-1">Revenue will appear when bookings are created.</p>
+            <p className="font-semibold text-slate-950">No revenue data yet</p>
+            <p className="text-sm font-normal text-slate-500 mt-1">Revenue will appear when bookings are created.</p>
           </div>
         ) : (
           <div className="dashboard-revenue-frame">
@@ -130,7 +130,7 @@ export default function AdminRevenuePage() {
       <section className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
         <div className="flex items-center gap-2 mb-6">
           <Landmark size={16} className="text-emerald-500" />
-          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Monthly Performance</span>
+          <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Monthly Performance</span>
         </div>
 
         <div className="space-y-5">
@@ -138,8 +138,8 @@ export default function AdminRevenuePage() {
             <article key={month.month} className="rounded-3xl border border-slate-200 bg-white p-6 md:p-7 hover:shadow-xl transition-all">
               <div className="grid grid-cols-1 xl:grid-cols-[1fr_2fr_auto] gap-6 xl:items-center">
                 <div>
-                  <h3 className="text-xl font-black text-slate-950 m-0">{month.month} {new Date().getFullYear()}</h3>
-                  <p className="mt-1 text-[10px] font-black uppercase tracking-widest text-slate-400">Revenue Period</p>
+                  <h3 className="text-xl font-bold text-slate-950 m-0">{month.month} {new Date().getFullYear()}</h3>
+                  <p className="mt-1 text-[10px] font-medium uppercase tracking-widest text-slate-400">Revenue Period</p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <MetricTile label="Gross Earnings" value={formatPKR(month.revenue)} />
@@ -179,8 +179,8 @@ export default function AdminRevenuePage() {
 function MetricTile({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4 min-w-0">
-      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">{label}</p>
-      <p className="text-sm font-black text-slate-700 truncate mt-1">{value}</p>
+      <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400">{label}</p>
+      <p className="text-sm font-semibold text-slate-700 truncate mt-1" title={value}>{value}</p>
     </div>
   );
 }
@@ -188,12 +188,12 @@ function MetricTile({ label, value }: { label: string; value: string }) {
 function SummaryCard({ title, rows }: { title: string; rows: [string, string][] }) {
   return (
     <section className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
-      <h3 className="text-lg font-black text-slate-950 m-0 mb-5">{title}</h3>
+      <h3 className="text-lg font-bold text-slate-950 m-0 mb-5">{title}</h3>
       <div className="space-y-3">
         {rows.map(([label, value]) => (
           <div key={label} className="rounded-2xl bg-slate-50 border border-slate-100 p-4 flex items-center justify-between gap-4">
-            <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">{label}</span>
-            <span className="text-sm font-black text-slate-950 text-right truncate">{value}</span>
+            <span className="text-[10px] font-medium uppercase tracking-widest text-slate-400">{label}</span>
+            <span className="text-sm font-semibold text-slate-950 text-right truncate" title={value}>{value}</span>
           </div>
         ))}
       </div>

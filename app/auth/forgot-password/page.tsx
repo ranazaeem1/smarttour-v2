@@ -51,7 +51,7 @@ export default function ForgotPasswordPage() {
         <div className="text-center mb-10">
           <Link href="/" className="auth-brand inline-flex items-center gap-3 group">
             <img src="/logo.svg" alt="Smart Tour logo" className="w-14 h-14 rounded-full object-contain group-hover:scale-105 transition-transform" />
-            <span className="text-3xl font-black uppercase italic tracking-tighter">
+            <span className="text-3xl font-semibold uppercase tracking-tight">
               <span className="auth-brand-smart">Smart</span>
               <span className="auth-brand-tour">Tour</span>
             </span>
@@ -60,12 +60,12 @@ export default function ForgotPasswordPage() {
 
         <div className="auth-glass-card rounded-[32px] p-10 md:p-12">
           <div className="text-center mb-8">
-            <span className="text-2xl font-black uppercase italic tracking-tighter">
+            <span className="text-2xl font-semibold uppercase tracking-tight">
               <span className="auth-panel-smart">Smart</span>
               <span className="auth-panel-tour">Tour</span>
             </span>
           </div>
-          <h2 className="auth-title text-3xl font-black mb-2 tracking-tighter uppercase italic">
+          <h2 className="auth-title text-3xl font-bold mb-2 tracking-tight uppercase">
             Forgot Password
           </h2>
           <p className="auth-muted text-sm font-medium mb-10 leading-relaxed">
@@ -85,7 +85,7 @@ export default function ForgotPasswordPage() {
 
           <form onSubmit={handleSubmit} className="space-y-8">
             <div className="space-y-2">
-              <label className="text-[10px] font-black text-emerald-600 uppercase tracking-widest ml-4">
+              <label className="text-[10px] font-semibold text-emerald-600 uppercase tracking-widest ml-4">
                 Email Address
               </label>
               <input
@@ -116,7 +116,7 @@ export default function ForgotPasswordPage() {
           <div className="mt-10 text-center">
             <Link
               href="/auth/login"
-              className="auth-footer-muted text-[11px] font-black uppercase tracking-widest hover:text-emerald-600 transition-colors underline decoration-emerald-500/40 underline-offset-4"
+              className="auth-footer-muted text-[11px] font-semibold uppercase tracking-widest hover:text-emerald-600 transition-colors underline decoration-emerald-500/40 underline-offset-4"
             >
               Back to Login
             </Link>

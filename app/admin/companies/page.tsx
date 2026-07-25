@@ -18,6 +18,7 @@ import {
   Wallet,
   XCircle,
 } from "lucide-react";
+import CopyableField from "@/components/shared/CopyableField";
 
 interface Company {
   id: string;
@@ -123,15 +124,15 @@ export default function AdminCompaniesPage() {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Building2 size={16} className="text-emerald-500" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Partner Registry</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Partner Registry</span>
           </div>
-          <h1 className="text-2xl font-black tracking-tight m-0">Company Management</h1>
+          <h1 className="text-2xl font-bold tracking-tight m-0">Company Management</h1>
         </div>
 
         <div className="relative group w-full lg:max-w-md">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition-colors" size={16} />
           <input
-            className="input !pl-12 !py-4 !rounded-2xl !bg-white font-black"
+            className="input !pl-12 !py-4 !rounded-2xl !bg-white font-semibold"
             placeholder="Search company, applicant, NTN, email..."
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
@@ -148,8 +149,8 @@ export default function AdminCompaniesPage() {
               </div>
               <div className="h-2 w-2 rounded-full" style={{ backgroundColor: s.color }} />
             </div>
-            <div className="text-3xl font-black mb-1 text-slate-950">{s.value}</div>
-            <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">{s.label}</div>
+            <div className="text-3xl font-semibold mb-1 text-slate-950">{s.value}</div>
+            <div className="text-[10px] font-medium uppercase tracking-widest text-slate-500">{s.label}</div>
           </div>
         ))}
       </div>
@@ -159,7 +160,7 @@ export default function AdminCompaniesPage() {
           {filters.map(f => (
             <button
               key={f}
-              className={`flex-1 lg:flex-none px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${
+              className={`flex-1 lg:flex-none px-5 py-2.5 rounded-xl text-[10px] font-semibold uppercase tracking-widest transition-all ${
                 filter === f ? "bg-slate-950 text-white shadow-lg" : "text-slate-500 hover:text-slate-950"
               }`}
               onClick={() => setFilter(f)}
@@ -169,85 +170,69 @@ export default function AdminCompaniesPage() {
           ))}
         </div>
 
-        <div className="space-y-5">
+        <div className="space-y-6">
           {filtered.length === 0 ? (
             <div className="py-20 text-center">
-              <p className="text-slate-500 font-bold">No company partnerships found.</p>
+              <p className="text-slate-500 font-normal">No company partnerships found.</p>
             </div>
           ) : (
             filtered.map(c => (
-              <article key={c.id} className="rounded-3xl border border-slate-200 bg-white p-6 md:p-7 hover:shadow-xl transition-all">
-                <div className="flex flex-col xl:flex-row xl:items-center gap-7">
-                  <div className="flex-1 min-w-0">
+              <article key={c.id} className="rounded-3xl border border-slate-200 bg-white p-6 hover:shadow-xl transition-all">
+                <div className="flex flex-col xl:flex-row xl:items-start gap-8">
+                  <div className="flex-[0.8] min-w-0 xl:max-w-xs shrink-0">
                     <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 font-black">
+                      <div className="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 font-semibold shrink-0">
                         {c.logo || c.name.charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <h2 className="text-xl font-black text-slate-950 truncate m-0">{c.name}</h2>
-                        <p className="mt-1 text-[10px] font-black uppercase tracking-widest text-slate-400">#{c.id.slice(0, 8)}</p>
+                        <h2 className="text-xl font-bold text-slate-950 truncate m-0" title={c.name}>{c.name}</h2>
+                        <p className="mt-1 text-[10px] font-normal uppercase tracking-widest text-slate-400">#{c.id.slice(0, 8)}</p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 flex-[2] w-full">
-                    <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
-                      <Mail size={16} className="text-emerald-500 mb-2" />
-                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Email</p>
-                      <p className="text-sm font-bold text-slate-700 truncate">{c.email}</p>
-                    </div>
-                    <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
-                      <Building2 size={16} className="text-emerald-500 mb-2" />
-                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">NTN License</p>
-                      <p className="text-sm font-bold text-slate-700 truncate">{c.ntn_number || "-"}</p>
-                    </div>
-                    <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
-                      <MapPin size={16} className="text-emerald-500 mb-2" />
-                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Company Phone</p>
-                      <p className="text-sm font-bold text-slate-700 truncate">{c.phone || "-"}</p>
-                    </div>
-                    <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
-                      <Calendar size={16} className="text-emerald-500 mb-2" />
-                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Joined</p>
-                      <p className="text-sm font-bold text-slate-700">{c.created_at ? new Date(c.created_at).toLocaleDateString("en-PK") : "-"}</p>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 w-full xl:w-[520px]">
-                    <div className="rounded-2xl bg-emerald-50 border border-emerald-100 p-4">
-                      <Mail size={16} className="text-emerald-500 mb-2" />
-                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Applicant</p>
-                      <p className="text-sm font-bold text-slate-700 truncate">{c.applicant_name || "User"}</p>
-                    </div>
-                    <div className="rounded-2xl bg-emerald-50 border border-emerald-100 p-4">
-                      <Mail size={16} className="text-emerald-500 mb-2" />
-                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">User Email</p>
-                      <p className="text-sm font-bold text-slate-700 truncate">{c.applicant_email || c.email}</p>
-                    </div>
-                    <div className="rounded-2xl bg-emerald-50 border border-emerald-100 p-4">
-                      <Mountain size={16} className="text-emerald-500 mb-2" />
-                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">User Phone</p>
-                      <p className="text-sm font-bold text-slate-700 truncate">{c.applicant_phone || "-"}</p>
+                  <div className="flex-[2] min-w-0 w-full">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                      <div className="rounded-2xl bg-[#F5F6F8] border border-slate-200 p-4 min-w-0">
+                        <Mail size={16} className="text-emerald-500 mb-2" />
+                        <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500">Email</p>
+                        <CopyableField value={c.email} className="text-sm font-semibold text-slate-700" />
+                      </div>
+                      <div className="rounded-2xl bg-[#F5F6F8] border border-slate-200 p-4 min-w-0">
+                        <MapPin size={16} className="text-emerald-500 mb-2" />
+                        <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500">Phone</p>
+                        <CopyableField value={c.phone || c.applicant_phone || "-"} className="text-sm font-semibold text-slate-700" />
+                      </div>
+                      <div className="rounded-2xl bg-[#F5F6F8] border border-slate-200 p-4 min-w-0">
+                        <Building2 size={16} className="text-emerald-500 mb-2" />
+                        <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500">NTN License</p>
+                        <CopyableField value={c.ntn_number || "-"} className="text-sm font-semibold text-slate-700" />
+                      </div>
+                      <div className="rounded-2xl bg-[#F5F6F8] border border-slate-200 p-4 min-w-0">
+                        <Calendar size={16} className="text-emerald-500 mb-2" />
+                        <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500">Joined</p>
+                        <p className="text-sm font-semibold text-slate-700">{c.created_at ? new Date(c.created_at).toLocaleDateString("en-PK") : "-"}</p>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row xl:flex-col items-center xl:items-end gap-3 w-full xl:w-auto">
-                    <span className={`badge ${statusClass(c.status)} !rounded-full !px-4 !py-1.5 !text-[9px]`}>
+                  <div className="flex flex-col items-start xl:items-end gap-3 shrink-0 xl:min-w-[160px]">
+                    <span className={`badge ${statusClass(c.status)} !rounded-full !px-4 !py-1.5 !text-[9px] whitespace-nowrap`}>
                       {c.status}
                     </span>
-                    <div className="flex flex-col items-center xl:items-end gap-1">
-                      <div className="flex items-center gap-1 text-amber-500 text-xs font-black">
+                    <div className="flex flex-row xl:flex-col items-center xl:items-end gap-3 xl:gap-1 w-full xl:w-auto">
+                      <div className="flex items-center gap-1 text-amber-500 text-xs font-semibold">
                         <Star size={14} fill="currentColor" />
                         {c.rating || "N/A"}
                       </div>
-                      <div className="flex items-center gap-1 text-emerald-600 text-xs font-black">
+                      <div className="flex items-center gap-1 text-emerald-600 text-xs font-semibold">
                         <Wallet size={14} />
                         {formatPKR(c.total_revenue)}
                       </div>
                     </div>
                     {c.status === "pending" && (
                       <button
-                        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 text-[10px] font-black uppercase tracking-widest text-white transition-all hover:bg-emerald-600 active:scale-95 disabled:opacity-60"
+                        className="w-full inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 text-[10px] font-semibold uppercase tracking-widest text-white transition-all hover:bg-emerald-600 active:scale-95 disabled:opacity-60"
                         onClick={() => handleStatusUpdate(c.id, "approved")}
                         disabled={actionId === c.id}
                       >
@@ -257,7 +242,7 @@ export default function AdminCompaniesPage() {
                     )}
                     {c.status === "approved" && (
                       <button
-                        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-rose-50 px-5 text-[10px] font-black uppercase tracking-widest text-rose-600 border border-rose-200 transition-all hover:bg-rose-500 hover:text-white active:scale-95 disabled:opacity-60"
+                        className="w-full inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-rose-500 px-5 text-[10px] font-semibold uppercase tracking-widest text-white transition-all hover:bg-rose-600 active:scale-95 disabled:opacity-60"
                         onClick={() => handleStatusUpdate(c.id, "suspended")}
                         disabled={actionId === c.id}
                       >
@@ -267,7 +252,7 @@ export default function AdminCompaniesPage() {
                     )}
                     {(c.status === "suspended" || c.status === "rejected") && (
                       <button
-                        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 text-[10px] font-black uppercase tracking-widest text-white transition-all hover:bg-emerald-600 active:scale-95 disabled:opacity-60"
+                        className="w-full inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 text-[10px] font-semibold uppercase tracking-widest text-white transition-all hover:bg-emerald-600 active:scale-95 disabled:opacity-60"
                         onClick={() => handleStatusUpdate(c.id, "approved")}
                         disabled={actionId === c.id}
                       >

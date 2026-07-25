@@ -24,7 +24,6 @@ const COMPANY_NAV = [
   { icon: <Wallet size={20} />, label: "Revenue", href: "/company/revenue" },
   { icon: <Star size={20} />, label: "Reviews", href: "/company/reviews" },
   { icon: <Users size={20} />, label: "Customers", href: "/company/customers" },
-  { icon: <Settings size={20} />, label: "Settings", href: "/company/settings" },
 ];
 
 export default function CompanyLayout({ children }: { children: React.ReactNode }) {
@@ -33,7 +32,7 @@ export default function CompanyLayout({ children }: { children: React.ReactNode 
 
   return (
     <RequireAuth role="company">
-      <div className="flex min-h-screen bg-[var(--background)]">
+      <div className="flex min-h-screen bg-slate-50 company-layout-wrapper" style={{ backgroundColor: '#f8fafc' }}>
         {/* Desktop Sidebar */}
         <div className="hidden lg:block sticky top-0 h-screen z-50">
           <Sidebar 

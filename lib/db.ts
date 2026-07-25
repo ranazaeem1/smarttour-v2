@@ -411,6 +411,7 @@ export async function fetchCompanyByOwner(ownerId: string): Promise<{ id: string
   const { data, error } = await (supabase.from('companies') as any)
     .select('*')
     .eq('owner_id', ownerId)
+    .limit(1)
     .maybeSingle();
   if (error) {
     console.error('[fetchCompanyByOwner] Error fetching company:', error.message);

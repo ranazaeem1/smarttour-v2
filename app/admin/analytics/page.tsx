@@ -137,15 +137,15 @@ export default function AdminAnalyticsPage() {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <BarChart3 size={16} className="text-emerald-500" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Platform Intelligence</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Platform Intelligence</span>
           </div>
-          <h1 className="text-2xl font-black tracking-tight m-0">Analytics Overview</h1>
+          <h1 className="text-2xl font-bold tracking-tight m-0">Analytics Overview</h1>
         </div>
 
         <div className="relative group w-full lg:max-w-md">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition-colors" size={16} />
           <input
-            className="input !pl-12 !py-4 !rounded-2xl !bg-white font-black"
+            className="input !pl-12 !py-4 !rounded-2xl !bg-white font-semibold"
             placeholder="Search analytics..."
             readOnly
           />
@@ -161,8 +161,8 @@ export default function AdminAnalyticsPage() {
               </div>
               <div className="h-2 w-2 rounded-full" style={{ backgroundColor: stat.color }} />
             </div>
-            <div className="text-3xl font-black mb-1 text-slate-950">{stat.value}</div>
-            <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">{stat.label}</div>
+            <div className="text-3xl font-semibold mb-1 text-slate-950">{stat.value}</div>
+            <div className="text-[10px] font-medium uppercase tracking-widest text-slate-500">{stat.label}</div>
           </div>
         ))}
       </div>
@@ -171,15 +171,15 @@ export default function AdminAnalyticsPage() {
         <section className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
           <div className="flex items-center gap-2 mb-1">
             <Calendar size={16} className="text-emerald-500" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Booking Trend</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Booking Trend</span>
           </div>
-          <h2 className="text-2xl font-black tracking-tight m-0 text-slate-950 mb-6">Monthly Bookings</h2>
+          <h2 className="text-2xl font-bold tracking-tight m-0 text-slate-950 mb-6">Monthly Bookings</h2>
 
           {monthlyStats.every(month => month.bookings === 0) ? (
             <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 py-16 text-center">
               <Calendar size={28} className="mx-auto mb-3 text-slate-400" />
-              <p className="font-black text-slate-950">No booking data yet</p>
-              <p className="text-sm font-bold text-slate-500 mt-1">Confirmed bookings will appear here.</p>
+              <p className="font-semibold text-slate-950">No booking data yet</p>
+              <p className="text-sm font-normal text-slate-500 mt-1">Confirmed bookings will appear here.</p>
             </div>
           ) : (
             <div className="analytics-bookings-frame">
@@ -201,27 +201,27 @@ export default function AdminAnalyticsPage() {
         <section className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
           <div className="flex items-center gap-2 mb-1">
             <Trophy size={16} className="text-emerald-500" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Destination Rank</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Destination Rank</span>
           </div>
-          <h2 className="text-2xl font-black tracking-tight m-0 text-slate-950 mb-6">Top Destinations</h2>
+          <h2 className="text-2xl font-bold tracking-tight m-0 text-slate-950 mb-6">Top Destinations</h2>
 
           <div className="space-y-4">
             {topDestinations.length === 0 ? (
               <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 py-16 text-center">
                 <Trophy size={28} className="mx-auto mb-3 text-slate-400" />
-                <p className="font-black text-slate-950">No destination data yet</p>
+                <p className="font-semibold text-slate-950">No destination data yet</p>
               </div>
             ) : (
               topDestinations.map((dest, index) => (
                 <article key={dest.name} className="rounded-3xl border border-slate-200 bg-white p-5 hover:shadow-xl transition-all">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 font-black">
+                    <div className="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 font-semibold">
                       {index + 1}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-3 mb-2">
-                        <h3 className="text-base font-black text-slate-950 truncate m-0">{dest.name}</h3>
-                        <span className="text-xs font-black text-emerald-600 whitespace-nowrap">{dest.bookings} bookings</span>
+                        <h3 className="text-base font-bold text-slate-950 truncate m-0" title={dest.name}>{dest.name}</h3>
+                        <span className="text-xs font-semibold text-emerald-600 whitespace-nowrap">{dest.bookings} bookings</span>
                       </div>
                       <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
                         <div className="h-full rounded-full bg-emerald-500" style={{ width: `${dest.pct}%` }} />
@@ -240,13 +240,13 @@ export default function AdminAnalyticsPage() {
           <section key={group.title} className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
             <div className="flex items-center gap-2 mb-5">
               <div className="text-emerald-500">{group.icon}</div>
-              <h3 className="text-lg font-black text-slate-950 m-0">{group.title}</h3>
+              <h3 className="text-lg font-bold text-slate-950 m-0">{group.title}</h3>
             </div>
             <div className="space-y-3">
               {group.stats.map(row => (
                 <div key={row.label} className="rounded-2xl bg-slate-50 border border-slate-100 p-4 flex items-center justify-between gap-4">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">{row.label}</span>
-                  <span className="text-sm font-black text-slate-950 text-right truncate">{row.val}</span>
+                  <span className="text-[10px] font-medium uppercase tracking-widest text-slate-400">{row.label}</span>
+                  <span className="text-sm font-semibold text-slate-950 text-right truncate" title={row.val}>{row.val}</span>
                 </div>
               ))}
             </div>

@@ -11,7 +11,7 @@ const SafetyLeafletRouteMapInternal = dynamic(
     ssr: false,
     loading: () => (
       <div className="flex h-96 items-center justify-center rounded-3xl border border-slate-200 bg-slate-50">
-        <p className="text-sm font-black uppercase tracking-[0.14em] text-slate-600">Loading map...</p>
+        <p className="text-sm font-medium uppercase tracking-[0.14em] text-slate-600">Loading map...</p>
       </div>
     ),
   }

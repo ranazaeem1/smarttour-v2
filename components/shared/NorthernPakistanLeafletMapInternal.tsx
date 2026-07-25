@@ -57,7 +57,7 @@ function ResizeController() {
 function SafePopup({ destination }: { destination: TouristDestination }) {
   return (
     <div className="min-w-[190px] p-1">
-      <h3 className="m-0 text-sm font-black text-slate-950">{destination.name}</h3>
+      <h3 className="m-0 text-sm font-bold text-slate-950">{destination.name}</h3>
       <p className="mt-1 text-xs font-semibold leading-relaxed text-slate-700">
         {destination.description}
       </p>

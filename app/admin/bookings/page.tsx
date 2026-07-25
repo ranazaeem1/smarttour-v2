@@ -16,6 +16,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import CopyableField from "@/components/shared/CopyableField";
 
 interface Booking {
   id: string;
@@ -139,15 +140,15 @@ export default function AdminBookingsPage() {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <ClipboardList size={16} className="text-emerald-500" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Inventory Management</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Inventory Management</span>
           </div>
-          <h1 className="text-2xl font-black tracking-tight m-0">Reservation Ledger</h1>
+          <h1 className="text-2xl font-bold tracking-tight m-0">Reservation Ledger</h1>
         </div>
 
         <div className="relative group w-full lg:max-w-md">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition-colors" size={16} />
           <input
-            className="input !pl-12 !py-4 !rounded-2xl !bg-white font-black"
+            className="input !pl-12 !py-4 !rounded-2xl !bg-white font-semibold"
             placeholder="Search customers, tours, or IDs..."
             value={search}
             onChange={e => setSearch(e.target.value)}
@@ -164,8 +165,8 @@ export default function AdminBookingsPage() {
               </div>
               <div className="h-2 w-2 rounded-full" style={{ backgroundColor: s.color }} />
             </div>
-            <div className="text-3xl font-black mb-1 text-slate-950">{s.value}</div>
-            <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">{s.label}</div>
+            <div className="text-3xl font-semibold mb-1 text-slate-950">{s.value}</div>
+            <div className="text-[10px] font-medium uppercase tracking-widest text-slate-500">{s.label}</div>
           </div>
         ))}
       </div>
@@ -174,14 +175,14 @@ export default function AdminBookingsPage() {
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-2 text-slate-500">
             <Filter size={14} />
-            <span className="text-[10px] font-black uppercase tracking-widest">Active Filters</span>
+            <span className="text-[10px] font-semibold uppercase tracking-widest">Active Filters</span>
           </div>
 
           <div className="flex w-full lg:w-auto overflow-x-auto bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
             {filters.map(f => (
               <button
                 key={f}
-                className={`flex-1 lg:flex-none px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${
+                className={`flex-1 lg:flex-none px-5 py-2.5 rounded-xl text-[10px] font-semibold uppercase tracking-widest transition-all ${
                   filter === f ? "bg-slate-950 text-white shadow-lg" : "text-slate-500 hover:text-slate-950"
                 }`}
                 onClick={() => setFilter(f)}
@@ -198,7 +199,7 @@ export default function AdminBookingsPage() {
               <div className="w-20 h-20 bg-slate-100 rounded-[32px] flex items-center justify-center text-slate-400 mb-8 shadow-inner border border-slate-200">
                 <ClipboardList size={40} />
               </div>
-              <h2 className="text-2xl font-black text-slate-950 mb-2 tracking-tight">Zero Records</h2>
+              <h2 className="text-2xl font-bold text-slate-950 mb-2 tracking-tight">Zero Records</h2>
               <p className="text-slate-500 font-medium max-w-xs mx-auto leading-relaxed uppercase text-[10px] tracking-widest">
                 No reservations match your criteria.
               </p>
@@ -217,51 +218,55 @@ export default function AdminBookingsPage() {
                 >
                   <div className={`w-2 shrink-0 ${getAccent(status)}`} />
 
-                  <div className="flex-1 p-6 md:p-8 flex flex-col xl:flex-row items-center gap-7">
-                    <div className="w-full xl:w-32 flex flex-col items-center xl:items-start text-center xl:text-left">
-                      <span className={`badge ${getStatusColor(status)} !px-4 !py-1.5 !rounded-full !text-[9px] !font-black !uppercase !tracking-widest mb-3 w-full text-center border`}>
+                  <div className="flex-1 p-6 md:p-8 flex flex-col xl:flex-row xl:items-start gap-7">
+                    <div className="w-full xl:w-32 shrink-0 flex flex-col items-center xl:items-start text-center xl:text-left">
+                      <span className={`badge ${getStatusColor(status)} !px-4 !py-1.5 !rounded-full !text-[9px] !font-semibold !uppercase !tracking-widest mb-3 w-full text-center border`}>
                         {status}
                       </span>
-                      <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest font-mono">#{booking.id.slice(0, 8)}</p>
+                      <span className="flex items-center gap-1 justify-center xl:justify-start">
+                        <span className="text-[9px] font-normal text-slate-400 uppercase tracking-widest font-mono">ID:</span>
+                        <CopyableField value={booking.id} displayValue={`#${booking.id.slice(0, 8)}`} className="text-[9px] font-normal text-slate-400 uppercase tracking-widest font-mono" />
+                      </span>
                     </div>
 
                     <div className="flex-1 min-w-0 text-center xl:text-left">
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Customer Details</p>
+                      <p className="text-[10px] font-medium text-slate-400 uppercase tracking-widest mb-2">Customer Details</p>
                       <div className="flex items-center justify-center xl:justify-start gap-3">
-                        <div className="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 border border-slate-200 font-black text-xs">
+                        <div className="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 border border-slate-200 font-semibold text-xs">
                           {traveler === "Traveler" ? <User size={18} /> : getInitials(traveler)}
                         </div>
                         <div className="min-w-0">
-                          <h4 className="text-lg font-black text-slate-950 truncate m-0 leading-tight">{traveler}</h4>
-                          <p className="text-xs font-bold text-emerald-500 mt-1">Private Contact</p>
+                          <h4 className="text-lg font-bold text-slate-950 truncate m-0 leading-tight" title={traveler}>{traveler}</h4>
+                          <p className="text-xs font-semibold text-emerald-500 mt-1">Private Contact</p>
                         </div>
                       </div>
                     </div>
 
                     <div className="flex-[1.45] min-w-0 text-center xl:text-left">
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Expedition</p>
-                      <h4 className="text-base font-black text-slate-950 truncate m-0 mb-3">{getTitle(booking)}</h4>
+                      <p className="text-[10px] font-medium text-slate-400 uppercase tracking-widest mb-2">Expedition</p>
+                      <h4 className="text-base font-bold text-slate-950 truncate m-0 mb-3" title={getTitle(booking)}>{getTitle(booking)}</h4>
                       <div className="flex flex-wrap justify-center xl:justify-start gap-4">
                         <div className="flex items-center gap-2 text-slate-500">
                           <Calendar size={14} className="text-emerald-500" />
-                          <span className="text-[10px] font-black uppercase tracking-widest">{getDate(booking)}</span>
+                          <span className="text-[10px] font-semibold uppercase tracking-widest">{getDate(booking)}</span>
                         </div>
                         <div className="flex items-center gap-2 text-slate-500">
                           <Users size={14} className="text-emerald-500" />
-                          <span className="text-[10px] font-black uppercase tracking-widest">{getGroup(booking)} Personnel</span>
+                          <span className="text-[10px] font-semibold uppercase tracking-widest">{getGroup(booking)} Personnel</span>
                         </div>
                       </div>
                     </div>
 
                     <div className="w-full xl:w-44 text-center xl:text-right">
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Valuation</p>
-                      <p className="text-3xl font-black text-emerald-500 tracking-tighter">{formatPKR(getPrice(booking))}</p>
-                      <span className={`text-[9px] font-black uppercase tracking-widest mt-2 block ${payment === "paid" ? "text-emerald-500" : "text-amber-500"}`}>
+                      <p className="text-[10px] font-medium text-slate-400 uppercase tracking-widest mb-2">Valuation</p>
+                      <p className="text-3xl font-semibold text-emerald-500 tracking-tight">{formatPKR(getPrice(booking))}</p>
+                      <span className={`text-[9px] font-semibold uppercase tracking-widest mt-2 block ${payment === "paid" ? "text-emerald-500" : "text-amber-500"}`}>
                         {payment}
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-3 w-full xl:w-auto justify-center xl:justify-end">
+                    {/* Fixed-width action slot — always reserves space even when empty */}
+                    <div className="w-full xl:w-[108px] shrink-0 flex items-center gap-3 justify-center xl:justify-end">
                       {status === "pending" && (
                         <>
                           <button

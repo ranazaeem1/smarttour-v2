@@ -18,6 +18,7 @@ export default function CompanyDashboard() {
   const [bookings, setBookings] = useState<any[]>([]);
   const [reviews, setReviews] = useState<any[]>([]);
   const [revenueStats, setRevenueStats] = useState<any[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     async function loadData() {
@@ -52,7 +53,7 @@ export default function CompanyDashboard() {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] space-y-4" role="status" aria-live="polite">
         <div className="loading-spinner h-12 w-12" />
-        <p className="text-[var(--muted-foreground)] font-black uppercase tracking-widest text-[10px]">Initializing Operational Hub...</p>
+        <p className="text-[var(--muted-foreground)] font-semibold uppercase tracking-widest text-[10px]">Initializing Operational Hub...</p>
       </div>
     );
   }
@@ -78,23 +79,39 @@ export default function CompanyDashboard() {
     { label: "Negative", value: totalReviews ? Math.round((negativeReviews / totalReviews) * 100) : 0, color: "#EF4444" },
   ];
 
+  const filteredTours = tours.filter(tour => 
+    (tour.title?.toLowerCase() || "").includes(searchQuery.toLowerCase()) || 
+    (tour.destination?.toLowerCase() || "").includes(searchQuery.toLowerCase())
+  );
+  
+  const filteredBookings = bookings.filter(booking => 
+    (booking.tours?.title?.toLowerCase() || booking.tourTitle?.toLowerCase() || "").includes(searchQuery.toLowerCase()) ||
+    (booking.status?.toLowerCase() || "").includes(searchQuery.toLowerCase()) ||
+    (booking.customer_name?.toLowerCase() || "").includes(searchQuery.toLowerCase())
+  );
+
   return (
     <div className="animate-fade space-y-8 pb-20" role="main">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Activity size={16} className="text-emerald-500" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Operational Excellence</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Operational Excellence</span>
           </div>
-          <h1 className="text-2xl font-black tracking-tight m-0">{profile?.full_name || "Enterprise Hub"}</h1>
+          <h1 className="text-2xl font-bold tracking-tight m-0">{profile?.full_name || "Enterprise Hub"}</h1>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
           <div className="relative group w-full lg:w-80">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition-colors" size={16} />
-            <input className="input !pl-12 !py-4 !rounded-2xl !bg-white font-black" placeholder="Search operations..." readOnly />
+            <input 
+              className="input !pl-12 !py-4 !rounded-2xl !bg-white font-semibold" 
+              placeholder="Search operations..." 
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
           </div>
-          <Link href="/company/tours/new" className="rounded-2xl bg-emerald-500 px-5 py-3 text-[10px] font-black uppercase tracking-widest text-white hover:bg-emerald-600 transition-all inline-flex items-center justify-center gap-2">
+          <Link href="/company/tours/new" className="rounded-2xl bg-emerald-500 px-5 py-3 text-[10px] font-semibold uppercase tracking-widest text-white hover:bg-emerald-600 transition-all inline-flex items-center justify-center gap-2">
             <Plus size={16} />
             Add Tour
           </Link>
@@ -109,8 +126,8 @@ export default function CompanyDashboard() {
                 <Building2 size={22} />
               </div>
               <div className="min-w-0">
-                <h2 className="text-xl font-black text-slate-950 truncate m-0">Enterprise Hub</h2>
-                <p className="mt-1 text-[10px] font-black uppercase tracking-widest text-slate-400">Verified Expedition Operator</p>
+                <h2 className="text-xl font-bold text-slate-950 truncate m-0" title="Enterprise Hub">Enterprise Hub</h2>
+                <p className="mt-1 text-[10px] font-medium uppercase tracking-widest text-slate-400">Verified Expedition Operator</p>
               </div>
             </div>
           </div>
@@ -134,8 +151,8 @@ export default function CompanyDashboard() {
               </div>
               <div className="h-2 w-2 rounded-full" style={{ backgroundColor: stat.color }} />
             </div>
-            <div className="text-3xl font-black mb-1 text-slate-950">{stat.value}</div>
-            <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">{stat.label}</div>
+            <div className="text-3xl font-semibold mb-1 text-slate-950">{stat.value}</div>
+            <div className="text-[10px] font-medium uppercase tracking-widest text-slate-500">{stat.label}</div>
           </div>
         ))}
       </section>
@@ -146,12 +163,12 @@ export default function CompanyDashboard() {
       </div>
 
       <section className="space-y-5">
-        <TourCatalog tours={tours} />
-        <RecentExpeditions bookings={bookings} />
+        <TourCatalog tours={filteredTours} />
+        <RecentExpeditions bookings={filteredBookings} />
       </section>
 
       <div className="flex justify-center pt-6">
-        <Link href="/company/settings" className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-[10px] font-black uppercase tracking-widest text-slate-600 hover:bg-slate-950 hover:text-white transition-all inline-flex items-center gap-2 group">
+        <Link href="/company/settings" className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-[10px] font-medium uppercase tracking-widest text-slate-600 hover:bg-slate-950 hover:text-white transition-all inline-flex items-center gap-2 group">
           Company Profile Management <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>
@@ -163,8 +180,8 @@ function HeroTile({ icon, label, value }: { icon: React.ReactNode; label: string
   return (
     <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4 min-w-0">
       <div className="text-emerald-500 mb-2">{icon}</div>
-      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">{label}</p>
-      <p className="text-sm font-bold text-slate-700 truncate">{value}</p>
+      <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400">{label}</p>
+      <p className="text-sm font-semibold text-slate-700 truncate" title={value}>{value}</p>
     </div>
   );
 }

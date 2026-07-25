@@ -19,10 +19,10 @@ export default function PrivacyPage() {
           
           {/* Hero Section */}
           <div className="text-center mb-16 animate-fade">
-            <h1 className="legal-light-heading text-4xl md:text-6xl font-black tracking-tight leading-none mb-6 uppercase italic">
+            <h1 className="legal-light-heading text-4xl md:text-5xl font-bold tracking-tight leading-none mb-6 uppercase">
               Privacy <span className="text-emerald-500">Policy</span>
             </h1>
-            <p className="legal-light-muted text-sm font-bold uppercase tracking-[0.2em]">
+            <p className="legal-light-muted text-sm font-semibold uppercase tracking-[0.2em]">
               Last updated: May 13, 2026
             </p>
           </div>
@@ -35,7 +35,7 @@ export default function PrivacyPage() {
                 <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
                   <FileText size={24} />
                 </div>
-                <h2 className="legal-light-heading text-2xl font-black uppercase italic tracking-tight">1. Introduction</h2>
+                <h2 className="legal-light-heading text-2xl font-bold uppercase tracking-tight">1. Introduction</h2>
               </div>
               <p className="legal-light-copy text-base leading-relaxed font-medium">
                 Welcome to Smart Tour. We respect your privacy and want to protect your personal data. 
@@ -49,7 +49,7 @@ export default function PrivacyPage() {
                 <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
                   <Eye size={24} />
                 </div>
-                <h2 className="legal-light-heading text-2xl font-black uppercase italic tracking-tight">2. Data We Collect</h2>
+                <h2 className="legal-light-heading text-2xl font-bold uppercase tracking-tight">2. Data We Collect</h2>
               </div>
               <p className="legal-light-copy text-base leading-relaxed font-medium mb-8">
                 We may collect, use, store and transfer different kinds of personal data about you which we have grouped together as follows:
@@ -62,7 +62,7 @@ export default function PrivacyPage() {
                   { title: "Usage Data", desc: "Information about how you use our website and services." },
                 ].map((item) => (
                   <div key={item.title} className="p-6 bg-slate-50 border border-slate-200 rounded-3xl">
-                    <h4 className="legal-light-heading font-black mb-2 uppercase text-xs tracking-widest">{item.title}</h4>
+                    <h4 className="legal-light-heading font-bold mb-2 uppercase text-xs tracking-widest">{item.title}</h4>
                     <p className="legal-light-copy text-sm font-medium">{item.desc}</p>
                   </div>
                 ))}
@@ -74,7 +74,7 @@ export default function PrivacyPage() {
                 <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
                   <ShieldCheck size={24} />
                 </div>
-                <h2 className="legal-light-heading text-2xl font-black uppercase italic tracking-tight">3. How We Use Data</h2>
+                <h2 className="legal-light-heading text-2xl font-bold uppercase tracking-tight">3. How We Use Data</h2>
               </div>
               <p className="legal-light-copy text-base leading-relaxed font-medium">
                 We will only use your personal data when the law allows us to. Most commonly, we will use your personal data to provide the AI-powered tour planning services, manage your account and bookings, and improve our website relationships.
@@ -86,7 +86,7 @@ export default function PrivacyPage() {
                 <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
                   <Lock size={24} />
                 </div>
-                <h2 className="legal-light-heading text-2xl font-black uppercase italic tracking-tight">4. Data Security</h2>
+                <h2 className="legal-light-heading text-2xl font-bold uppercase tracking-tight">4. Data Security</h2>
               </div>
               <p className="legal-light-copy text-base leading-relaxed font-medium">
                 We have put in place appropriate security measures to prevent your personal data from being accidentally lost, 
@@ -96,8 +96,8 @@ export default function PrivacyPage() {
 
             {/* Contact Support CTA */}
             <div className="pt-12 mt-12 border-t border-slate-200 text-center">
-              <p className="legal-light-muted text-sm font-black uppercase tracking-widest mb-8">Questions about our Privacy Policy?</p>
-              <Link href="/contact" className="inline-flex px-12 py-5 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-2xl uppercase tracking-widest text-xs transition-all shadow-xl shadow-emerald-500/20 active:scale-95">
+              <p className="legal-light-muted text-sm font-semibold uppercase tracking-widest mb-8">Questions about our Privacy Policy?</p>
+              <Link href="/contact" className="inline-flex px-12 py-5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-2xl uppercase tracking-widest text-xs transition-all shadow-xl shadow-emerald-500/20 active:scale-95">
                 Contact Support Hub
               </Link>
             </div>

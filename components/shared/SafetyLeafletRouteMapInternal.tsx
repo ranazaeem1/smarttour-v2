@@ -100,7 +100,7 @@ export default function SafetyLeafletRouteMapInternal({
           <Marker position={[userLocation.lat, userLocation.lng]} icon={userIcon}>
             <Popup>
               <div className="p-1">
-                <h3 className="m-0 text-sm font-black text-slate-950">Your current location</h3>
+                <h3 className="m-0 text-sm font-bold text-slate-950">Your current location</h3>
                 <p className="mt-1 text-xs font-semibold text-slate-700">
                   Accuracy {userLocation.accuracy ?? 0} m
                 </p>
@@ -113,7 +113,7 @@ export default function SafetyLeafletRouteMapInternal({
           <Marker position={[destination.lat, destination.lng]} icon={destinationIcon}>
             <Popup>
               <div className="min-w-[190px] p-1">
-                <h3 className="m-0 text-sm font-black text-slate-950">{destination.name}</h3>
+                <h3 className="m-0 text-sm font-bold text-slate-950">{destination.name}</h3>
                 <p className="mt-1 text-xs font-semibold leading-relaxed text-slate-700">{destination.placeName}</p>
               </div>
             </Popup>

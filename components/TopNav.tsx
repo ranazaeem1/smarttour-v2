@@ -15,6 +15,7 @@ import {
   Hand,
   Settings
 } from "lucide-react";
+import CopyableField from "@/components/shared/CopyableField";
 
 interface TopNavProps {
   title: string;
@@ -108,10 +109,10 @@ export default function TopNav({ title, onMenuClick, hideMobileMenuButton = fals
         )}
 
         <div className="animate-fade min-w-0">
-          <p className="hidden min-[420px]:inline-flex text-[10px] font-black text-[var(--muted-foreground)] uppercase tracking-[0.2em] mb-1 items-center gap-1.5">
+          <p className="hidden min-[420px]:inline-flex text-[10px] font-medium text-[var(--muted-foreground)] uppercase tracking-[0.2em] mb-1 items-center gap-1.5">
             {greeting} <Hand size={12} className="text-emerald-500" />
           </p>
-          <h1 className="app-topnav-title text-lg md:text-xl font-black text-[var(--foreground)] m-0 leading-tight tracking-tight truncate">
+          <h1 className="app-topnav-title text-lg md:text-xl font-bold text-[var(--foreground)] m-0 leading-tight tracking-tight truncate" title={dashboardTitle}>
             {dashboardTitle}
           </h1>
 
@@ -157,7 +158,7 @@ export default function TopNav({ title, onMenuClick, hideMobileMenuButton = fals
               aria-expanded={isDropdownOpen}
               aria-haspopup="true"
             >
-              <div className="h-9 w-9 md:h-10 md:w-10 rounded-xl bg-slate-800 flex items-center justify-center text-white font-black text-sm shadow-md border border-white/10 overflow-hidden" aria-hidden="true">
+              <div className="h-9 w-9 md:h-10 md:w-10 rounded-xl bg-slate-800 flex items-center justify-center text-white font-semibold text-sm shadow-md border border-white/10 overflow-hidden" aria-hidden="true">
                 {profile?.avatar_url ? (
                   <img src={profile.avatar_url} alt="" className="w-full h-full object-cover" />
                 ) : initials}
@@ -173,8 +174,8 @@ export default function TopNav({ title, onMenuClick, hideMobileMenuButton = fals
                 aria-label="User account menu"
               >
                 <div className="px-5 py-4 mb-2 border-b border-[var(--border)]">
-                  <p className="text-[10px] font-black text-[var(--muted-foreground)] uppercase tracking-[0.2em] mb-1">{userName}</p>
-                  <p className="text-sm font-bold text-[var(--foreground)] truncate" role="note">{profile?.email}</p>
+                  <p className="text-[10px] font-medium text-[var(--muted-foreground)] uppercase tracking-[0.2em] mb-1">{userName}</p>
+                  <CopyableField value={profile?.email || ""} className="text-sm font-medium text-[var(--foreground)]" />
                 </div>
 
                 <div className="space-y-1 px-2">
@@ -185,28 +186,19 @@ export default function TopNav({ title, onMenuClick, hideMobileMenuButton = fals
                     aria-label="Go to profile settings"
                   >
                     <User size={16} className="text-[var(--muted-foreground)] group-hover:text-emerald-500" aria-hidden="true" />
-                    <span className="text-sm font-bold">Profile Settings</span>
-                  </Link>
-                  <Link 
-                    href={settingsHref} 
-                    className="flex items-center gap-3 px-4 py-3 rounded-xl text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] transition-all group"
-                    role="menuitem"
-                    aria-label="Go to preferences"
-                  >
-                    <Settings size={16} className="text-[var(--muted-foreground)] group-hover:text-emerald-500" aria-hidden="true" />
-                    <span className="text-sm font-bold">Preferences</span>
+                    <span className="text-sm font-medium">Profile Settings</span>
                   </Link>
                 </div>
 
                 <div className="mt-3 pt-3 border-t border-[var(--border)] px-2">
                   <button 
                     onClick={() => signOut()}
-                    className="w-full flex items-center gap-3 px-4 py-3 min-h-[44px] rounded-xl text-rose-500 hover:bg-rose-500/10 transition-all group text-left"
+                    className="w-full flex items-center gap-3 px-4 py-3 min-h-[44px] rounded-xl text-rose-500 hover:bg-rose-500 hover:text-white transition-all group text-left"
                     role="menuitem"
                     aria-label="Sign out of your account"
                   >
-                    <LogOut size={18} className="text-rose-400 group-hover:text-rose-600" aria-hidden="true" />
-                    <span className="text-sm font-black uppercase tracking-widest text-[11px]">Secure Sign Out</span>
+                    <LogOut size={18} className="text-rose-400 group-hover:text-white" aria-hidden="true" />
+                    <span className="text-sm font-semibold uppercase tracking-widest text-[11px]">Secure Sign Out</span>
                   </button>
                 </div>
               </div>

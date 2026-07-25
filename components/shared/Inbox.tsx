@@ -115,7 +115,7 @@ export function Inbox({ role, currentUserId }: InboxProps) {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] space-y-4">
         <div className="loading-spinner h-12 w-12" />
-        <p className="text-slate-500 font-black uppercase tracking-widest text-[10px]">Loading messages...</p>
+        <p className="text-slate-500 font-medium uppercase tracking-widest text-[10px]">Loading messages...</p>
       </div>
     );
   }
@@ -126,32 +126,32 @@ export function Inbox({ role, currentUserId }: InboxProps) {
         <div>
           <div className="flex items-center gap-2 text-emerald-500 mb-2">
             <MessageSquare size={14} />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Direct Messages</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Direct Messages</span>
           </div>
-          <h1 className="text-2xl font-black text-slate-950">Messages</h1>
+          <h1 className="text-2xl font-bold text-slate-950">Messages</h1>
         </div>
 
         <div className="relative w-full xl:w-96">
           <Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input className="input !pl-12 !py-4 !rounded-2xl !bg-white font-black" placeholder={role === "company" ? "Search travellers..." : "Search companies..."} value={search} onChange={e => setSearch(e.target.value)} />
+          <input className="input !pl-12 !py-4 !rounded-2xl !bg-white font-semibold" placeholder={role === "company" ? "Search travellers..." : "Search companies..."} value={search} onChange={e => setSearch(e.target.value)} />
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div className="bg-white border border-slate-200 p-6 rounded-2xl hover:shadow-xl transition-all">
           <MessageSquare size={20} className="text-emerald-500" />
-          <p className="mt-7 text-3xl font-black text-slate-950">{conversations.length}</p>
-          <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Conversations</p>
+          <p className="mt-7 text-3xl font-semibold text-slate-950">{conversations.length}</p>
+          <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500">Conversations</p>
         </div>
         <div className="bg-white border border-slate-200 p-6 rounded-2xl hover:shadow-xl transition-all">
           <Activity size={20} className="text-slate-900" />
-          <p className="mt-7 text-3xl font-black text-slate-950">{unreadCount}</p>
-          <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Active Threads</p>
+          <p className="mt-7 text-3xl font-semibold text-slate-950">{unreadCount}</p>
+          <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500">Active Threads</p>
         </div>
         <div className="bg-white border border-slate-200 p-6 rounded-2xl hover:shadow-xl transition-all">
           <Clock size={20} className="text-amber-500" />
-          <p className="mt-7 text-3xl font-black text-slate-950">{conversations[0]?.last_message_at ? formatRelativeTime(new Date(conversations[0].last_message_at)) : "-"}</p>
-          <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Latest Activity</p>
+          <p className="mt-7 text-3xl font-semibold text-slate-950">{conversations[0]?.last_message_at ? formatRelativeTime(new Date(conversations[0].last_message_at)) : "-"}</p>
+          <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500">Latest Activity</p>
         </div>
       </div>
 
@@ -159,8 +159,8 @@ export function Inbox({ role, currentUserId }: InboxProps) {
         {filtered.length === 0 ? (
           <div className="py-24 text-center">
             <MessageSquare size={42} className="mx-auto text-slate-300 mb-4" />
-            <h2 className="text-xl font-black text-slate-950">No messages yet</h2>
-            <p className="mt-2 text-xs font-bold uppercase tracking-widest text-slate-400">{role === "company" ? "Traveller conversations will appear here." : "Start a chat from a tour booking."}</p>
+            <h2 className="text-xl font-bold text-slate-950">No messages yet</h2>
+            <p className="mt-2 text-xs font-medium uppercase tracking-widest text-slate-400">{role === "company" ? "Traveller conversations will appear here." : "Start a chat from a tour booking."}</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -172,13 +172,13 @@ export function Inbox({ role, currentUserId }: InboxProps) {
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-3 justify-between">
-                    <h3 className="text-base font-black text-slate-950 truncate group-hover:text-emerald-600 transition-colors">{conversation.otherName}</h3>
-                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-1">
+                    <h3 className="text-base font-bold text-slate-950 truncate group-hover:text-emerald-600 transition-colors" title={conversation.otherName}>{conversation.otherName}</h3>
+                    <span className="text-[10px] font-medium uppercase tracking-widest text-slate-400 flex items-center gap-1">
                       <Clock size={11} className="text-emerald-500" />
                       {formatRelativeTime(new Date(conversation.last_message_at))}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm font-bold text-slate-500 truncate">{conversation.last_message || "No messages yet"}</p>
+                  <p className="mt-1 text-sm font-normal text-slate-500 truncate" title={conversation.last_message || "No messages yet"}>{conversation.last_message || "No messages yet"}</p>
                 </div>
 
                 <ChevronRight size={18} className="text-slate-300 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />

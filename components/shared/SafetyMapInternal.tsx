@@ -89,7 +89,7 @@ export default function SafetyMapInternal({
     return (
       <div className="card h-[520px] sm:h-[650px] flex flex-col items-center justify-center bg-slate-900 border-none">
         <div className="loading-spinner h-12 w-12 mb-6" />
-        <p className="text-slate-400 font-black uppercase tracking-widest text-[10px] animate-pulse">
+        <p className="text-slate-400 font-medium uppercase tracking-widest text-[10px] animate-pulse">
           Loading live weather grid...
         </p>
       </div>
@@ -104,13 +104,13 @@ export default function SafetyMapInternal({
             <div className="h-10 w-10 rounded-2xl bg-emerald-500/20 flex items-center justify-center text-emerald-400">
               <Shield size={24} />
             </div>
-            <h3 className="text-2xl font-black text-white m-0 tracking-tight">Safety Network</h3>
+            <h3 className="text-2xl font-bold text-white m-0 tracking-tight">Safety Network</h3>
           </div>
           <p className="text-slate-400 text-xs font-medium leading-relaxed">
             Live scores from OpenWeather data for Northern Pakistan. Select a destination above to focus the map.
           </p>
           {selectedDestination && (
-            <p className="text-[10px] font-black text-emerald-400 uppercase tracking-widest mt-4">
+            <p className="text-[10px] font-semibold text-emerald-400 uppercase tracking-widest mt-4">
               Focus: {selectedDestination.name}
             </p>
           )}
@@ -120,7 +120,7 @@ export default function SafetyMapInternal({
           {zones.length === 0 ? (
             <div className="text-center py-20 px-8 opacity-40">
               <Info className="mx-auto text-slate-500 mb-4" size={48} />
-              <p className="text-sm font-black uppercase tracking-widest">Loading regions...</p>
+              <p className="text-sm font-semibold uppercase tracking-widest">Loading regions...</p>
             </div>
           ) : (
             zones.map((zone) => (
@@ -142,8 +142,8 @@ export default function SafetyMapInternal({
                     {zone.score}% · {zone.status}
                   </span>
                 </div>
-                <h4 className="text-lg font-black text-white mb-1">{zone.area}</h4>
-                <div className="flex items-center gap-2 text-[11px] font-bold text-slate-400 uppercase">
+                <h4 className="text-lg font-bold text-white mb-1">{zone.area}</h4>
+                <div className="flex items-center gap-2 text-[11px] font-semibold text-slate-400 uppercase">
                   <MapPin size={12} />
                   <span>{zone.region}</span>
                 </div>
@@ -190,9 +190,9 @@ export default function SafetyMapInternal({
             >
               <Popup>
                 <div className="p-2 min-w-[180px]">
-                  <h4 className="font-black text-sm">{zone.area}</h4>
+                  <h4 className="font-bold text-sm">{zone.area}</h4>
                   <p className="text-xs mt-1">{zone.description}</p>
-                  <p className="text-xs font-bold text-emerald-600 mt-2">{zone.score}% · live weather</p>
+                  <p className="text-xs font-semibold text-emerald-600 mt-2">{zone.score}% · live weather</p>
                 </div>
               </Popup>
             </Marker>
@@ -200,7 +200,7 @@ export default function SafetyMapInternal({
         </MapContainer>
 
         <div className="absolute bottom-4 right-4 sm:bottom-8 sm:right-8 glass-dark p-4 sm:p-6 rounded-[20px] sm:rounded-[24px] z-[1000] space-y-3 min-w-[160px] sm:min-w-[200px]">
-          <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Live weather scores</p>
+          <p className="text-[10px] font-medium text-slate-500 uppercase tracking-widest">Live weather scores</p>
           <div className="flex items-center gap-3">
             <div className="h-2 w-2 rounded-full bg-emerald-500" />
             <span className="text-[11px] text-slate-300">85+ Safe</span>
@@ -224,7 +224,7 @@ export default function SafetyMapInternal({
               <X size={20} />
             </button>
             <AlertTriangle size={40} className="text-rose-500 mx-auto mb-4" />
-            <h2 className="text-2xl font-black text-white mb-2">Report Incident</h2>
+            <h2 className="text-2xl font-bold text-white mb-2">Report Incident</h2>
             <p className="text-slate-400 text-sm mb-6">
               Community hazard reports will be reviewed by Smart Tour operators.
             </p>

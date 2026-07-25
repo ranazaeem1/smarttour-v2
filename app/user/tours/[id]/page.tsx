@@ -16,8 +16,8 @@ function StatCard({ label, value, icon: Icon, tone }: { label: string; value: Re
       <div className={`w-11 h-11 rounded-2xl flex items-center justify-center ${tone}`}>
         <Icon size={20} />
       </div>
-      <p className="mt-7 text-3xl font-black text-slate-950">{value}</p>
-      <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">{label}</p>
+      <p className="mt-7 text-3xl font-semibold text-slate-950">{value}</p>
+      <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500">{label}</p>
     </div>
   );
 }
@@ -53,7 +53,7 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] space-y-4 animate-fade">
         <div className="loading-spinner h-12 w-12" />
-        <p className="text-slate-500 font-black uppercase tracking-widest text-[10px]">Loading tour...</p>
+        <p className="text-slate-500 font-medium uppercase tracking-widest text-[10px]">Loading tour...</p>
       </div>
     );
   }
@@ -65,8 +65,8 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
           <AlertCircle size={48} />
         </div>
         <div>
-          <h2 className="text-3xl font-black text-slate-950 tracking-tight mb-2">Tour Not Found</h2>
-          <p className="text-slate-500 font-bold">The journey you are looking for has been moved or archived.</p>
+          <h2 className="text-3xl font-bold text-slate-950 tracking-tight mb-2">Tour Not Found</h2>
+          <p className="text-slate-500 font-normal">The journey you are looking for has been moved or archived.</p>
         </div>
         <Link href="/user/tours" className="btn btn-secondary !rounded-2xl !px-8 !py-4 flex items-center gap-2">
           <ArrowLeft size={18} /> Back to Tours
@@ -147,17 +147,17 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
     <div className="animate-fade space-y-8 pb-20">
       <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-5">
         <div>
-          <Link href="/user/tours" className="group flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 hover:text-emerald-500 transition-colors mb-4">
+          <Link href="/user/tours" className="group flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500 hover:text-emerald-500 transition-colors mb-4">
             <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
             Back to Tours
           </Link>
           <div className="flex items-center gap-2 text-emerald-500 mb-2">
             <Mountain size={14} />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">{tour.category || "Adventure"}</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">{tour.category || "Adventure"}</span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-black text-slate-950">{tour.title}</h1>
+          <h1 className="text-2xl md:text-3xl font-bold text-slate-950">{tour.title}</h1>
         </div>
-        <span className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-emerald-600 text-[10px] font-black uppercase tracking-widest">
+        <span className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-emerald-600 text-[10px] font-semibold uppercase tracking-widest">
           {tour.difficulty || "Moderate"} Difficulty
         </span>
       </div>
@@ -167,11 +167,11 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
           <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4 flex items-center gap-3">
             <MapPin size={18} className="text-emerald-500" />
-            <span className="text-sm font-black text-slate-800">{tour.destination}</span>
+            <span className="text-sm font-semibold text-slate-800">{tour.destination}</span>
           </div>
           <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4 flex items-center gap-3">
             <Clock size={18} className="text-emerald-500" />
-            <span className="text-sm font-black text-slate-800">{tour.duration} Days</span>
+            <span className="text-sm font-semibold text-slate-800">{tour.duration} Days</span>
           </div>
         </div>
       </section>
@@ -188,9 +188,9 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
           <section className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
             <div className="flex items-center gap-2 mb-5">
               <Mountain size={18} className="text-slate-900" />
-              <h2 className="text-xl font-black text-slate-950">Tour Overview</h2>
+              <h2 className="text-xl font-bold text-slate-950">Tour Overview</h2>
             </div>
-            <p className="text-sm md:text-base font-bold leading-relaxed text-slate-600">
+            <p className="text-sm md:text-base font-semibold leading-relaxed text-slate-600">
               Join {getCompany(tour)} for a {tour.duration}-day journey through {tour.destination}. This package is designed for a {tour.difficulty?.toLowerCase() || "moderate"} travel style with guided logistics, local experiences, and safety-first planning.
             </p>
 
@@ -198,7 +198,7 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
               {(tour.highlights || ["Panoramic Alpine Views", "Professional Guides", "Authentic Local Cuisine", "Cultural Heritage Sites"]).map((highlight: string) => (
                 <div key={highlight} className="flex items-center gap-3 rounded-2xl bg-slate-50 border border-slate-100 p-4">
                   <CheckCircle2 size={17} className="text-emerald-500" />
-                  <span className="text-sm font-black text-slate-800">{highlight}</span>
+                  <span className="text-sm font-semibold text-slate-800">{highlight}</span>
                 </div>
               ))}
             </div>
@@ -209,8 +209,8 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
           <section className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm xl:sticky xl:top-28">
             <div className="flex justify-between items-start mb-6">
               <div>
-                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Per Person</p>
-                <h3 className="text-3xl font-black text-emerald-600">{formatPKR(tour.price)}</h3>
+                <p className="text-[10px] font-medium text-slate-400 uppercase tracking-widest">Per Person</p>
+                <h3 className="text-3xl font-bold text-emerald-600">{formatPKR(tour.price)}</h3>
               </div>
               <div className="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-500 border border-emerald-100">
                 <Wallet size={24} />
@@ -219,16 +219,16 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
 
             <div className="space-y-5">
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><Calendar size={13} /> Date</label>
-                <input className="input !rounded-2xl !bg-white font-black" type="date" min={minBookingDate} value={bookingDate} onChange={event => setBookingDate(event.target.value)} />
+                <label className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><Calendar size={13} /> Date</label>
+                <input className="input !rounded-2xl !bg-white font-semibold" type="date" min={minBookingDate} value={bookingDate} onChange={event => setBookingDate(event.target.value)} />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><Users size={13} /> Group Size</label>
-                <input className="input !rounded-2xl !bg-white font-black" type="number" min={1} max={getGroup(tour)} value={bookingGroup} onChange={event => { const v = Number(event.target.value); setBookingGroup(v); resizeBookingCnics(v); }} />
+                <label className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><Users size={13} /> Group Size</label>
+                <input className="input !rounded-2xl !bg-white font-semibold" type="number" min={1} max={getGroup(tour)} value={bookingGroup} onChange={event => { const v = Number(event.target.value); setBookingGroup(v); resizeBookingCnics(v); }} />
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><ShieldCheck size={13} /> CNICs (13 digits each)</label>
+                <label className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><ShieldCheck size={13} /> CNICs (13 digits each)</label>
                 <div className="space-y-2">
                   {bookingCnics.map((cnic, idx) => (
                     <input
@@ -245,40 +245,40 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
                         });
                       }}
                       placeholder={`Traveler ${idx + 1} CNIC`}
-                      className="input !rounded-2xl !bg-white font-black"
+                      className="input !rounded-2xl !bg-white font-semibold"
                     />
                   ))}
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><Phone size={13} /> Contact Phone</label>
-                <input className="input !rounded-2xl !bg-white font-black" inputMode="numeric" value={bookingPhone} onChange={event => setBookingPhone(onlyDigits(event.target.value, 15))} placeholder="03XXXXXXXXX" />
+                <label className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><Phone size={13} /> Contact Phone</label>
+                <input className="input !rounded-2xl !bg-white font-semibold" inputMode="numeric" value={bookingPhone} onChange={event => setBookingPhone(onlyDigits(event.target.value, 15))} placeholder="03XXXXXXXXX" />
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><Info size={13} /> Notes</label>
-                <textarea className="input !rounded-2xl !bg-white font-black min-h-[100px]" placeholder="Special requests..." value={bookingNotes} onChange={event => setBookingNotes(event.target.value)} />
+                <label className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><Info size={13} /> Notes</label>
+                <textarea className="input !rounded-2xl !bg-white font-semibold min-h-[100px]" placeholder="Special requests..." value={bookingNotes} onChange={event => setBookingNotes(event.target.value)} />
               </div>
 
               <div className="rounded-3xl bg-slate-950 p-5 flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Total</p>
-                  <p className="text-3xl font-black text-emerald-400">{formatPKR(tour.price * bookingGroup)}</p>
+                  <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400">Total</p>
+                  <p className="text-3xl font-semibold text-emerald-400">{formatPKR(tour.price * bookingGroup)}</p>
                 </div>
                 <Wallet size={28} className="text-white" />
               </div>
 
               <button className="btn btn-emerald w-full !py-5 !rounded-3xl flex items-center justify-center gap-2" disabled={bookingLoading} onClick={handleBooking}>
                 {bookingLoading ? <div className="loading-spinner w-5 h-5 border-white" /> : <Sparkles size={18} />}
-                <span className="text-xs font-black uppercase tracking-widest">{bookingLoading ? "Booking..." : "Confirm Tour"}</span>
+                <span className="text-xs font-semibold uppercase tracking-widest">{bookingLoading ? "Booking..." : "Confirm Tour"}</span>
               </button>
             </div>
           </section>
 
           <section className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Managed By</p>
-            <p className="mt-2 text-base font-black text-slate-950">{getCompany(tour)}</p>
+            <p className="text-[10px] font-medium text-slate-400 uppercase tracking-widest">Managed By</p>
+            <p className="mt-2 text-base font-semibold text-slate-950">{getCompany(tour)}</p>
           </section>
         </aside>
       </div>

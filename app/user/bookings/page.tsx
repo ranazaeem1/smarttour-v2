@@ -10,6 +10,7 @@ import { StartChatButton } from "@/components/shared/StartChatButton";
 import { ReviewModal } from "@/components/user/ReviewModal";
 import { getTourImage } from "@/lib/tourImages";
 import { AlertCircle, Calendar, CheckCircle2, Clock, Compass, CreditCard, MapPin, Search, Star, Users, Wallet } from "lucide-react";
+import CopyableField from "@/components/shared/CopyableField";
 
 interface Booking {
   id: string;
@@ -37,8 +38,8 @@ function StatCard({ label, value, icon: Icon, tone }: { label: string; value: Re
         <Icon size={20} />
       </div>
       <span className={`absolute top-5 right-5 h-2 w-2 rounded-full ${tone.includes("emerald") ? "bg-emerald-500" : tone.includes("amber") ? "bg-amber-500" : tone.includes("rose") ? "bg-rose-500" : "bg-slate-900"}`} />
-      <p className="mt-7 text-3xl font-black text-slate-950">{value}</p>
-      <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">{label}</p>
+      <p className="mt-7 text-3xl font-semibold text-slate-950">{value}</p>
+      <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500">{label}</p>
     </div>
   );
 }
@@ -47,8 +48,8 @@ function InfoTile({ icon: Icon, label, value }: { icon: any; label: string; valu
   return (
     <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4 min-w-0">
       <Icon size={15} className="text-emerald-500 mb-3" />
-      <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">{label}</p>
-      <p className="mt-1 text-sm font-black text-slate-800 truncate">{value}</p>
+      <p className="text-[9px] font-medium uppercase tracking-widest text-slate-400">{label}</p>
+      <p className="mt-1 text-sm font-semibold text-slate-800 truncate" title={typeof value === "string" ? value : undefined}>{value}</p>
     </div>
   );
 }
@@ -105,7 +106,7 @@ export default function BookingsPage() {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] space-y-4 animate-fade">
         <div className="loading-spinner h-12 w-12" />
-        <p className="text-slate-500 font-black uppercase tracking-widest text-[10px]">Loading bookings...</p>
+        <p className="text-slate-500 font-medium uppercase tracking-widest text-[10px]">Loading bookings...</p>
       </div>
     );
   }
@@ -116,14 +117,14 @@ export default function BookingsPage() {
         <div>
           <div className="flex items-center gap-2 text-emerald-500 mb-2">
             <Calendar size={14} />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Adventure Archive</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Adventure Archive</span>
           </div>
-          <h1 className="text-2xl font-black text-slate-950">My Bookings</h1>
+          <h1 className="text-2xl font-bold text-slate-950">My Bookings</h1>
         </div>
 
         <div className="relative w-full xl:w-96">
           <Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input className="input !pl-12 !py-4 !rounded-2xl !bg-white font-black" placeholder="Search tour, destination, ID..." value={search} onChange={e => setSearch(e.target.value)} />
+          <input className="input !pl-12 !py-4 !rounded-2xl !bg-white font-semibold" placeholder="Search tour, destination, ID..." value={search} onChange={e => setSearch(e.target.value)} />
         </div>
       </div>
 
@@ -137,7 +138,7 @@ export default function BookingsPage() {
       <section className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
         <div className="flex w-full overflow-x-auto bg-slate-100 p-1.5 rounded-2xl border border-slate-200 mb-6">
           {["all", "confirmed", "pending", "completed", "cancelled"].map(item => (
-            <button key={item} onClick={() => setFilter(item)} className={`px-6 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${filter === item ? "bg-slate-950 text-white shadow-lg" : "text-slate-500 hover:text-slate-950"}`}>
+            <button key={item} onClick={() => setFilter(item)} className={`px-6 py-3 rounded-xl text-[10px] font-semibold uppercase tracking-widest transition-all ${filter === item ? "bg-slate-950 text-white shadow-lg" : "text-slate-500 hover:text-slate-950"}`}>
               {item}
             </button>
           ))}
@@ -146,8 +147,8 @@ export default function BookingsPage() {
         {filtered.length === 0 ? (
           <div className="py-24 text-center">
             <Compass size={42} className="mx-auto text-slate-300 mb-4" />
-            <h2 className="text-xl font-black text-slate-950">No bookings found</h2>
-            <p className="mt-2 text-xs font-bold uppercase tracking-widest text-slate-400">Your trips will appear here after booking.</p>
+            <h2 className="text-xl font-bold text-slate-950">No bookings found</h2>
+            <p className="mt-2 text-xs font-medium uppercase tracking-widest text-slate-400">Your trips will appear here after booking.</p>
             <Link href="/user/tours" className="mt-8 inline-flex btn btn-emerald !rounded-2xl !py-4 !px-7">Browse Tours</Link>
           </div>
         ) : (
@@ -159,11 +160,14 @@ export default function BookingsPage() {
 
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-3 mb-4">
-                      <span className={`px-3 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest border ${statusClass(booking.status)}`}>{booking.status}</span>
-                      <span className="px-3 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest bg-slate-100 text-slate-500 border border-slate-200">#{booking.id.slice(0, 8)}</span>
+                      <span className={`px-3 py-1.5 rounded-xl text-[9px] font-semibold uppercase tracking-widest border ${statusClass(booking.status)}`}>{booking.status}</span>
+                      <span className="px-3 py-1.5 rounded-xl text-[9px] font-normal uppercase tracking-widest bg-slate-100 text-slate-500 border border-slate-200 inline-flex items-center gap-1">
+                        <span>ID:</span>
+                        <CopyableField value={booking.id} displayValue={`#${booking.id.slice(0, 8)}`} className="text-[9px] font-normal uppercase tracking-widest text-slate-500" />
+                      </span>
                     </div>
-                    <h3 className="text-xl font-black text-slate-950 truncate">{booking.tours?.title || "Tour package"}</h3>
-                    <p className="mt-1 text-xs font-bold text-slate-500">
+                    <h3 className="text-xl font-bold text-slate-950 truncate" title={booking.tours?.title || "Tour package"}>{booking.tours?.title || "Tour package"}</h3>
+                    <p className="mt-1 text-xs font-normal text-slate-500">
                       by <span className="text-emerald-600">{getCompanyName(booking)}</span>
                     </p>
 
@@ -177,8 +181,8 @@ export default function BookingsPage() {
 
                   <div className="flex lg:flex-col gap-3 justify-between lg:justify-center lg:items-end">
                     <div className="text-left lg:text-right">
-                      <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Total</p>
-                      <p className="text-2xl font-black text-emerald-600">{formatPKR(booking.total_price)}</p>
+                      <p className="text-[9px] font-medium uppercase tracking-widest text-slate-400">Total</p>
+                      <p className="text-2xl font-semibold text-emerald-600">{formatPKR(booking.total_price)}</p>
                     </div>
                     <div className="flex flex-wrap justify-end gap-2">
                       {profile && (booking.company_id || booking.tours?.company_id) && (

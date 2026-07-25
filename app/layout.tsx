@@ -13,6 +13,15 @@ import type { Metadata, Viewport } from "next";
 import "../styles/globals.css";
 import { AuthProvider } from "@/components/AuthProvider";
 
+import { Inter } from "next/font/google";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+  fallback: ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica", "Arial", "sans-serif"],
+});
+
 // ==========================================
 // Constants & Configurations
 // ==========================================
@@ -125,7 +134,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="apple-touch-icon" href="/icon-192.svg" />
       </head>
       {/* Suppress hydration warning to allow client-side extensions (e.g., Grammarly) */}
-      <body suppressHydrationWarning={true} className="antialiased min-h-screen">
+      <body suppressHydrationWarning={true} className={`${inter.className} antialiased min-h-screen`}>
         {/* AuthProvider wraps the app to provide authentication context to all child routes */}
         <AuthProvider>
           {children}

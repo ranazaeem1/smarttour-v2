@@ -30,8 +30,8 @@ function StatCard({ label, value, icon: Icon, tone }: { label: string; value: Re
         <Icon size={20} />
       </div>
       <span className={`absolute top-5 right-5 h-2 w-2 rounded-full ${tone.includes("emerald") ? "bg-emerald-500" : tone.includes("amber") ? "bg-amber-500" : tone.includes("rose") ? "bg-rose-500" : "bg-slate-900"}`} />
-      <p className="mt-7 text-3xl font-black text-slate-950">{value}</p>
-      <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">{label}</p>
+      <p className="mt-7 text-3xl font-semibold text-slate-950">{value}</p>
+      <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500">{label}</p>
     </div>
   );
 }
@@ -112,7 +112,7 @@ export default function BudgetTracker() {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] space-y-4">
         <div className="loading-spinner h-12 w-12" />
-        <p className="text-slate-500 font-black uppercase tracking-widest text-[10px]">Loading budget...</p>
+        <p className="text-slate-500 font-medium uppercase tracking-widest text-[10px]">Loading budget...</p>
       </div>
     );
   }
@@ -123,22 +123,22 @@ export default function BudgetTracker() {
         <div>
           <div className="flex items-center gap-2 text-emerald-500 mb-2">
             <Wallet size={14} />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Financial Analysis</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Financial Analysis</span>
           </div>
-          <h1 className="text-2xl font-black text-slate-950">Budget Tracker</h1>
+          <h1 className="text-2xl font-bold text-slate-950">Budget Tracker</h1>
         </div>
 
         <div className="flex flex-col md:flex-row gap-3 w-full xl:w-auto">
           <div className="flex items-center gap-3 bg-white border border-slate-200 rounded-2xl px-5 py-3 shadow-sm">
             <Wallet size={18} className="text-emerald-500" />
             <div>
-              <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Total Budget</p>
-              <input type="number" value={totalBudget} onChange={event => handleUpdateBudget(Number(event.target.value))} className="bg-transparent border-none text-slate-950 font-black text-lg focus:outline-none w-32 p-0 h-auto" />
+              <p className="text-[9px] font-medium uppercase tracking-widest text-slate-400">Total Budget</p>
+              <input type="number" value={totalBudget} onChange={event => handleUpdateBudget(Number(event.target.value))} className="bg-transparent border-none text-slate-950 font-semibold text-lg focus:outline-none w-32 p-0 h-auto" />
             </div>
           </div>
           <button className="btn btn-emerald !rounded-2xl !py-4 !px-6 flex items-center justify-center gap-2" onClick={() => { setNewExpense({ category: "Food", amount: "", description: "" }); setEditingExpenseId(null); setShowAddForm(true); }}>
             <Plus size={18} />
-            <span className="text-xs font-black uppercase tracking-widest">Add Expense</span>
+            <span className="text-xs font-semibold uppercase tracking-widest">Add Expense</span>
           </button>
         </div>
       </div>
@@ -153,12 +153,12 @@ export default function BudgetTracker() {
       <section className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
         <div className="flex items-center justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-xl font-black text-slate-950">Budget Usage</h2>
-            <p className="text-xs font-bold text-slate-500">{spentPercent.toFixed(1)}% of budget utilized</p>
+            <h2 className="text-xl font-bold text-slate-950">Budget Usage</h2>
+            <p className="text-xs font-normal text-slate-500">{spentPercent.toFixed(1)}% of budget utilized</p>
           </div>
           <div className="flex items-center gap-2 rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-emerald-700">
             <BrainCircuit size={16} />
-            <span className="text-[10px] font-black uppercase tracking-widest">{insight}</span>
+            <span className="text-[10px] font-semibold uppercase tracking-widest">{insight}</span>
           </div>
         </div>
         <div className="h-3 overflow-hidden rounded-md bg-slate-100">
@@ -170,13 +170,13 @@ export default function BudgetTracker() {
         <section className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
           <div className="flex items-center gap-2 mb-5">
             <Calendar size={18} className="text-emerald-500" />
-            <h2 className="text-xl font-black text-slate-950">Transaction Log</h2>
+            <h2 className="text-xl font-bold text-slate-950">Transaction Log</h2>
           </div>
           {expenses.length === 0 ? (
             <div className="py-20 text-center">
               <Box size={42} className="mx-auto text-slate-300 mb-4" />
-              <h3 className="text-xl font-black text-slate-950">No expenses yet</h3>
-              <p className="mt-2 text-xs font-bold uppercase tracking-widest text-slate-400">Add your first travel expense.</p>
+              <h3 className="text-xl font-bold text-slate-950">No expenses yet</h3>
+              <p className="mt-2 text-xs font-medium uppercase tracking-widest text-slate-400">Add your first travel expense.</p>
             </div>
           ) : (
             <div className="space-y-3 max-h-[520px] overflow-y-auto pr-1">
@@ -189,11 +189,11 @@ export default function BudgetTracker() {
                         {cat?.icon}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-black text-slate-950 truncate">{expense.description || expense.category}</p>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mt-1">{expense.category} | {new Date(expense.date).toLocaleDateString()}</p>
+                        <p className="text-sm font-semibold text-slate-950 truncate" title={expense.description || expense.category}>{expense.description || expense.category}</p>
+                        <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400 mt-1">{expense.category} | {new Date(expense.date).toLocaleDateString()}</p>
                       </div>
                       <div className="text-right">
-                        <p className="text-lg font-black text-slate-950">{formatPKR(expense.amount)}</p>
+                        <p className="text-lg font-semibold text-slate-950">{formatPKR(expense.amount)}</p>
                         <div className="mt-2 flex justify-end gap-2">
                           <button onClick={() => handleEditClick(expense)} className="h-9 w-9 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-950 hover:text-white transition-all" aria-label="Edit expense"><Edit2 size={15} className="mx-auto" /></button>
                           <button onClick={() => handleDelete(expense.id)} className="h-9 w-9 rounded-xl bg-rose-50 text-rose-500 border border-rose-200 hover:bg-rose-500 hover:text-white transition-all" aria-label="Delete expense"><Trash2 size={15} className="mx-auto" /></button>
@@ -210,17 +210,17 @@ export default function BudgetTracker() {
         <section className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
           <div className="flex items-center gap-2 mb-5">
             <PieChart size={18} className="text-emerald-500" />
-            <h2 className="text-xl font-black text-slate-950">Category Breakdown</h2>
+            <h2 className="text-xl font-bold text-slate-950">Category Breakdown</h2>
           </div>
           {categoryStats.length === 0 ? (
-            <div className="py-20 text-center text-xs font-black uppercase tracking-widest text-slate-400">Add expenses to unlock visualization.</div>
+            <div className="py-20 text-center text-xs font-medium uppercase tracking-widest text-slate-400">Add expenses to unlock visualization.</div>
           ) : (
             <div className="space-y-6">
               {categoryStats.map(category => (
                 <div key={category.name}>
                   <div className="flex justify-between items-end mb-2">
-                    <span className="text-xs font-black uppercase tracking-widest text-slate-600">{category.name}</span>
-                    <span className="text-sm font-black text-slate-950">{formatPKR(category.amount)}</span>
+                    <span className="text-xs font-medium uppercase tracking-widest text-slate-600">{category.name}</span>
+                    <span className="text-sm font-semibold text-slate-950">{formatPKR(category.amount)}</span>
                   </div>
                   <div className="h-3 overflow-hidden rounded-md bg-slate-100">
                     <div className="h-full rounded-md transition-all duration-700" style={{ width: `${(category.amount / totalSpent) * 100}%`, backgroundColor: category.color }} />
@@ -236,15 +236,15 @@ export default function BudgetTracker() {
         <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 animate-fade" onClick={() => setShowAddForm(false)}>
           <div className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-2xl w-full max-w-[520px]" onClick={event => event.stopPropagation()}>
             <div className="flex items-start justify-between gap-4 mb-6">
-              <h2 className="text-2xl font-black text-slate-950">{editingExpenseId ? "Edit Expense" : "New Expense"}</h2>
+              <h2 className="text-2xl font-bold text-slate-950">{editingExpenseId ? "Edit Expense" : "New Expense"}</h2>
               <button className="h-10 w-10 rounded-2xl hover:bg-slate-100 text-slate-400" onClick={() => setShowAddForm(false)} aria-label="Close expense form"><X size={20} className="mx-auto" /></button>
             </div>
             <form onSubmit={handleAddOrEditExpense} className="space-y-5">
-              <select className="input !rounded-2xl !bg-white font-black" value={newExpense.category} onChange={event => setNewExpense({ ...newExpense, category: event.target.value })}>
+              <select className="input !rounded-2xl !bg-white font-semibold" value={newExpense.category} onChange={event => setNewExpense({ ...newExpense, category: event.target.value })}>
                 {CATEGORIES.map(category => <option key={category.name} value={category.name}>{category.name}</option>)}
               </select>
-              <input className="input !rounded-2xl !bg-white font-black" type="number" placeholder="Amount (PKR)" required value={newExpense.amount} onChange={event => setNewExpense({ ...newExpense, amount: event.target.value })} />
-              <input className="input !rounded-2xl !bg-white font-black" placeholder="Description" value={newExpense.description} onChange={event => setNewExpense({ ...newExpense, description: event.target.value })} />
+              <input className="input !rounded-2xl !bg-white font-semibold" type="number" placeholder="Amount (PKR)" required value={newExpense.amount} onChange={event => setNewExpense({ ...newExpense, amount: event.target.value })} />
+              <input className="input !rounded-2xl !bg-white font-semibold" placeholder="Description" value={newExpense.description} onChange={event => setNewExpense({ ...newExpense, description: event.target.value })} />
               <div className="flex gap-3 pt-2">
                 <button type="button" className="btn btn-secondary flex-1 !rounded-2xl !py-4" onClick={() => setShowAddForm(false)}>Dismiss</button>
                 <button type="submit" className="btn btn-emerald flex-1 !rounded-2xl !py-4">{editingExpenseId ? "Update" : "Log"}</button>
