@@ -188,17 +188,21 @@ export default function BookingsPage() {
                       {profile && (booking.company_id || booking.tours?.company_id) && (
                         <StartChatButton bookingId={booking.id} userId={profile.id} companyId={booking.company_id || booking.tours?.company_id || ""} otherPartyName={getCompanyName(booking)} currentRole="user" />
                       )}
-                      {(booking.status === "completed" || booking.status === "confirmed") && (
-                        <button onClick={() => setReviewBooking({ id: booking.id, tourId: booking.tour_id })} className="btn btn-secondary !px-5 !py-3 !rounded-2xl flex items-center gap-2">
-                          <Star size={16} /> Rate
+                      <div className="flex flex-col items-stretch gap-2">
+                        {booking.status === "pending" && (
+                          <CancelBookingButton
+                            bookingId={booking.id}
+                            onCancelled={() => setBookings(prev => prev.map(item => (item.id === booking.id ? { ...item, status: "cancelled" } : item)))}
+                          />
+                        )}
+                        <button
+                          onClick={() => setReviewBooking({ id: booking.id, tourId: booking.tour_id })}
+                          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-3 text-[10px] font-semibold uppercase tracking-widest text-amber-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-amber-400 hover:bg-amber-100 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-amber-400/40"
+                          aria-label={`Review ${booking.tours?.title || "booking"}`}
+                        >
+                          <Star size={16} className="fill-amber-100 text-amber-500" /> Review
                         </button>
-                      )}
-                      {booking.status === "pending" && (
-                        <CancelBookingButton
-                          bookingId={booking.id}
-                          onCancelled={() => setBookings(prev => prev.map(item => (item.id === booking.id ? { ...item, status: "cancelled" } : item)))}
-                        />
-                      )}
+                      </div>
                     </div>
                   </div>
                 </div>

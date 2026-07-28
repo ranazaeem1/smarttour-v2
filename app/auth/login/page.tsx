@@ -60,6 +60,14 @@ function AuthForm() {
       }
 
       if (mode === "register") {
+        if (!/^[0-9]{11}$/.test(form.phone)) {
+          throw new Error("Phone number must be exactly 11 digits.");
+        }
+
+        if (!/^[0-9]{11}$/.test(form.emergencyPhone)) {
+          throw new Error("Emergency phone number must be exactly 11 digits.");
+        }
+
         const { data, error: signUpError } = await supabase.auth.signUp({
           email: form.email,
           password: form.password,
@@ -258,11 +266,13 @@ function AuthForm() {
                   className={inputClass}
                   type="tel"
                   inputMode="numeric"
-                  pattern="[0-9]{9,15}"
-                  maxLength={15}
+                  pattern="[0-9]{11}"
+                  maxLength={11}
                   placeholder="03XXXXXXXXX"
+                  required
+                  title="Phone number must be exactly 11 digits."
                   value={form.phone}
-                  onChange={e => setForm(p => ({ ...p, phone: onlyDigits(e.target.value) }))}
+                  onChange={e => setForm(p => ({ ...p, phone: onlyDigits(e.target.value, 11) }))}
                 />
               </div>
             )}
@@ -276,12 +286,13 @@ function AuthForm() {
                   className={inputClass}
                   type="tel"
                   inputMode="numeric"
-                  pattern="[0-9]{9,15}"
-                  maxLength={15}
+                  pattern="[0-9]{11}"
+                  maxLength={11}
                   placeholder="Emergency contact e.g. 03XXXXXXXXX"
                   required
+                  title="Emergency phone number must be exactly 11 digits."
                   value={form.emergencyPhone}
-                  onChange={e => setForm(p => ({ ...p, emergencyPhone: onlyDigits(e.target.value) }))}
+                  onChange={e => setForm(p => ({ ...p, emergencyPhone: onlyDigits(e.target.value, 11) }))}
                 />
                 <p className="auth-muted text-xs font-semibold ml-4">SOS alerts will use this number for emergency signal sharing.</p>
               </div>

@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/components/AuthProvider";
-import { deleteReview, fetchReviews } from "@/lib/db";
-import { Calendar, Edit3, MapPin, MessageSquare, Quote, Sparkles, Star, ThumbsUp, Trash2 } from "lucide-react";
+import { deleteReview, fetchReviews, updateReview } from "@/lib/db";
+import { Calendar, Check, Edit3, MapPin, MessageSquare, Quote, Sparkles, Star, ThumbsUp, Trash2, X } from "lucide-react";
 import CopyableField from "@/components/shared/CopyableField";
 
 interface Review {
@@ -42,6 +42,10 @@ export default function UserReviewsPage() {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editRating, setEditRating] = useState(5);
+  const [editComment, setEditComment] = useState("");
+  const [savingEdit, setSavingEdit] = useState(false);
 
   useEffect(() => {
     async function load() {
@@ -65,6 +69,24 @@ export default function UserReviewsPage() {
     const ok = await deleteReview(id, profile.id);
     if (ok) setReviews(prev => prev.filter(review => review.id !== id));
     setDeleting(null);
+  };
+
+  const startEditing = (review: Review) => {
+    setEditingId(review.id);
+    setEditRating(review.rating);
+    setEditComment(review.comment);
+  };
+
+  const handleUpdate = async (id: string) => {
+    if (!profile || !editComment.trim()) return;
+    setSavingEdit(true);
+    const sentiment = editRating >= 4 ? "positive" : editRating <= 2 ? "negative" : "neutral";
+    const updated = await updateReview(id, profile.id, { rating: editRating, comment: editComment.trim(), sentiment });
+    if (updated) {
+      setReviews(prev => prev.map(review => review.id === id ? { ...review, rating: updated.rating, comment: updated.comment, sentiment: updated.sentiment } : review));
+      setEditingId(null);
+    }
+    setSavingEdit(false);
   };
 
   const helpful = reviews.reduce((sum, review) => sum + (review.helpful_count || 0), 0);
@@ -107,7 +129,7 @@ export default function UserReviewsPage() {
         ) : (
           <div className="space-y-4">
             {reviews.map(review => (
-              <article key={review.id} className="rounded-3xl border border-slate-200 bg-white p-6 hover:shadow-xl transition-all">
+              <article key={review.id} className="rounded-3xl border border-slate-200 bg-white p-5 hover:shadow-xl transition-all">
                 <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-3 mb-3">
@@ -130,9 +152,25 @@ export default function UserReviewsPage() {
                   </div>
                 </div>
 
-                <div className="mt-6 rounded-2xl bg-slate-50 border border-slate-100 p-5">
-                  <Quote size={20} className="text-emerald-500 mb-3" />
-                  <p className="text-sm font-semibold leading-relaxed text-slate-700">{review.comment}</p>
+                <div className="mt-5 rounded-2xl bg-slate-50 border border-slate-100 p-4">
+                  {editingId === review.id ? (
+                    <div className="space-y-3">
+                      <div className="flex gap-1">
+                        {[1, 2, 3, 4, 5].map(rating => (
+                          <button key={rating} type="button" onClick={() => setEditRating(rating)} className="p-1 text-amber-400" aria-label={`${rating} star rating`}>
+                            <Star size={18} className={rating <= editRating ? "fill-current" : "text-slate-300"} />
+                          </button>
+                        ))}
+                      </div>
+                      <textarea value={editComment} onChange={event => setEditComment(event.target.value)} rows={3} className="input w-full !rounded-xl !bg-white text-sm" aria-label="Review comment" />
+                      <div className="flex justify-end gap-2">
+                        <button type="button" onClick={() => setEditingId(null)} className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition-colors hover:border-rose-400 hover:bg-rose-50 hover:text-rose-600" aria-label="Cancel editing" title="Cancel"><X size={17} strokeWidth={2.25} /></button>
+                        <button type="button" onClick={() => handleUpdate(review.id)} disabled={savingEdit || !editComment.trim()} className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500 bg-emerald-500 text-white transition-colors hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-60" aria-label="Save review changes" title="Save">{savingEdit ? <span className="loading-spinner h-4 w-4 border-white" /> : <Check size={17} strokeWidth={2.5} />}</button>
+                      </div>
+                    </div>
+                  ) : (
+                    <><Quote size={18} className="text-emerald-500 mb-2" /><p className="text-sm font-semibold leading-relaxed text-slate-700">{review.comment}</p></>
+                  )}
                 </div>
 
                 <div className="mt-5 flex flex-col md:flex-row justify-between gap-4 md:items-center">
@@ -141,11 +179,22 @@ export default function UserReviewsPage() {
                     <CopyableField value={review.id} className="text-[10px] font-normal uppercase tracking-widest text-slate-400" />
                   </span>
                   <div className="flex gap-2">
-                    <button className="btn btn-secondary !px-5 !py-3 !rounded-2xl flex items-center gap-2" onClick={() => alert("Review editing is temporarily unavailable.")}>
-                      <Edit3 size={15} /> Modify
+                    <button
+                      className="h-9 w-9 rounded-xl border border-slate-200 text-slate-600 flex items-center justify-center transition-all hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-600"
+                      onClick={() => startEditing(review)}
+                      aria-label="Modify review"
+                      title="Modify review"
+                    >
+                      <Edit3 size={16} />
                     </button>
-                    <button className="btn btn-rose !px-5 !py-3 !rounded-2xl flex items-center gap-2" onClick={() => handleDelete(review.id)} disabled={deleting === review.id}>
-                      <Trash2 size={15} /> {deleting === review.id ? "Deleting..." : "Delete"}
+                    <button
+                      className="h-9 w-9 rounded-xl border border-slate-200 text-slate-600 flex items-center justify-center transition-all hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-600 disabled:cursor-not-allowed disabled:opacity-60"
+                      onClick={() => handleDelete(review.id)}
+                      disabled={deleting === review.id}
+                      aria-label="Delete review"
+                      title="Delete review"
+                    >
+                      {deleting === review.id ? <span className="loading-spinner h-4 w-4" /> : <Trash2 size={16} />}
                     </button>
                   </div>
                 </div>

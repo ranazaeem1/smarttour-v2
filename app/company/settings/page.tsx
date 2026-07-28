@@ -80,7 +80,7 @@ export default function CompanySettingsPage() {
                 <FieldLabel>Phone</FieldLabel>
                 <div className="relative">
                   <Phone size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-500" />
-                  <input className="input !pl-12 !rounded-2xl !bg-white font-semibold" type="tel" inputMode="numeric" pattern="[0-9]{9,15}" maxLength={15} defaultValue="03001234567" onInput={e => { e.currentTarget.value = onlyDigits(e.currentTarget.value); }} />
+                  <input className="input !pl-12 !rounded-2xl !bg-white font-semibold" type="tel" inputMode="numeric" pattern="[0-9]{11}" maxLength={11} defaultValue="03001234567" onInput={e => { e.currentTarget.value = onlyDigits(e.currentTarget.value, 11); }} />
                 </div>
               </div>
             </div>

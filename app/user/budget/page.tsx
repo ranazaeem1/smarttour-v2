@@ -121,10 +121,6 @@ export default function BudgetTracker() {
     <div className="animate-fade space-y-8 pb-20">
       <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-5">
         <div>
-          <div className="flex items-center gap-2 text-emerald-500 mb-2">
-            <Wallet size={14} />
-            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Financial Analysis</span>
-          </div>
           <h1 className="text-2xl font-bold text-slate-950">Budget Tracker</h1>
         </div>
 

@@ -70,7 +70,7 @@ export default function AdminRevenuePage() {
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-500 transition-colors" size={16} />
             <input className="input !pl-12 !py-4 !rounded-2xl !bg-white font-semibold" placeholder="Search revenue..." readOnly />
           </div>
-          <button className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-[10px] font-semibold uppercase tracking-widest text-slate-600 hover:bg-slate-950 hover:text-white transition-all inline-flex items-center justify-center gap-2">
+          <button className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-[10px] font-semibold uppercase tracking-widest text-slate-600 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all inline-flex items-center justify-center gap-2">
             <Download size={16} />
             Export
           </button>

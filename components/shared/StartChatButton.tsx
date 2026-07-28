@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { MessageSquare } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 
 interface StartChatButtonProps {
   bookingId: string;
@@ -22,10 +22,11 @@ export function StartChatButton({ bookingId, userId, companyId, otherPartyName, 
   return (
     <button 
       onClick={handleStartChat}
-      className="btn btn-secondary !px-4 !py-2 !h-auto flex items-center gap-2 group hover:scale-105 active:scale-95 transition-all bg-white/5 border border-white/10 hover:bg-white/10"
+      className="group flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-300 bg-white text-emerald-600 shadow-sm transition-all hover:-translate-y-0.5 hover:border-emerald-500 hover:bg-emerald-500 hover:text-white hover:shadow-md hover:shadow-emerald-500/20 active:scale-95"
+      aria-label={`Chat with ${otherPartyName}`}
+      title={`Chat with ${otherPartyName}`}
     >
-      <MessageSquare size={14} className="text-emerald-500 group-hover:scale-110 transition-transform" />
-      <span className="text-[10px] font-semibold uppercase tracking-widest text-[var(--foreground)]">Initiate Signal</span>
+      <MessageCircle size={18} className="transition-transform group-hover:scale-110" />
     </button>
   );
 }

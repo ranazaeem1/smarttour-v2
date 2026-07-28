@@ -6,7 +6,7 @@ import { StartChatButton } from "@/components/shared/StartChatButton";
 import { fetchCompanyByOwner, updateBookingStatus } from "@/lib/db";
 import { supabase } from "@/lib/supabase";
 import { formatPKR } from "@/lib/data";
-import { Calendar, Check, ClipboardList, CreditCard, MapPin, Search, User, Users, Wallet, X } from "lucide-react";
+import { Calendar, Check, ClipboardList, CreditCard, MapPin, Search, Trash2, User, Users, Wallet, X } from "lucide-react";
 import CopyableField from "@/components/shared/CopyableField";
 
 interface CompanyBooking {
@@ -58,6 +58,7 @@ export default function CompanyBookingsPage() {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   async function load() {
     if (!profile?.id) return;
@@ -93,6 +94,28 @@ export default function CompanyBookingsPage() {
       }
     } catch (err) {
       console.error("Status update error:", err);
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!window.confirm("Delete this booking permanently? This action cannot be undone.")) return;
+
+    setDeletingId(id);
+    try {
+      const { data, error } = await (supabase.from("bookings") as any)
+        .delete()
+        .eq("id", id)
+        .select("id")
+        .maybeSingle();
+
+      if (error) throw new Error(error.message || "The database rejected this delete request.");
+      if (!data) throw new Error("This booking could not be deleted. Apply the company booking-delete database policy first.");
+      setBookings(current => current.filter(booking => booking.id !== id));
+    } catch (err: any) {
+      console.error("Booking delete error:", err instanceof Error ? err.message : err);
+      alert(err.message || "Booking could not be deleted.");
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -194,19 +217,23 @@ export default function CompanyBookingsPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       {booking.status === "pending" && (
                         <>
-                          <button className="h-11 w-11 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow-lg shadow-emerald-500/20" onClick={() => handleUpdateStatus(booking.id, "confirmed")} aria-label="Confirm booking">
+                          <button className="h-11 w-11 rounded-2xl border border-emerald-400 bg-white text-emerald-500 flex items-center justify-center transition-all hover:bg-emerald-500 hover:text-white hover:shadow-lg hover:shadow-emerald-500/20" onClick={() => handleUpdateStatus(booking.id, "confirmed")} aria-label="Confirm booking">
                             <Check size={17} />
                           </button>
-                          <button className="h-11 w-11 rounded-2xl bg-rose-50 text-rose-500 border border-rose-200 flex items-center justify-center" onClick={() => handleUpdateStatus(booking.id, "cancelled")} aria-label="Cancel booking">
+                          <button className="h-11 w-11 rounded-2xl bg-white text-rose-500 border border-rose-200 flex items-center justify-center transition-all hover:bg-rose-500 hover:text-white hover:shadow-lg hover:shadow-rose-500/20" onClick={() => handleUpdateStatus(booking.id, "cancelled")} aria-label="Cancel booking">
                             <X size={17} />
                           </button>
                         </>
                       )}
-                      {booking.status === "confirmed" && (
-                        <button className="h-11 w-11 rounded-2xl bg-rose-50 text-rose-500 border border-rose-200 flex items-center justify-center" onClick={() => handleUpdateStatus(booking.id, "cancelled")} aria-label="Cancel confirmed booking">
-                          <X size={17} />
-                        </button>
-                      )}
+                      <button
+                        className="h-11 w-11 rounded-2xl bg-white text-rose-500 border border-rose-200 flex items-center justify-center transition-all hover:bg-rose-500 hover:text-white hover:shadow-lg hover:shadow-rose-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+                        onClick={() => handleDelete(booking.id)}
+                        disabled={deletingId === booking.id}
+                        aria-label="Delete booking"
+                        title="Delete booking"
+                      >
+                        {deletingId === booking.id ? <div className="loading-spinner h-4 w-4 border-rose-500" /> : <Trash2 size={17} />}
+                      </button>
                       {profile && <StartChatButton bookingId={booking.id} userId={booking.user_id} companyId={profile.id} otherPartyName={booking.profiles?.full_name || "Traveler"} currentRole="company" />}
                     </div>
                   </div>

@@ -68,6 +68,7 @@ export default function CompanyLayout({ children }: { children: React.ReactNode 
             className="flex-1 p-4 sm:p-5 md:p-8 lg:p-10 max-w-[1600px] mx-auto w-full min-w-0 transition-all duration-500"
             role="main"
             aria-label="Company Dashboard Content"
+            style={{ backgroundColor: '#f8fafc' }}
           >
             {children}
           </main>

@@ -371,10 +371,10 @@ export default function SmartTourChatbot() {
         aria-label={open ? "Close SmartTour assistant" : "Open SmartTour assistant"}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className={`fixed bottom-5 right-5 z-[260] grid h-14 w-14 place-items-center rounded-2xl border text-white shadow-[0_18px_45px_rgba(15,23,42,0.22)] transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-emerald-200 ${
+        className={`fixed bottom-5 right-5 z-[260] grid h-14 w-14 place-items-center rounded-2xl border shadow-[0_18px_45px_rgba(15,23,42,0.22)] transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-emerald-200 ${
           open
             ? "border-red-300 bg-red-500 hover:bg-red-600"
-            : "border-emerald-300 bg-emerald-500 hover:bg-emerald-600"
+            : "border-emerald-300 bg-white text-emerald-500 hover:bg-emerald-500 hover:text-white"
         }`}
       >
         {open ? <X size={24} /> : <MessageCircle size={25} />}

@@ -354,7 +354,7 @@ export default function AdminDashboard() {
             </div>
             <h2 className="text-2xl font-bold tracking-tight m-0 text-slate-950">Recent Bookings</h2>
           </div>
-          <Link href="/admin/bookings" className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-[10px] font-medium uppercase tracking-widest text-slate-600 hover:bg-slate-950 hover:text-white transition-all">View All</Link>
+          <Link href="/admin/bookings" className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-[10px] font-medium uppercase tracking-widest text-slate-600 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all">View All</Link>
         </div>
 
         <div className="space-y-5">
@@ -395,7 +395,7 @@ export default function AdminDashboard() {
             </div>
             <h2 className="text-2xl font-bold tracking-tight m-0 text-slate-950">Reviews & Sentiment</h2>
           </div>
-          <Link href="/admin/reviews" className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-[10px] font-medium uppercase tracking-widest text-slate-600 hover:bg-slate-950 hover:text-white transition-all">All Reviews</Link>
+          <Link href="/admin/reviews" className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-[10px] font-medium uppercase tracking-widest text-slate-600 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all">All Reviews</Link>
         </div>
 
         <div className="space-y-5">

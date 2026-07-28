@@ -1,6 +1,6 @@
 "use client";
 import { use, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import { supabase } from "@/lib/supabase";
 import { ChatWindow } from "@/components/shared/ChatWindow";
@@ -8,6 +8,7 @@ import { ChatWindow } from "@/components/shared/ChatWindow";
 export default function CompanyChatPage({ params }: { params: Promise<{ id: string }> }) {
   const { id: conversationId } = use(params);
   const searchParams = useSearchParams();
+  const router = useRouter();
   const nameFromUrl = searchParams.get("name");
   const { profile, loading: authLoading } = useAuth();
   const [otherPartyName, setOtherPartyName] = useState(nameFromUrl || "Loading...");
@@ -64,7 +65,7 @@ export default function CompanyChatPage({ params }: { params: Promise<{ id: stri
         conversationId={conversationId}
         currentRole="company"
         otherPartyName={otherPartyName}
-        onClose={() => window.history.back()}
+        onClose={() => router.push("/company/chat/list")}
         isPage={true}
       />
     </div>

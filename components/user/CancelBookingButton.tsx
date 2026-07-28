@@ -69,11 +69,7 @@ export function CancelBookingButton({ bookingId, onCancelled }: CancelBookingBut
   return (
     <button
       onClick={() => setShowConfirm(true)}
-      className="btn btn-ghost"
-      style={{ 
-        color: "var(--coral)", borderColor: "rgba(244,63,94,0.2)", 
-        padding: "6px 14px", fontSize: 12, fontWeight: 700, borderRadius: 12 
-      }}
+      className="btn btn-ghost !rounded-xl !border-rose-200 !bg-white !px-3.5 !py-1.5 !text-xs !font-bold !text-rose-500 transition-all hover:!border-rose-500 hover:!bg-rose-500 hover:!text-white hover:shadow-md hover:shadow-rose-500/20"
     >
       Cancel Booking
     </button>

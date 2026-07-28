@@ -214,7 +214,7 @@ export async function createTour(tour: {
   const { data, error } = await (supabase.from('tours') as any)
     .insert(payload)
     .select()
-    .single();
+    .maybeSingle();
   if (error) {
     const missingAvailabilityColumns =
       error.message?.includes('active_from') ||
@@ -226,7 +226,7 @@ export async function createTour(tour: {
       const { data: legacyData, error: legacyError } = await (supabase.from('tours') as any)
         .insert(legacyPayload)
         .select()
-        .single();
+        .maybeSingle();
       if (legacyError) { console.error('[createTour]', legacyError.message); return null; }
       return legacyData;
     }
@@ -238,8 +238,24 @@ export async function createTour(tour: {
 }
 
 export async function updateTour(id: string, updates: Partial<{
-  title: string; price: number; available: boolean; featured: boolean;
-  safety_score: number; tags: string[]; image_url: string;
+  title: string;
+  destination: string;
+  region: string;
+  price: number;
+  duration: number;
+  active_from: string;
+  active_until: string | null;
+  category: string;
+  tags: string[];
+  max_group: number;
+  difficulty: string;
+  highlights: string[];
+  included: string[];
+  image_url: string;
+  available: boolean;
+  featured: boolean;
+  safety_score: number;
+  [key: string]: any;
 }>) {
   if (updates.available === true) {
     const { data: tour, error: tourError } = await (supabase.from('tours') as any)
@@ -255,7 +271,7 @@ export async function updateTour(id: string, updates: Partial<{
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { data, error } = await (supabase.from('tours') as any).update(updates).eq('id', id).select().single();
+  const { data, error } = await (supabase.from('tours') as any).update(updates).eq('id', id).select().maybeSingle();
   if (error) { console.error('[updateTour]', error.message); return null; }
   return data;
 }
@@ -324,14 +340,17 @@ export async function createBooking(booking: {
   const { data, error } = await (supabase.from('bookings') as any)
     .insert({ ...booking, status: 'pending', payment_status: 'pending' })
     .select()
-    .single();
+    .maybeSingle();
   if (error) { console.error('[createBooking]', error.message); return null; }
   return data;
 }
 
 export async function updateBookingStatus(id: string, status: 'pending' | 'confirmed' | 'completed' | 'cancelled') {
+  // A confirmed booking is considered paid in the current booking workflow.
+  // Keep this in the database so the payment badge does not revert to pending after refresh.
+  const updates = status === 'confirmed' ? { status, payment_status: 'paid' } : { status };
   let query: any = (supabase.from('bookings') as any)
-    .update({ status })
+    .update(updates)
     .eq('id', id);
 
   if (status === 'confirmed') query = query.eq('status', 'pending');
@@ -379,8 +398,24 @@ export async function createReview(review: {
   sentiment?: 'positive' | 'neutral' | 'negative';
 }) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { data, error } = await (supabase.from('reviews') as any).insert(review).select().single();
+  const { data, error } = await (supabase.from('reviews') as any).insert(review).select().maybeSingle();
   if (error) { console.error('[createReview]', error.message); return null; }
+  return data;
+}
+
+export async function updateReview(id: string, userId: string, updates: {
+  rating: number;
+  comment: string;
+  sentiment: 'positive' | 'neutral' | 'negative';
+}) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data, error } = await (supabase.from('reviews') as any)
+    .update(updates)
+    .eq('id', id)
+    .eq('user_id', userId)
+    .select()
+    .maybeSingle();
+  if (error) { console.error('[updateReview]', error.message); return null; }
   return data;
 }
 
@@ -411,6 +446,7 @@ export async function fetchCompanyByOwner(ownerId: string): Promise<{ id: string
   const { data, error } = await (supabase.from('companies') as any)
     .select('*')
     .eq('owner_id', ownerId)
+    .order('created_at', { ascending: false })
     .limit(1)
     .maybeSingle();
   if (error) {
@@ -425,14 +461,27 @@ export async function updateCompanyStatus(id: string, status: 'pending' | 'appro
     .update({ status, verified: status === 'approved' })
     .eq('id', id)
     .select()
-    .single();
-  if (error) { console.error('[updateCompanyStatus]', error.message); return null; }
+    .maybeSingle();
 
-  if (data?.owner_id) {
+  if (error) {
+    console.error('[updateCompanyStatus]', error.message);
+    return null;
+  }
+
+  let ownerId = data?.owner_id;
+  if (!ownerId) {
+    const { data: company } = await (supabase.from('companies') as any)
+      .select('owner_id')
+      .eq('id', id)
+      .maybeSingle();
+    ownerId = company?.owner_id;
+  }
+
+  if (ownerId) {
     const role = status === 'approved' ? 'company' : 'user';
     const { error: profileError } = await (supabase.from('profiles') as any)
       .update({ role })
-      .eq('id', data.owner_id);
+      .eq('id', ownerId);
     if (profileError) console.error('[updateCompanyStatus:profile]', profileError.message);
   }
 
@@ -443,7 +492,7 @@ export async function updateCompanyStatus(id: string, status: 'pending' | 'appro
     if (toursError) console.error('[updateCompanyStatus:tours]', toursError.message);
   }
 
-  return data;
+  return data || { id, status, verified: status === 'approved' };
 }
 
 // ---- Safety ----
@@ -476,7 +525,7 @@ export async function createSafetyAlert(alert: {
   const { data, error } = await (supabase.from('safety_alerts') as any)
     .insert({ ...alert, active: true })
     .select()
-    .single();
+    .maybeSingle();
   if (error) { console.error('[createSafetyAlert]', error.message); return null; }
   return data;
 }
@@ -603,7 +652,7 @@ export async function createUserExpense(expense: {
   const { data, error } = await (supabase.from('user_expenses') as any)
     .insert({ ...expense, created_at: new Date().toISOString() })
     .select()
-    .single();
+    .maybeSingle();
 
   if (error) {
     console.error('[createUserExpense] Error:', error.message);
@@ -622,7 +671,7 @@ export async function updateUserExpense(id: string, userId: string, updates: Par
     .eq('id', id)
     .eq('user_id', userId)
     .select()
-    .single();
+    .maybeSingle();
 
   if (error) {
     console.error('[updateUserExpense] Error:', error.message);
@@ -652,6 +701,19 @@ export async function updateProfileBudget(userId: string, budget: number) {
 
   if (error) {
     console.error('[updateProfileBudget] Error:', error.message);
+    return false;
+  }
+  return true;
+}
+
+export async function deleteTour(id: string) {
+  // First delete associated reviews and bookings to avoid foreign key constraints
+  await (supabase.from('reviews') as any).delete().eq('tour_id', id);
+  await (supabase.from('bookings') as any).delete().eq('tour_id', id);
+
+  const { error } = await (supabase.from('tours') as any).delete().eq('id', id);
+  if (error) {
+    console.error('[deleteTour] Error deleting tour:', error.message);
     return false;
   }
   return true;

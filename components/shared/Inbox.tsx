@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
-import { Activity, Building2, ChevronRight, Clock, MessageSquare, Search, User } from "lucide-react";
+import { Activity, Building2, ChevronRight, Clock, MessageSquare, Search, Trash2, User } from "lucide-react";
 
 function formatRelativeTime(date: Date) {
   const now = new Date();
@@ -25,6 +25,7 @@ interface Conversation {
   last_message: string;
   last_message_at: string;
   otherName: string;
+  unread: number;
 }
 
 interface InboxProps {
@@ -36,13 +37,14 @@ export function Inbox({ role, currentUserId }: InboxProps) {
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   useEffect(() => {
     async function loadConversations() {
       try {
         const { data: convData, error } = await (supabase as any)
           .from("conversations")
-          .select("id, user_id, company_id, last_message, last_message_at")
+          .select("id, user_id, company_id, last_message, last_message_at, user_unread, company_unread")
           .eq(role === "user" ? "user_id" : "company_id", currentUserId)
           .order("last_message_at", { ascending: false });
 
@@ -85,6 +87,7 @@ export function Inbox({ role, currentUserId }: InboxProps) {
             last_message: conv.last_message || "",
             last_message_at: conv.last_message_at,
             otherName: role === "user" ? companyNameById.get(conv.company_id) || "Company" : userNameById.get(conv.user_id) || "Traveller",
+            unread: role === "user" ? conv.user_unread || 0 : conv.company_unread || 0,
           }))
         );
       } catch (err) {
@@ -109,7 +112,40 @@ export function Inbox({ role, currentUserId }: InboxProps) {
   }, [role, currentUserId]);
 
   const filtered = conversations.filter(conversation => conversation.otherName.toLowerCase().includes(search.toLowerCase()));
-  const unreadCount = conversations.filter(conversation => conversation.last_message).length;
+  const unreadCount = conversations.reduce((total, conversation) => total + conversation.unread, 0);
+
+  const handleDeleteConversation = async (conversation: Conversation) => {
+    if (!window.confirm(`Delete the chat with ${conversation.otherName}? All messages in this chat will be permanently removed.`)) return;
+
+    setDeletingId(conversation.id);
+    try {
+      const { data, error } = await (supabase.from("conversations") as any)
+        .delete()
+        .eq("id", conversation.id)
+        .select("id")
+        .maybeSingle();
+
+      if (error) throw new Error(error.message || "The chat could not be deleted.");
+      if (!data) throw new Error("You do not have permission to delete this chat. Apply the chat-delete database policy first.");
+      setConversations(current => current.filter(item => item.id !== conversation.id));
+    } catch (err: any) {
+      console.error("[Inbox] Delete chat error:", err instanceof Error ? err.message : err);
+      alert(err.message || "The chat could not be deleted.");
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const markConversationRead = async (conversation: Conversation) => {
+    if (conversation.unread === 0) return;
+
+    setConversations(current => current.map(item => item.id === conversation.id ? { ...item, unread: 0 } : item));
+    const unreadColumn = role === "user" ? "user_unread" : "company_unread";
+    const { error } = await (supabase.from("conversations") as any)
+      .update({ [unreadColumn]: 0 })
+      .eq("id", conversation.id);
+    if (error) console.error("[Inbox] Unable to mark conversation read:", error.message);
+  };
 
   if (loading) {
     return (
@@ -165,24 +201,37 @@ export function Inbox({ role, currentUserId }: InboxProps) {
         ) : (
           <div className="space-y-4">
             {filtered.map(conversation => (
-              <Link key={conversation.id} href={`/${role}/chat/${conversation.id}?name=${encodeURIComponent(conversation.otherName)}`} className="rounded-3xl border border-slate-200 bg-white p-5 hover:shadow-xl transition-all flex items-center gap-4 group">
-                <div className="h-12 w-12 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-900">
-                  {role === "user" ? <Building2 size={20} /> : <User size={20} />}
-                </div>
+              <div key={conversation.id} className={`rounded-3xl border p-5 transition-all hover:shadow-xl ${conversation.unread > 0 ? "border-emerald-300 bg-emerald-50/60 shadow-sm" : "border-slate-200 bg-white"}`}>
+                <div className="flex items-center gap-3">
+                  <Link href={`/${role}/chat/${conversation.id}?name=${encodeURIComponent(conversation.otherName)}`} onClick={() => { void markConversationRead(conversation); }} className="group flex min-w-0 flex-1 items-center gap-4">
+                    <div className="h-12 w-12 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-900">
+                      {role === "user" ? <Building2 size={20} /> : <User size={20} />}
+                    </div>
 
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-3 justify-between">
-                    <h3 className="text-base font-bold text-slate-950 truncate group-hover:text-emerald-600 transition-colors" title={conversation.otherName}>{conversation.otherName}</h3>
-                    <span className="text-[10px] font-medium uppercase tracking-widest text-slate-400 flex items-center gap-1">
-                      <Clock size={11} className="text-emerald-500" />
-                      {formatRelativeTime(new Date(conversation.last_message_at))}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-sm font-normal text-slate-500 truncate" title={conversation.last_message || "No messages yet"}>{conversation.last_message || "No messages yet"}</p>
-                </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-3 justify-between">
+                        <h3 className={`text-base truncate group-hover:text-emerald-600 transition-colors ${conversation.unread > 0 ? "font-bold text-slate-950" : "font-semibold text-slate-700"}`} title={conversation.otherName}>{conversation.otherName}</h3>
+                        <span className="text-[10px] font-medium uppercase tracking-widest text-slate-400 flex items-center gap-1">
+                          <Clock size={11} className="text-emerald-500" />
+                          {formatRelativeTime(new Date(conversation.last_message_at))}
+                        </span>
+                      </div>
+                      <p className={`mt-1 text-sm truncate ${conversation.unread > 0 ? "font-semibold text-slate-800" : "font-normal text-slate-500"}`} title={conversation.last_message || "No messages yet"}>{conversation.last_message || "No messages yet"}</p>
+                    </div>
 
-                <ChevronRight size={18} className="text-slate-300 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
-              </Link>
+                    <ChevronRight size={18} className="text-slate-300 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
+                  </Link>
+                  <button
+                    onClick={() => handleDeleteConversation(conversation)}
+                    disabled={deletingId === conversation.id}
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-rose-200 bg-rose-50 text-rose-500 transition-all hover:-translate-y-0.5 hover:border-rose-500 hover:bg-rose-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+                    aria-label={`Delete chat with ${conversation.otherName}`}
+                    title="Delete chat"
+                  >
+                    {deletingId === conversation.id ? <span className="loading-spinner h-4 w-4 border-rose-500" /> : <Trash2 size={17} />}
+                  </button>
+                </div>
+              </div>
             ))}
           </div>
         )}

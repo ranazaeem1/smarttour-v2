@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { DESTINATIONS, BUDGET_BREAKDOWN, SAFETY_ZONES, formatPKR } from "@/lib/data";
 import { getLocalDateInputValue, isPastTravelDate, createBooking } from "@/lib/db";
 import { onlyDigits } from "@/lib/formValidation";
+import { useAuth } from "@/components/AuthProvider";
 import { BookingSuccessModal } from "@/components/BookingSuccessModal";
 import { getTourImage } from "@/lib/tourImages";
 import { 
@@ -86,6 +87,7 @@ type GeneratedItinerary = {
 
 function PlannerContent() {
   const params = useSearchParams();
+  const { profile } = useAuth();
   const [step, setStep] = useState(1);
   const [dest, setDest] = useState(params.get("dest") || "");
   const [budget, setBudget] = useState(Number(params.get("budget")) || 45000);
@@ -129,7 +131,7 @@ function PlannerContent() {
     setBookingDate(startDate || "");
     setBookingGroup(Number(group) || 2);
     setBookingCnics(Array(Number(group) || 2).fill(""));
-    setBookingPhone(onlyDigits("") );
+    setBookingPhone(onlyDigits(profile?.phone || "", 11));
     setBookingNotes("");
     setBookingError(null);
     if (tourTitle) setBookedTourTitle(tourTitle);
@@ -140,10 +142,11 @@ function PlannerContent() {
     setBookingError(null);
   };
 
-  const isPhoneValid = (phone: string) => /^[0-9]{9,15}$/.test(phone.trim());
+  const isPhoneValid = (phone: string) => /^[0-9]{11}$/.test(phone.trim());
 
   const handleConfirmBooking = async () => {
     if (!bookingTourId) return;
+    if (!profile) { setBookingError("Please login first."); return; }
     if (!bookingDate) { setBookingError("Please select a date."); return; }
     if (isPastTravelDate(bookingDate)) { setBookingError("Please select today or a future date."); return; }
     if (!isPhoneValid(bookingPhone)) { setBookingError("Enter a valid phone number."); return; }
@@ -158,7 +161,7 @@ function PlannerContent() {
     try {
       const result = await createBooking({
         tour_id: bookingTourId,
-        user_id: (typeof window !== 'undefined' && (window as any).__profile__?.id) || '',
+        user_id: profile.id,
         company_id: tour.company_id,
         group_size: bookingGroup,
         total_price: tour.price * bookingGroup,
@@ -276,11 +279,21 @@ function PlannerContent() {
   const safetyInfo = dest ? (SAFETY_ZONES.find(z => dest.includes(z.area.split(" ")[0])) || SAFETY_ZONES[0]) : null;
   const isFormValid = Boolean(dest && days && group && startDate && !isPastTravelDate(startDate));
 
+  const saveBookingPrefill = () => {
+    if (typeof window === "undefined") return;
+
+    sessionStorage.setItem("smarttour.bookingPrefill", JSON.stringify({
+      travelDate: startDate,
+      groupSize: Math.max(1, Number(group) || 1),
+      notes: interests.length ? `AI Planner preferences: ${interests.join(", ")}.` : "",
+    }));
+  };
+
   return (
     <div className="animate-fade space-y-10 pb-20" role="main">
       {/* ── Recommendation Overlay ── */}
       {showRecommendation && (
-        <div className="fixed inset-0 z-[500] flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[500] flex items-start justify-center p-4 pt-24 md:pt-32">
           <div className="absolute inset-0 bg-slate-100/80 backdrop-blur-xl animate-fade" onClick={() => setShowRecommendation(false)} />
           <div className="bg-white border border-slate-200 rounded-3xl p-8 md:p-12 shadow-2xl w-full max-w-[650px] relative z-10 animate-fade-in-up overflow-hidden">
             <div className="absolute -right-20 -top-20 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity" aria-hidden="true">
@@ -341,7 +354,7 @@ function PlannerContent() {
                         <div className="flex justify-between items-center mt-4">
                           <span className="text-xl font-semibold text-emerald-500 tracking-tight">{formatPKR(tour.price)}</span>
                           <div className="flex items-center gap-2">
-                            <Link href={`/user/tours/${tour.id}`} className="btn btn-emerald !py-2 !px-5 !rounded-xl !text-[10px]">View Expedition</Link>
+                            <Link href={`/user/tours/${tour.id}`} onClick={saveBookingPrefill} className="btn btn-emerald !py-2 !px-5 !rounded-xl !text-[10px]">View Expedition</Link>
                             <button type="button" onClick={() => handleOpenBooking(tour.id, tour.title)} className="btn btn-secondary !py-2 !px-4 !rounded-xl !text-[10px]">Quick Book</button>
                           </div>
                         </div>
@@ -825,7 +838,7 @@ function PlannerContent() {
               </div>
               <div>
                 <label className="text-[11px] font-medium text-slate-500 uppercase tracking-widest">Phone</label>
-                <input inputMode="numeric" value={bookingPhone} onChange={e => setBookingPhone(onlyDigits(e.target.value, 15))} className="input w-full" />
+                <input inputMode="numeric" maxLength={11} value={bookingPhone} onChange={e => setBookingPhone(onlyDigits(e.target.value, 11))} className="input w-full" />
               </div>
               <div>
                 <label className="text-[11px] font-medium text-slate-500 uppercase tracking-widest">CNICs (13 digits each)</label>

@@ -168,7 +168,7 @@ export default function CompanyDashboard() {
       </section>
 
       <div className="flex justify-center pt-6">
-        <Link href="/company/settings" className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-[10px] font-medium uppercase tracking-widest text-slate-600 hover:bg-slate-950 hover:text-white transition-all inline-flex items-center gap-2 group">
+        <Link href="/company/settings" className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 text-[10px] font-medium uppercase tracking-widest text-slate-600 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all inline-flex items-center gap-2 group">
           Company Profile Management <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>

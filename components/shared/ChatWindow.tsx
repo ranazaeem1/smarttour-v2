@@ -70,6 +70,13 @@ export function ChatWindow({
       .eq('conversation_id', conversationId)
       .neq('sender_role', currentRole);
 
+    void (supabase.from('conversations') as any)
+      .update({ [currentRole === 'user' ? 'user_unread' : 'company_unread']: 0 })
+      .eq('id', conversationId)
+      .then(({ error }: { error: any }) => {
+        if (error) console.error('[ChatWindow] Unable to reset unread counter:', error.message);
+      });
+
     const channel = supabase
       .channel(`chat:${conversationId}`)
       .on(
@@ -86,6 +93,9 @@ export function ChatWindow({
             (supabase.from('messages') as any)
               .update({ is_read: true })
               .eq('id', (payload.new as Message).id);
+            void (supabase.from('conversations') as any)
+              .update({ [currentRole === 'user' ? 'user_unread' : 'company_unread']: 0 })
+              .eq('id', conversationId);
           }
         }
       )
@@ -155,8 +165,8 @@ export function ChatWindow({
           <div className="flex items-center gap-3">
             {isPage && (
               <button 
-                onClick={() => window.history.back()}
-                className="w-8 h-8 flex items-center justify-center bg-white/5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-all border border-white/5"
+                onClick={onClose}
+                className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-700 transition-all"
               >
                 <ChevronLeft size={16} />
               </button>

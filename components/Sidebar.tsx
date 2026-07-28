@@ -66,10 +66,10 @@ export default function Sidebar({ items, role, collapsed, setCollapsed }: Sideba
             <Link
               key={item.href}
               href={item.href}
-              className={`nav-item group flex items-center gap-3 py-3 px-4 rounded-xl transition-all ${isActive ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/20' : 'text-slate-400 hover:bg-white/5 hover:text-white'} ${collapsed ? 'justify-center px-0' : 'px-4'}`}
+              className={`nav-item group flex items-center gap-3 py-3 px-4 rounded-xl transition-all ${isActive ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/20' : 'text-slate-700 hover:bg-emerald-50 hover:text-slate-950'} ${collapsed ? 'justify-center px-0' : 'px-4'}`}
               title={collapsed ? item.label : ""}
             >
-              <span className={`transition-all duration-300 ${isActive ? 'text-white' : 'group-hover:scale-110 group-hover:text-emerald-500'}`}>
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-all duration-300 ${isActive ? 'border-transparent text-white' : 'border-transparent text-slate-900 group-hover:border-emerald-500 group-hover:bg-white group-hover:text-emerald-600'}`}>
                 {item.icon}
               </span>
               {!collapsed && (

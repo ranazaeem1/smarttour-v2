@@ -47,8 +47,8 @@ export default function RegisterCompanyPage() {
     }
 
     const companyPhone = onlyDigits(form.phone || profile.phone || "");
-    if (companyPhone.length < 9 || companyPhone.length > 15) {
-      setError("Company contact phone is required and must be 9 to 15 digits.");
+    if (companyPhone.length !== 11) {
+      setError("Company contact phone is required and must be exactly 11 digits.");
       setLoading(false);
       return;
     }
@@ -166,8 +166,8 @@ export default function RegisterCompanyPage() {
                   className="input !pl-12 !rounded-2xl !bg-white font-semibold"
                   type="tel"
                   inputMode="numeric"
-                  pattern="[0-9]{9,15}"
-                  maxLength={15}
+                  pattern="[0-9]{11}"
+                  maxLength={11}
                   placeholder="03XXXXXXXXX"
                   value={form.phone}
                   onChange={event => setForm(prev => ({ ...prev, phone: onlyDigits(event.target.value) }))}

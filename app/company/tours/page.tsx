@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { fetchCompanyByOwner, fetchTours, updateTour } from "@/lib/db";
+import { fetchCompanyByOwner, fetchTours, updateTour, deleteTour } from "@/lib/db";
 import { formatPKR } from "@/lib/data";
 import { getTourImage } from "@/lib/tourImages";
 import { useAuth } from "@/components/AuthProvider";
@@ -19,6 +19,7 @@ import {
   Settings2,
   Shield,
   Star,
+  Trash2,
   Wallet,
 } from "lucide-react";
 
@@ -70,6 +71,7 @@ export default function CompanyToursPage() {
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState("all");
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
@@ -104,6 +106,34 @@ export default function CompanyToursPage() {
         return;
       }
       setTours(prev => prev.map(t => (t.id === id ? { ...t, available: !current } : t)));
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    if (confirmDeleteId !== id) {
+      setConfirmDeleteId(id);
+      // Automatically cancel confirmation after 3 seconds
+      setTimeout(() => {
+        setConfirmDeleteId(current => (current === id ? null : current));
+      }, 3000);
+      return;
+    }
+
+    setConfirmDeleteId(null);
+    setNotice(null);
+    setUpdatingId(id);
+    try {
+      const success = await deleteTour(id);
+      if (success) {
+        setTours(prev => prev.filter(t => t.id !== id));
+      } else {
+        setNotice("Failed to delete tour. It might have active bookings associated with it.");
+      }
+    } catch (err) {
+      console.error(err);
+      setNotice("Error deleting tour.");
     } finally {
       setUpdatingId(null);
     }
@@ -223,6 +253,9 @@ export default function CompanyToursPage() {
                     <Link href="/company/bookings" className="h-12 w-12 rounded-2xl flex items-center justify-center bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-950 hover:text-white transition-all" aria-label="View bookings">
                       <ClipboardList size={18} />
                     </Link>
+                    <button onClick={() => handleDelete(tour.id)} disabled={updatingId === tour.id} className={`h-12 min-w-12 px-3 rounded-2xl flex items-center justify-center transition-all ${confirmDeleteId === tour.id ? "bg-rose-500 text-white border-rose-600 animate-pulse font-bold text-xs uppercase tracking-wider" : "bg-slate-100 text-slate-700 border-slate-200 hover:bg-rose-500 hover:border-rose-500 hover:text-white"} border`} aria-label="Delete tour">
+                      {updatingId === tour.id ? <span className="loading-spinner h-5 w-5" /> : confirmDeleteId === tour.id ? "Confirm?" : <Trash2 size={18} />}
+                    </button>
                   </div>
                 </div>
               </article>

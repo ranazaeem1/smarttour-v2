@@ -6,8 +6,12 @@ import { fetchBookings, fetchCompanyByOwner } from "@/lib/db";
 import { formatPKR } from "@/lib/data";
 import { Calendar, CheckCircle2, History, Mail, MessageSquare, Phone, Search, Users, Wallet } from "lucide-react";
 import CopyableField from "@/components/shared/CopyableField";
+import { StartChatButton } from "@/components/shared/StartChatButton";
+import { useRouter } from "next/navigation";
 
 interface CustomerData {
+  userId: string;
+  bookingId: string;
   name: string;
   email: string;
   phone: string;
@@ -46,8 +50,10 @@ function DetailTile({ icon: Icon, label, value, copyable }: { icon: any; label: 
 
 export default function CompanyCustomersPage() {
   const { profile, loading: authLoading } = useAuth();
+  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [customers, setCustomers] = useState<CustomerData[]>([]);
+  const [companyId, setCompanyId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
 
   useEffect(() => {
@@ -57,6 +63,7 @@ export default function CompanyCustomersPage() {
       try {
         const company = await fetchCompanyByOwner(profile.id);
         if (!company) return;
+        setCompanyId(company.id);
         const bookings = await fetchBookings({ companyId: company.id });
         const userMap: Record<string, CustomerData> = {};
 
@@ -64,6 +71,8 @@ export default function CompanyCustomersPage() {
           const userId = booking.user_id;
           if (!userMap[userId]) {
             userMap[userId] = {
+              userId,
+              bookingId: booking.id,
               name: booking.profiles?.full_name || "Unknown User",
               email: booking.profiles?.email || "N/A",
               phone: booking.profiles?.phone || "N/A",
@@ -76,6 +85,7 @@ export default function CompanyCustomersPage() {
           userMap[userId].tours += 1;
           userMap[userId].spent += booking.total_price || 0;
           if (new Date(booking.created_at) > new Date(userMap[userId].lastBooking)) userMap[userId].lastBooking = booking.created_at;
+          if (new Date(booking.created_at) >= new Date(userMap[userId].lastBooking)) userMap[userId].bookingId = booking.id;
         });
 
         setCustomers(Object.values(userMap).sort((a, b) => b.spent - a.spent));
@@ -158,12 +168,10 @@ export default function CompanyCustomersPage() {
                   </div>
 
                   <div className="flex gap-2 xl:justify-end">
-                    <button className="h-11 w-11 rounded-2xl bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-950 hover:text-white transition-all" aria-label="View history">
+                    <button onClick={() => router.push("/company/bookings")} className="h-11 w-11 rounded-2xl bg-slate-100 text-slate-700 border border-slate-200 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all" aria-label={`View ${customer.name}'s booking history`} title="View booking history">
                       <History size={16} className="mx-auto" />
                     </button>
-                    <button className="h-11 w-11 rounded-2xl bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-950 hover:text-white transition-all" aria-label="Message customer">
-                      <MessageSquare size={16} className="mx-auto" />
-                    </button>
+                    {companyId && <StartChatButton bookingId={customer.bookingId} userId={customer.userId} companyId={companyId} otherPartyName={customer.name} currentRole="company" />}
                   </div>
                 </div>
               </article>

@@ -93,8 +93,8 @@ export default function AdminSettingsPage() {
               defaultValue="0800762788687"
               type="tel"
               inputMode="numeric"
-              pattern="[0-9]{9,15}"
-              maxLength={15}
+              pattern="[0-9]{11}"
+              maxLength={11}
               onInput={e => {
                 e.currentTarget.value = onlyDigits(e.currentTarget.value);
               }}

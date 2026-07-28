@@ -49,6 +49,29 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
     load();
   }, [id]);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    setBookingPhone(onlyDigits(profile?.phone || "", 11));
+
+    try {
+      const saved = sessionStorage.getItem("smarttour.bookingPrefill");
+      if (!saved) return;
+
+      const prefill = JSON.parse(saved) as { travelDate?: string; groupSize?: number; notes?: string };
+      if (prefill.travelDate && !isPastTravelDate(prefill.travelDate)) {
+        setBookingDate(prefill.travelDate);
+      }
+
+      const groupSize = Math.max(1, Math.min(Number(prefill.groupSize) || 1, 50));
+      setBookingGroup(groupSize);
+      setBookingCnics(Array(groupSize).fill(""));
+      setBookingNotes(prefill.notes || "");
+    } catch {
+      sessionStorage.removeItem("smarttour.bookingPrefill");
+    }
+  }, [profile]);
+
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] space-y-4 animate-fade">
@@ -80,7 +103,7 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
   const getReviews = (item: any) => item.review_count || item.reviews || 0;
   const getCompany = (item: any) => item.companies?.name || item.company || "Tour Company";
   const minBookingDate = getLocalDateInputValue();
-  const isPhoneValid = (value: string) => /^[0-9]{9,15}$/.test(value);
+  const isPhoneValid = (value: string) => /^[0-9]{11}$/.test(value);
 
   const normalizeCnic = (value: string) => onlyDigits(value, 13);
   const resizeBookingCnics = (nextGroup: number) => {
@@ -253,7 +276,7 @@ export default function TourDetailPage({ params }: { params: Promise<{ id: strin
 
               <div className="space-y-2">
                 <label className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><Phone size={13} /> Contact Phone</label>
-                <input className="input !rounded-2xl !bg-white font-semibold" inputMode="numeric" value={bookingPhone} onChange={event => setBookingPhone(onlyDigits(event.target.value, 15))} placeholder="03XXXXXXXXX" />
+                <input className="input !rounded-2xl !bg-white font-semibold" inputMode="numeric" maxLength={11} value={bookingPhone} onChange={event => setBookingPhone(onlyDigits(event.target.value, 11))} placeholder="03XXXXXXXXX" />
               </div>
 
               <div className="space-y-2">

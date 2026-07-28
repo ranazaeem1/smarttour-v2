@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { fetchBookings, updateBookingStatus } from "@/lib/db";
-import { formatPKR, getStatusColor } from "@/lib/data";
+import { formatPKR } from "@/lib/data";
 import {
   Calendar,
   Check,
@@ -65,7 +65,6 @@ export default function AdminBookingsPage() {
   const getDate = (b: Booking) => b.travel_date || b.date || "-";
   const getGroup = (b: Booking) => b.group_size || b.groupSize || 0;
   const getPrice = (b: Booking) => b.total_price || b.totalPrice || 0;
-  const getPayment = (b: Booking) => b.payment_status || b.paymentStatus || "pending";
   const getName = (b: Booking) => b.profiles?.full_name || b.userName || "Traveler";
   const getInitials = (name: string) =>
     name
@@ -81,6 +80,13 @@ export default function AdminBookingsPage() {
     if (status === "pending") return "bg-amber-500";
     if (status === "cancelled") return "bg-rose-500";
     return "bg-slate-300";
+  };
+
+  const getStatusBadge = (status: string) => {
+    if (status === "pending") return "bg-amber-50 text-amber-600 border-amber-300";
+    if (status === "confirmed" || status === "completed") return "bg-emerald-50 text-emerald-600 border-emerald-200";
+    if (status === "cancelled") return "bg-rose-50 text-rose-500 border-rose-200";
+    return "bg-slate-50 text-slate-600 border-slate-200";
   };
 
   const handleConfirm = async (id: string) => {
@@ -207,30 +213,29 @@ export default function AdminBookingsPage() {
           ) : (
             filtered.map((booking, idx) => {
               const traveler = getName(booking);
-              const payment = getPayment(booking);
               const status = booking.status;
 
               return (
                 <article
                   key={booking.id}
-                  className="bg-white border border-slate-200 rounded-3xl overflow-hidden flex group hover:shadow-2xl transition-all duration-500 animate-fade"
+                  className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex group hover:shadow-xl transition-all duration-300 animate-fade"
                   style={{ animationDelay: `${idx * 80}ms` }}
                 >
                   <div className={`w-2 shrink-0 ${getAccent(status)}`} />
 
-                  <div className="flex-1 p-6 md:p-8 flex flex-col xl:flex-row xl:items-start gap-7">
-                    <div className="w-full xl:w-32 shrink-0 flex flex-col items-center xl:items-start text-center xl:text-left">
-                      <span className={`badge ${getStatusColor(status)} !px-4 !py-1.5 !rounded-full !text-[9px] !font-semibold !uppercase !tracking-widest mb-3 w-full text-center border`}>
+                  <div className="flex-1 p-5 md:p-6 flex flex-col xl:flex-row xl:items-center gap-5">
+                    <div className="w-full xl:w-auto shrink-0 flex flex-col xl:flex-row items-center xl:items-center gap-1.5 xl:gap-2 text-center xl:text-left xl:order-1">
+                      <span className={`badge ${getStatusBadge(status)} !px-4 !py-1.5 !rounded-full !text-[9px] !font-semibold !uppercase !tracking-widest w-full xl:w-auto text-center border`}>
                         {status}
                       </span>
-                      <span className="flex items-center gap-1 justify-center xl:justify-start">
+                      <span className="flex items-center gap-1 justify-center xl:justify-start whitespace-nowrap">
                         <span className="text-[9px] font-normal text-slate-400 uppercase tracking-widest font-mono">ID:</span>
                         <CopyableField value={booking.id} displayValue={`#${booking.id.slice(0, 8)}`} className="text-[9px] font-normal text-slate-400 uppercase tracking-widest font-mono" />
                       </span>
                     </div>
 
-                    <div className="flex-1 min-w-0 text-center xl:text-left">
-                      <p className="text-[10px] font-medium text-slate-400 uppercase tracking-widest mb-2">Customer Details</p>
+                    <div className="flex-1 min-w-0 text-center xl:text-left xl:order-3">
+                      <p className="text-[10px] font-medium text-slate-400 uppercase tracking-widest mb-1.5">Customer Details</p>
                       <div className="flex items-center justify-center xl:justify-start gap-3">
                         <div className="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 border border-slate-200 font-semibold text-xs">
                           {traveler === "Traveler" ? <User size={18} /> : getInitials(traveler)}
@@ -242,9 +247,9 @@ export default function AdminBookingsPage() {
                       </div>
                     </div>
 
-                    <div className="flex-[1.45] min-w-0 text-center xl:text-left">
-                      <p className="text-[10px] font-medium text-slate-400 uppercase tracking-widest mb-2">Expedition</p>
-                      <h4 className="text-base font-bold text-slate-950 truncate m-0 mb-3" title={getTitle(booking)}>{getTitle(booking)}</h4>
+                    <div className="flex-[1.45] min-w-0 text-center xl:text-left xl:order-4">
+                      <p className="text-[10px] font-medium text-slate-400 uppercase tracking-widest mb-1.5">Expedition</p>
+                      <h4 className="text-base font-bold text-slate-950 truncate m-0 mb-2.5" title={getTitle(booking)}>{getTitle(booking)}</h4>
                       <div className="flex flex-wrap justify-center xl:justify-start gap-4">
                         <div className="flex items-center gap-2 text-slate-500">
                           <Calendar size={14} className="text-emerald-500" />
@@ -257,20 +262,17 @@ export default function AdminBookingsPage() {
                       </div>
                     </div>
 
-                    <div className="w-full xl:w-44 text-center xl:text-right">
-                      <p className="text-[10px] font-medium text-slate-400 uppercase tracking-widest mb-2">Valuation</p>
-                      <p className="text-3xl font-semibold text-emerald-500 tracking-tight">{formatPKR(getPrice(booking))}</p>
-                      <span className={`text-[9px] font-semibold uppercase tracking-widest mt-2 block ${payment === "paid" ? "text-emerald-500" : "text-amber-500"}`}>
-                        {payment}
-                      </span>
+                    <div className="w-full xl:w-40 text-center xl:text-right xl:order-6 xl:ml-auto">
+                      <p className="text-[10px] font-medium text-slate-400 uppercase tracking-widest mb-1.5">Valuation</p>
+                      <p className="text-2xl font-semibold text-emerald-500 tracking-tight">{formatPKR(getPrice(booking))}</p>
                     </div>
 
                     {/* Fixed-width action slot — always reserves space even when empty */}
-                    <div className="w-full xl:w-[108px] shrink-0 flex items-center gap-3 justify-center xl:justify-end">
+                    <div className="w-full xl:w-[108px] shrink-0 flex items-center gap-3 justify-center xl:justify-end xl:order-5">
                       {status === "pending" && (
                         <>
                           <button
-                            className="w-12 h-12 flex items-center justify-center bg-emerald-500 text-white rounded-2xl shadow-lg shadow-emerald-500/20 hover:scale-105 active:scale-95 transition-all disabled:opacity-60"
+                            className="w-11 h-11 flex items-center justify-center border border-emerald-400 bg-white text-emerald-500 rounded-2xl hover:bg-emerald-500 hover:text-white hover:shadow-lg hover:shadow-emerald-500/20 active:scale-95 transition-all disabled:opacity-60"
                             onClick={() => handleConfirm(booking.id)}
                             disabled={updatingId === booking.id}
                             aria-label="Confirm booking"
@@ -278,7 +280,7 @@ export default function AdminBookingsPage() {
                             <Check size={20} />
                           </button>
                           <button
-                            className="w-12 h-12 flex items-center justify-center bg-rose-500/10 text-rose-500 rounded-2xl border border-rose-500/20 hover:bg-rose-500 hover:text-white transition-all shadow-lg disabled:opacity-60"
+                            className="w-11 h-11 flex items-center justify-center bg-white text-rose-500 rounded-2xl border border-rose-200 hover:bg-rose-500 hover:text-white hover:shadow-lg hover:shadow-rose-500/20 transition-all disabled:opacity-60"
                             onClick={() => handleReject(booking.id)}
                             disabled={updatingId === booking.id}
                             aria-label="Reject booking"

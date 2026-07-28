@@ -87,7 +87,7 @@ export default function ToursPage() {
   const getGroup = (tour: Tour) => tour.max_group || tour.maxGroup || 10;
   const getReviews = (tour: Tour) => tour.review_count || tour.reviews || 0;
   const getCompany = (tour: Tour) => tour.companies?.name || tour.company || "Tour Company";
-  const isPhoneValid = (phone: string) => /^[0-9]{9,15}$/.test(phone.trim());
+  const isPhoneValid = (phone: string) => /^[0-9]{11}$/.test(phone.trim());
   const minBookingDate = getLocalDateInputValue();
 
   const filtered = useMemo(
@@ -326,7 +326,7 @@ export default function ToursPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><Phone size={13} className="text-emerald-500" /> Contact</label>
-                  <input className="input !rounded-2xl !bg-white font-semibold" type="tel" inputMode="numeric" pattern="[0-9]{9,15}" maxLength={15} placeholder="03XXXXXXXXX" required value={bookingPhone} onChange={e => setBookingPhone(onlyDigits(e.target.value))} />
+                  <input className="input !rounded-2xl !bg-white font-semibold" type="tel" inputMode="numeric" pattern="[0-9]{11}" maxLength={11} placeholder="03XXXXXXXXX" required value={bookingPhone} onChange={e => setBookingPhone(onlyDigits(e.target.value, 11))} />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2"><Calendar size={13} className="text-emerald-500" /> Date</label>

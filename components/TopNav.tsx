@@ -126,7 +126,7 @@ export default function TopNav({ title, onMenuClick, hideMobileMenuButton = fals
           <div className="hidden sm:flex items-center gap-3">
             <Link 
               href="/user/register-company" 
-              className="btn btn-secondary !px-5 !py-2.5 !text-[10px] hidden xl:flex items-center gap-2"
+              className="register-company-button btn btn-secondary !px-5 !py-2.5 !text-[10px] hidden xl:flex items-center gap-2"
               aria-label="Register your company on SmartTour"
             >
               <Building2 size={16} aria-hidden="true" />

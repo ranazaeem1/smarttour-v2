@@ -32,6 +32,17 @@ export default function SettingsPage() {
 
   const handleSave = async () => {
     if (!profile?.id) return;
+
+    if (phone && !/^[0-9]{11}$/.test(phone)) {
+      setSaveMessage("Phone number must be exactly 11 digits.");
+      return;
+    }
+
+    if (emergencyPhone && !/^[0-9]{11}$/.test(emergencyPhone)) {
+      setSaveMessage("Emergency phone number must be exactly 11 digits.");
+      return;
+    }
+
     setIsSaving(true);
     setSaveMessage(null);
     try {
@@ -140,14 +151,14 @@ export default function SettingsPage() {
                   <FieldLabel>Phone</FieldLabel>
                   <div className="relative">
                     <Phone size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-500" />
-                    <input value={phone} onChange={e => setPhone(onlyDigits(e.target.value))} className="input !pl-12 !rounded-2xl !bg-white font-semibold" inputMode="numeric" pattern="[0-9]{9,15}" maxLength={15} placeholder="03XXXXXXXXX" />
+                    <input value={phone} onChange={e => setPhone(onlyDigits(e.target.value, 11))} className="input !pl-12 !rounded-2xl !bg-white font-semibold" inputMode="numeric" pattern="[0-9]{11}" maxLength={11} placeholder="03XXXXXXXXX" />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <FieldLabel>Emergency Phone</FieldLabel>
                   <div className="relative">
                     <ShieldCheck size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-red-500" />
-                    <input value={emergencyPhone} onChange={e => setEmergencyPhone(onlyDigits(e.target.value))} className="input !pl-12 !rounded-2xl !bg-white font-semibold" inputMode="numeric" pattern="[0-9]{9,15}" maxLength={15} placeholder="SOS contact number" />
+                    <input value={emergencyPhone} onChange={e => setEmergencyPhone(onlyDigits(e.target.value, 11))} className="input !pl-12 !rounded-2xl !bg-white font-semibold" inputMode="numeric" pattern="[0-9]{11}" maxLength={11} placeholder="SOS contact number" />
                   </div>
                   <p className="text-xs font-normal text-slate-500">SOS signal uses this number for emergency contact sharing.</p>
                 </div>

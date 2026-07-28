@@ -43,14 +43,12 @@ export function BookingSuccessModal({ onClose, tourTitle }: BookingSuccessModalP
         style={{
           maxWidth: 440,
           width: "100%",
-          background: "rgba(16, 185, 129, 0.05)",
-          backdropFilter: "blur(32px)",
-          WebkitBackdropFilter: "blur(32px)",
-          border: "1px solid rgba(16, 185, 129, 0.3)",
+          background: "#ffffff",
+          border: "1px solid #d1fae5",
           borderRadius: 28,
           padding: "48px 40px",
           textAlign: "center",
-          boxShadow: "0 0 80px rgba(16,185,129,0.15), 0 24px 64px rgba(0,0,0,0.5)",
+          boxShadow: "0 24px 64px rgba(0,0,0,0.28)",
         }}
       >
         {/* Animated Success Icon */}
@@ -83,13 +81,13 @@ export function BookingSuccessModal({ onClose, tourTitle }: BookingSuccessModalP
         </div>
 
         {/* Heading */}
-        <h2 style={{ fontSize: 26, fontWeight: 900, color: "#fff", marginBottom: 8, lineHeight: 1.2 }}>
+        <h2 style={{ fontSize: 26, fontWeight: 900, color: "#0f172a", marginBottom: 8, lineHeight: 1.2 }}>
           Booking Confirmed
         </h2>
 
         {/* Tour name */}
         {tourTitle && (
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", marginBottom: 20 }}>
+          <p style={{ fontSize: 14, color: "#64748b", marginBottom: 20 }}>
             {tourTitle}
           </p>
         )}
@@ -97,14 +95,14 @@ export function BookingSuccessModal({ onClose, tourTitle }: BookingSuccessModalP
         {/* ── ISSUE #7 MESSAGE ── Key message box */}
         <div
           style={{
-            background: "rgba(16,185,129,0.08)",
-            border: "1px solid rgba(16,185,129,0.2)",
+            background: "#ecfdf5",
+            border: "1px solid #a7f3d0",
             borderRadius: 16,
             padding: "18px 20px",
             marginBottom: 20,
           }}
         >
-          <p style={{ color: "rgba(255,255,255,0.85)", fontSize: 15, lineHeight: 1.6, marginBottom: 10 }}>
+          <p style={{ color: "#334155", fontSize: 15, lineHeight: 1.6, marginBottom: 10 }}>
             Your booking has been received successfully.
           </p>
           <p style={{ color: "#10B981", fontWeight: 700, fontSize: 15 }}>
@@ -114,9 +112,9 @@ export function BookingSuccessModal({ onClose, tourTitle }: BookingSuccessModalP
           </p>
         </div>
 
-        <p style={{ color: "rgba(255,255,255,0.3)", fontSize: 13, marginBottom: 24 }}>
+        <p style={{ color: "#64748b", fontSize: 13, marginBottom: 24 }}>
           You can track your booking status in{" "}
-          <span style={{ color: "#FFFFFF" }}>My Bookings</span>
+          <span style={{ color: "#0f172a" }}>My Bookings</span>
         </p>
 
         {/* Close button */}

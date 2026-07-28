@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
-import { createTour, fetchCompanyByOwner, getLocalDateInputValue, isPastTravelDate } from "@/lib/db";
+import { createTour, updateTour, fetchTourById, fetchCompanyByOwner, getLocalDateInputValue, isPastTravelDate } from "@/lib/db";
 import { DESTINATIONS } from "@/lib/data";
 import { getDefaultTourImage } from "@/lib/tourImages";
 import { AlertCircle, ArrowLeft, Calendar, CheckCircle2, ClipboardList, Image as ImageIcon, Mountain, Plus, Rocket, Trash2, Wallet } from "lucide-react";
@@ -18,7 +18,10 @@ function FieldLabel({ children }: { children: React.ReactNode }) {
 
 export default function AddTourPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const editId = searchParams.get("edit");
   const { profile } = useAuth();
+  const [loading, setLoading] = useState(!!editId);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -41,6 +44,45 @@ export default function AddTourPage() {
 
   const setField = (key: string, val: string) => setForm(prev => ({ ...prev, [key]: val }));
   const minPublishDate = getLocalDateInputValue();
+
+  useEffect(() => {
+    async function loadTour() {
+      if (!editId) return;
+      try {
+        const tour: any = await fetchTourById(editId);
+        if (tour) {
+          setForm({
+            title: tour.title || "",
+            destination: tour.destination || DESTINATIONS[0] || "Hunza Valley",
+            category: tour.category || "Adventure",
+            duration: tour.duration?.toString() || "",
+            max_group: tour.max_group?.toString() || "",
+            price: tour.price?.toString() || "",
+            difficulty: tour.difficulty || "Moderate",
+            description: tour.description || "",
+            region: tour.region || "Northern Pakistan",
+            image_url: tour.image_url || "",
+            active_from: tour.active_from || "",
+            active_until: tour.active_until || "",
+          });
+          
+          if (tour.highlights && Array.isArray(tour.highlights)) {
+            setHighlights(tour.highlights.length > 0 ? tour.highlights : INITIAL_HIGHLIGHTS);
+          }
+          
+          if (tour.included && Array.isArray(tour.included)) {
+            const newIncluded = INCLUSIONS.map(inc => tour.included.includes(inc));
+            setIncluded(newIncluded);
+          }
+        }
+      } catch (err) {
+        console.error("Error loading tour:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadTour();
+  }, [editId]);
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -71,28 +113,53 @@ export default function AddTourPage() {
         throw new Error("Your company must be approved by admin before publishing tours.");
       }
 
-      const tour = await createTour({
-        company_id: companyProfile.id,
-        title: form.title,
-        destination: form.destination,
-        region: form.region,
-        price: Number(form.price),
-        duration: Number(form.duration),
-        active_from: form.active_from,
-        active_until: form.active_until || null,
-        category: form.category,
-        max_group: Number(form.max_group) || 12,
-        difficulty: form.difficulty,
-        highlights: highlights.filter(Boolean),
-        included: INCLUSIONS.filter((_, index) => included[index]),
-        image_url: form.image_url.trim() || getDefaultTourImage(form.destination, form.title),
-      });
+      if (editId) {
+        const success = await updateTour(editId, {
+          title: form.title,
+          destination: form.destination,
+          region: form.region,
+          price: Number(form.price),
+          duration: Number(form.duration),
+          active_from: form.active_from,
+          active_until: form.active_until || null,
+          category: form.category,
+          max_group: Number(form.max_group) || 12,
+          difficulty: form.difficulty,
+          highlights: highlights.filter(Boolean),
+          included: INCLUSIONS.filter((_, index) => included[index]),
+          image_url: form.image_url.trim() || getDefaultTourImage(form.destination, form.title),
+        });
 
-      if (tour) {
-        setSuccess(true);
-        setTimeout(() => router.push("/company/tours"), 2000);
+        if (success) {
+          setSuccess(true);
+          setTimeout(() => router.push("/company/tours"), 2000);
+        } else {
+          throw new Error("Tour could not be updated.");
+        }
       } else {
-        throw new Error("Tour could not be published because this company is not approved.");
+        const tour = await createTour({
+          company_id: companyProfile.id,
+          title: form.title,
+          destination: form.destination,
+          region: form.region,
+          price: Number(form.price),
+          duration: Number(form.duration),
+          active_from: form.active_from,
+          active_until: form.active_until || null,
+          category: form.category,
+          max_group: Number(form.max_group) || 12,
+          difficulty: form.difficulty,
+          highlights: highlights.filter(Boolean),
+          included: INCLUSIONS.filter((_, index) => included[index]),
+          image_url: form.image_url.trim() || getDefaultTourImage(form.destination, form.title),
+        });
+
+        if (tour) {
+          setSuccess(true);
+          setTimeout(() => router.push("/company/tours"), 2000);
+        } else {
+          throw new Error("Tour could not be published because this company is not approved.");
+        }
       }
     } catch (err) {
       console.error(err);
@@ -108,9 +175,18 @@ export default function AddTourPage() {
         <div className="w-24 h-24 bg-emerald-50 rounded-3xl flex items-center justify-center text-emerald-500 mb-8 border border-emerald-200 shadow-xl">
           <CheckCircle2 size={48} />
         </div>
-        <h2 className="text-4xl font-bold text-slate-950 mb-4 tracking-tight">Tour Published</h2>
-        <p className="text-slate-500 font-normal mb-10 max-w-sm">Your package has been added to the company catalog.</p>
+        <h2 className="text-4xl font-bold text-slate-950 mb-4 tracking-tight">{editId ? "Tour Updated" : "Tour Published"}</h2>
+        <p className="text-slate-500 font-normal mb-10 max-w-sm">Your package has been {editId ? "updated" : "added"} in the company catalog.</p>
         <div className="loading-spinner h-8 w-8" />
+      </div>
+    );
+  }
+
+  if (loading) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[70vh]">
+        <div className="loading-spinner h-8 w-8" />
+        <p className="mt-4 text-xs font-bold uppercase tracking-widest text-slate-500">Loading tour data...</p>
       </div>
     );
   }
@@ -127,7 +203,7 @@ export default function AddTourPage() {
             <Mountain size={14} />
             <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500">Package Builder</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-950">Create Tour</h1>
+          <h1 className="text-2xl font-bold text-slate-950">{editId ? "Edit Tour" : "Create Tour"}</h1>
         </div>
 
         <div className="hidden md:flex items-center gap-2 px-4 py-3 bg-white rounded-2xl border border-slate-200 text-slate-500">
@@ -298,7 +374,7 @@ export default function AddTourPage() {
 
           <button type="submit" className="btn btn-emerald w-full !py-5 !rounded-3xl flex items-center justify-center gap-3 disabled:opacity-50" disabled={submitting}>
             {submitting ? <div className="loading-spinner w-5 h-5 border-current" /> : <Rocket size={20} />}
-            <span className="text-sm font-semibold uppercase tracking-widest">{submitting ? "Publishing..." : "Publish Tour"}</span>
+            <span className="text-sm font-semibold uppercase tracking-widest">{submitting ? (editId ? "Updating..." : "Publishing...") : (editId ? "Update Tour" : "Publish Tour")}</span>
           </button>
         </div>
       </form>

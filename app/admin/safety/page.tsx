@@ -101,16 +101,6 @@ export default function AdminSafetyPage() {
           </div>
           <h1 className="text-2xl font-bold tracking-tight m-0">Safety Alerts Management</h1>
         </div>
-
-        <button
-          className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 text-[10px] font-semibold uppercase tracking-widest transition-all active:scale-95 ${
-            showForm ? "bg-slate-100 text-slate-700 hover:bg-slate-200" : "bg-slate-950 text-white hover:bg-emerald-600"
-          }`}
-          onClick={() => setShowForm(v => !v)}
-        >
-          {showForm ? <X size={16} /> : <Plus size={16} />}
-          {showForm ? "Cancel" : "Issue Alert"}
-        </button>
       </div>
 
       {showForm && (
@@ -215,7 +205,6 @@ export default function AdminSafetyPage() {
                           <span className={`rounded-full border ${style.border} bg-white px-3 py-1 text-[9px] font-semibold uppercase tracking-widest ${style.text}`}>
                             {alert.type}
                           </span>
-                          <span className="text-[10px] font-medium uppercase tracking-widest text-slate-400">{timeAgo(alert.created_at)}</span>
                         </div>
                       </div>
                       <AlertTriangle className={style.text} size={20} />

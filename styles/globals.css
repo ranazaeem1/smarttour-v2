@@ -2822,9 +2822,48 @@ html body .chatbot-fab:focus-visible {
   }
 }
 
-/* Force layout wrapper backgrounds to #FAFAFA */
+/* Force layout wrapper backgrounds to match admin panel #f8fafc */
 .company-layout-wrapper,
 .user-layout-wrapper,
 .admin-layout-wrapper {
-  background-color: #FAFAFA !important;
+  background-color: #f8fafc !important;
+}
+
+/* User and company main content area - match admin-main-shell background */
+.user-layout-wrapper > div > main,
+.company-layout-wrapper > div > main {
+  background-color: #f8fafc !important;
+}
+
+/* Fix for hover:text-white not applying to SVG icons and overridden elements */
+.hover\:text-white:hover,
+.hover\:text-white:hover * {
+  color: #ffffff !important;
+}
+
+.register-company-button:hover {
+  border-color: #10b981 !important;
+  background-color: #ecfdf5 !important;
+  color: #047857 !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35) !important;
+}
+
+.register-company-button:hover * {
+  color: #047857 !important;
+}
+
+.notification-bell-trigger:hover {
+  border-color: #10b981 !important;
+  background-color: #ecfdf5 !important;
+  color: #047857 !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35) !important;
+}
+
+.notification-bell-trigger:hover * {
+  color: #047857 !important;
+}
+
+/* Hide decorative page-header eyebrow rows; form fields and card labels stay visible. */
+main div:has(> h1) > div:has(> svg):has(> span) {
+  display: none !important;
 }

@@ -69,7 +69,7 @@ export default function UserLayout({ children }: { children: React.ReactNode }) 
             onMenuClick={() => setIsMobileOpen(true)}
           />
 
-          <main className="flex-1 p-4 md:p-6 lg:p-8 animate-fade overflow-x-hidden">
+          <main className="flex-1 p-4 md:p-6 lg:p-8 animate-fade overflow-x-hidden" style={{ backgroundColor: '#f8fafc' }}>
             {children}
           </main>
         </div>
